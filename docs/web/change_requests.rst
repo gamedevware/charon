@@ -60,8 +60,10 @@ on the target are not listed. Comparisons are exact: ``null`` and an empty text 
 Reviewing in Three Stages
 -------------------------
 
-The server keeps no review state. The review is a sequence of three stages, and the decisions you make are held by
-the client until you complete the request.
+The server keeps no review state. The review is a sequence of three stages, and the decisions you make are kept in
+your browser until you complete the request. Each decision is stored with the base, source and target values it was
+made on, so it survives a reload and comes back the next time you open the request. Stored decisions are dropped
+after 30 days without changes, and when the request is merged.
 
 1. **Schema.** Changes to document types (schemas), their properties, shared properties and the project settings are
    compared first, and each is decided as a whole. A schema change reshapes the data of every document of that schema, so schema is settled
@@ -95,8 +97,9 @@ the client until you complete the request.
 3. **Review.** Both lists are shown with their decisions, and a validation dry run reports what completion would
    break, without changing anything.
 
-If either branch moves while you review, the request reports the new revisions, and decisions made against older
-ones should be looked at again.
+If either branch moves while you review, the request reports the new revisions. After **Review again**, every
+decision whose row still shows the same values is applied again; a row whose values changed is marked and needs a
+new decision, even an incoming change that would otherwise be accepted by default.
 
 ----
 
