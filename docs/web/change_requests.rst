@@ -57,17 +57,56 @@ on the target are not listed. Comparisons are exact: ``null`` and an empty text 
 
 ----
 
+Data Merges Well, Schema Less So
+--------------------------------
+
+A change request is at its best when it carries **data**. Documents are merged one at a time, each against the
+version both branches started from, so two designers can fill in different items, tune different numbers, or even
+edit the same document, and the review shows exactly where their work meets. Every conflict is about one document,
+and a decision about it touches nothing else.
+
+A schema is different. It is not one more document but the shape of every document of its type, so changing it
+changes all of them at once. That is why schema is decided first, and why it deserves more care.
+
+**A schema changed on one side only** merges cleanly: the change is applied and the documents on the other side
+are reshaped to fit it. What reshaping cannot do is invent values. Suppose the source branch added a *Rarity*
+property to *Item* and filled it in for every item it had. Items created on the target in the meantime never knew
+about *Rarity*, so after the merge they have it empty or set to its default value. Nothing is lost, but the result
+can need a pass to fill the gaps, and if the property is required, validation stops completion until the gaps are
+filled. It works the other way round too: a property deleted on the source takes the target's values with it,
+including values the source never saw.
+
+**Schemas changed on both sides, in different schemas,** are riskier. Each branch wrote its data against its own
+version of the schema, and schemas are tied together by references and shared properties in ways that a merge,
+deciding one item at a time, does not follow. Each change can be applied without a conflict, and the result can
+still be a combination that neither branch has ever had or validated. Read the validation dry run before you
+complete, and expect it to report more than either branch did on its own.
+
+**The same schema changed on both sides** is the way to get results nobody predicted. Each property is decided on
+its own, so it is easy to end up with a schema that existed on neither side: the source's new property next to the
+target's renamed one, or a property whose data type follows a shared property decided the other way. The documents
+are then reshaped to that mix and compared against it, so conflicts in the data can appear or disappear for reasons
+that only make sense in light of the schema decisions made a stage earlier.
+
+In practice: make schema changes in one place, merge them first, and let the other branches take them in before
+they build data on top. The change requests that follow then carry mostly data, which is what they handle best.
+
+----
+
 Reviewing in Three Stages
 -------------------------
 
 The server keeps no review state. The review is a sequence of three stages, and the decisions you make are kept in
 your browser until you complete the request. Each decision is stored with the base, source and target values it was
 made on, so it survives a reload and comes back the next time you open the request. Stored decisions are dropped
-after 30 days without changes, and when the request is merged.
+after 30 days without changes, and when the request is merged. **Reset decisions...**, in the menu next to
+**Complete...**, forgets them all and starts the review again from the defaults.
 
 1. **Schema.** Changes to document types (schemas), their properties, shared properties and the project settings are
-   compared first, and each is decided as a whole. A schema change reshapes the data of every document of that schema, so schema is settled
-   before data is compared. Each schema item is one of:
+   compared first, and each is decided as a whole: a property, or the project settings document with all its fields.
+   A schema change reshapes the data of every document of that schema, so schema is settled before data is compared.
+   The list groups schema items under the schema they belong to. Once the last schema conflict is decided, documents
+   are compared on their own and the review moves on to the first document conflict. Each schema item is one of:
 
    - *incoming* - changed on the source only. Decide ``accept`` or ``reject``.
    - *conflict* - changed differently on both sides, or a *name clash*: the source added or renamed an item to a
@@ -92,12 +131,12 @@ after 30 days without changes, and when the request is merged.
 
 2. **Data.** Once schema decisions are known, the documents of the three states are reshaped to the resulting
    schema and compared document by document. Each document is *incoming*, *conflict* or *converged*, with the same
-   decisions as above. Changing a schema decision requires a new data analysis.
+   decisions as above. Changing a schema decision compares the documents again.
 
 3. **Review.** Both lists are shown with their decisions, and a validation dry run reports what completion would
    break, without changing anything.
 
-If either branch moves while you review, the request reports the new revisions. After **Review again**, every
+If either branch moves while you review, completion is refused. Open the request again: every
 decision whose row still shows the same values is applied again; a row whose values changed is marked and needs a
 new decision, even an incoming change that would otherwise be accepted by default.
 
@@ -251,10 +290,9 @@ In the Web Application
   for each branch), and in the **Actions** menu of the change history. The dialog asks for the source and target
   branches, a title and a description. With **Complete if no conflicts**, the request is completed at once accepting
   every change; a request with conflicts, schema deletions or validation errors stays open for review instead.
-- A request page has a **Summary** tab and, while the request is open, a review tab. The review tab is labeled
-  *Conflicts* while conflicts exist and *Changes* otherwise, and shows each change side by side with its decision.
-  Decisions are kept in the browser session until the request is completed.
-- When a branch moves during a review, the page says so and offers to review again.
+- A request page has a **Summary** tab and, while the request is open, a **Conflicts** tab and a **Changes** tab.
+  Each counts what it lists: the conflicts still waiting for a side, and every other change. Both show each change
+  side by side with its decision, and mark a decision remembered from an earlier review.
 - In the **Import Data** wizard, **Review the changes before applying them** opens the import as a proposal instead
   of applying it, and takes you to its page. A proposal that has expired shows a notice to import the file again.
 
