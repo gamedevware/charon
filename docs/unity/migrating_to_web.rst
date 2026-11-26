@@ -1,9 +1,9 @@
-Migrating to Web Application
-============================
+Migrating to the Web Application from Unity
+============================================
 
-To migrate to the https://charon.live, you can do it through a `backup <../web/migrating_to_web>` or through the "Connection" mechanism.  
+To migrate to https://charon.live, use either a backup (see :doc:`Migrating to Web Application <../web/migrating_to_web>`) or the "Connection" mechanism described here.  
 
-In short: you need to create an empty project in at https://charon.live, in Unity Editor in Inspector window click **Connect**, and specify that you want to upload data to the https://charon.live.  
+In short: you need to create an empty project at https://charon.live, in Unity Editor in Inspector window click **Connect**, and specify that you want to upload data to the https://charon.live.  
 
 Migration with Connection
 -------------------------
@@ -22,7 +22,7 @@ Be sure to back up your local data before making any connections.
 10. Click the **Copy** button in the list of keys next to the newly created key labeled "New!".  
 11. In the Unity Editor: paste the *API Key* into the corresponding field in the **Connect Game Data** window.  
 12. Check the *Upload local data...* checkbox, it is only available when the selected *Project* is empty and does not contain any data.  
-13. Click the **Upload** button".
+13. Click the **Upload** button.
 14. Close **Connect Game Data** window  
 
 See also

@@ -19,6 +19,12 @@ a structured, validated game database - embedded directly in your Unity project.
 
 ----------
 
+.. contents:: On this page
+   :local:
+   :depth: 2
+
+----
+
 What is it?
 -----------
 
@@ -29,6 +35,8 @@ The **Charon Unity Plugin** is a full data-driven design workflow embedded in th
 - A **C# code generator** that turns your schema into type-safe classes, so your code reads ``hero.Stats.Hp`` instead of ``(float)data["stats"]["hp"]``
 
 Designers own the data. Programmers own the code. Charon keeps both in sync automatically.
+
+----
 
 Which problem does it solve?
 -----------------------------
@@ -50,6 +58,8 @@ Which problem does it solve?
    * - **Localization sprawl**
      - All translatable text lives in one place, exportable to any translation pipeline in one click.
 
+----
+
 Who is it for?
 --------------
 
@@ -68,6 +78,7 @@ Who is it for?
 
 ----------
 
+
 Key Features
 ------------
 
@@ -83,11 +94,13 @@ Key Features
 | **Memory Efficient** | Optimized loading routines designed specifically for mobile/console performance.|
 +----------------------+---------------------------------------------------------------------------------+
 
+----
+
 Getting Started
-===============
+---------------
 
 Prerequisites
--------------
+^^^^^^^^^^^^^
 
 Unity plugin uses the ``dotnet-charon`` tool, a .NET application built for .NET 8. Install the
 `.NET SDK 10 or later <https://dotnet.microsoft.com/en-us/download>`_; SDK 8 is the minimum
@@ -118,7 +131,7 @@ supported version.
    .. tab-item:: Linux
 
       1. Download and install `.NET SDK 10+ <https://dotnet.microsoft.com/en-us/download>`_.
-      2. Make sure you have write access to ``/usr/share/Charon``.
+      2. Make sure you have write access to ``/home/<username>/.config/Charon``.
       3. Make sure ``dotnet`` is available from ``$PATH``.
 
 **Checking Available .NET SDK Versions**
@@ -138,7 +151,7 @@ supported version.
 
 
 Installation from OpenUPM (recommended)
----------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. Install the required software for your operating system.
 2. Ensure your Unity version is 2022.3.62f3 or later.
@@ -150,7 +163,7 @@ Installation from OpenUPM (recommended)
    :height: 480
 
 Installation from Unity Asset Store
------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. Install the required software for your operating system.
 2. Ensure your Unity version is 2022.3.62f3 or later.
@@ -166,7 +179,7 @@ Installation from Unity Asset Store
    :height: 480
 
 Installation from GitHub
-------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. Install the required software for your operating system.
 2. Clone or download the `plugin source code <https://github.com/gamedevware/charon-unity3d>`_ from the GitHub repository.
@@ -175,11 +188,13 @@ Installation from GitHub
 5. Restart Unity if necessary.
 
 
+----
+
 Core Concepts
-=============
+-------------
 
 Data-Driven Design Principles
------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The core idea is simple: **keep data out of code, and keep code out of data.**
 
@@ -200,7 +215,7 @@ Further reading:
 
 
 Understanding the Plugin's Architecture
----------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Plugin Assets**  
 
@@ -218,11 +233,13 @@ Additionally, a ``ScriptableObject`` asset will be created, which can be used to
 Whenever there is a modification in the data structure within a JSON file, it is necessary to regenerate the C# source code and reimport the *.asset* file. To do this, select the *.asset* file and press the **Synchronize** button.
 
 
+----
+
 Working with the Plugin
-=======================
+-----------------------
 
 Creating Game Data
-------------------
+^^^^^^^^^^^^^^^^^^
 
 To create a new game data file within the Unity Editor, open the **Project** window, right-click in the desired folder, and select the **Create → Game Data** menu option.
 
@@ -238,7 +255,7 @@ To create a new game data file within the Unity Editor, open the **Project** win
 
 
 Editing Game Data
-------------------
+^^^^^^^^^^^^^^^^^
 
 To edit a game data file in the Unity Editor, open the **Project** window, find the corresponding *.gdjs*, *.gdmp*, or *.asset* file, and double-click it. 
 This action opens a new web browser window featuring a user interface for editing the game data. Remember to **Synchronize** assets from the Inspector window after completing your edits.  
@@ -248,11 +265,13 @@ This action opens a new web browser window featuring a user interface for editin
   :alt: Charon UI in Unity Editor
 
 
+----
+
 Advanced Features
-=======================
+-----------------
 
 Localization and Multi-Language Support
----------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Charon facilitates multi-language text support through the ``Localizable Text`` data type. When creating a *Schema*, properties can be defined with various data types, including ``Localizable Text``.
 Initially, all localizable text defaults to ``EN-us`` (US English). Additional languages can be added via **Project Settings → Internationalization → Translation Languages** in the Charon UI.  
@@ -261,7 +280,7 @@ Initially, all localizable text defaults to ``EN-us`` (US English). Additional l
 
 
 Referencing Game Data in Scenes
--------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The Charon plugin introduces a specific type for referencing documents within scenes, named ``GameDataDocumentReference``. This type is part of the Charon package. To create such a reference, add a field with the ``GameDataDocumentReference`` type to your component class. 
 
@@ -289,7 +308,7 @@ To get an instance of a document in your game code, call the ``GameDataDocumentR
   }
 
 Referencing Unity Assets
-------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 To reference assets within the game, you can use a special :doc:`Asset <../gamedata/datatypes/sub/asset>` composite type. Create a property via ``Composite Types`` -> ``Asset Path`` menu options.
 
@@ -299,23 +318,23 @@ To reference assets within the game, you can use a special :doc:`Asset <../gamed
 
 
 Work & Build Automation
------------------------
+^^^^^^^^^^^^^^^^^^^^^^^
 
 To facilitate automation of work or builds, a programmatic interface for working with game data is provided. You can read more about it on the :doc:`CharonCli <charon_cli>` class documentation page.
 
 
 Feedback
---------
+^^^^^^^^
 
 We welcome and encourage feedback, particularly bug reports and suggestions, to help improve our tool. If you have any questions or would like to share your thoughts, 
 please join our `Discord community <https://discord.gg/2quB5vXryd>`_ or reach out to us via email at `support@gamedevware.com <mailto:support@gamedevware.com>`_.  
   
 
 See also
---------
+^^^^^^^^
 
 - :doc:`Basic Navigation and User Interface Overview <../gamedata/basics>`
-- :doc:`Creating Document Type (Schema) <../gamedata/creating_schema>`
+- :doc:`Creating a Schema <../gamedata/creating_schema>`
 - :doc:`Filling Documents <../gamedata/filling_documents>`
 - :doc:`Frequently Asked Questions (FAQ) <../faq>`
 - :doc:`Glossary <../glossary>`

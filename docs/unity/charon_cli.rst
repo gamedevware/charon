@@ -1,7 +1,7 @@
 CharonCli Overview
 ==================
 
-The `CharonCli <https://github.com/gamedevware/charon-unity3d/blob/master/src/GameDevWare.Charon.Unity/Packages/com.gamedevware.charon/Editor/Cli/CharonCli.cs>`_ class provides a convenient interface for running ``dotnet charon`` command-line operations. It simplifies interactions with the Charon tool, enabling developers to manage game data, automate workflows, and integrate with Unity projects. Below is an overview of its methods grouped by purpose.
+The `CharonCli <https://github.com/gamedevware/charon-unity3d/blob/master/src/GameDevWare.Charon.Unity/Packages/com.gamedevware.charon/Editor/Cli/CharonCli.cs>`_ class, part of the Unity plugin, runs the Charon :doc:`command-line <../advanced/command_line>` commands from C# editor code. Use it in editor scripts and build steps to manage game data, validate it, generate source code, or automate import and export, without composing command lines yourself. Each method wraps one CLI command; the reference for the parameters is the matching page in the :doc:`CLI Command Reference <../advanced/command_line>`. Below is an overview of its methods grouped by purpose.
 
 Game Data Management
 --------------------
@@ -47,7 +47,7 @@ Validation and Code Generation
 
 - **ValidateAsync**: Validates all documents in a GameData URL and returns a report with issues.
 - **GenerateCSharpCodeAsync**: Generates C# source code for loading game data into a game's runtime.
-- **DumpTemplatesAsync**: Dumps T4 code generation templates into a specified directory.
+- **DumpTemplatesAsync**: Dumps T4 code generation templates into a specified directory (wraps the obsolete :doc:`GENERATE TEMPLATES <../advanced/commands/generate_templates>`).
 
 Tool Utilities
 --------------

@@ -105,15 +105,13 @@ Further Reading
 ---------------
 
 .. toctree::
-   :caption: Unreal Engine Quick Start
+   :caption: Quick Start: Standalone
    :titlesonly:
-   :glob:
 
-   /unreal_engine/overview
-   /unreal_engine/*
+   /standalone/overview
 
 .. toctree::
-   :caption: Unity Quick Start
+   :caption: Quick Start: Unity
    :titlesonly:
    :glob:
 
@@ -121,32 +119,25 @@ Further Reading
    /unity/*
 
 .. toctree::
-   :caption: Standalone Quick Start
+   :caption: Quick Start: Unreal Engine
    :titlesonly:
    :glob:
 
-   /standalone/overview
-   /standalone/*
+   /unreal_engine/overview
+   /unreal_engine/*
 
 .. toctree::
-   :caption: Web / Cloud Edition
+   :caption: Quick Start: Web / Cloud Edition
    :titlesonly:
-   :glob:
 
    /web/overview
-   /web/*
-
-.. toctree::
-   :caption: Server Edition
-   :titlesonly:
-
-   /server/overview
-   /server/on_premises
+   /web/workspaces_and_projects
 
 .. toctree::
    :caption: Data Modeling
    :titlesonly:
 
+   /gamedata/first_game_data
    /gamedata/basics
    /gamedata/creating_schema
    /gamedata/filling_documents
@@ -167,39 +158,63 @@ Further Reading
    /gamedata/datatypes/list
 
 .. toctree::
-   :caption: Source Code Generation
+   :caption: Validation & Formulas
    :titlesonly:
 
+   /advanced/validation
+   /advanced/formula_expression_ast
+
+.. toctree::
+   :caption: Publishing & Source Code
+   :titlesonly:
+
+   /gamedata/publication
    /gamedata/generating_source_code
    /gamedata/working_with_csharp_code_7_3
-   /gamedata/working_with_csharp_code_4_0
    /gamedata/working_with_type_script_code
    /gamedata/working_with_uecpp_code
    /gamedata/working_with_haxe_code
    /gamedata/working_with_lua_code
+   /gamedata/working_with_csharp_code_4_0
 
 .. toctree::
-   :caption: Data Workflows
+   :caption: Import, Export & Localization
    :titlesonly:
 
-   /gamedata/publication
    /advanced/import_export
    /advanced/merge_logic
    /advanced/internationalization
-   /advanced/validation
    /advanced/backup_restore
    /advanced/patch_diff
    /advanced/modding
-   /advanced/cicd
 
 .. toctree::
-   :caption: Integration & Automation
+   :caption: Automation & Integration
    :titlesonly:
 
    /advanced/command_line
+   /advanced/cicd
    /advanced/mcp
    /advanced/game_data_structure
-   /advanced/formula_expression_ast
+
+.. toctree::
+   :caption: Web Edition
+   :titlesonly:
+
+   /web/workspace_and_project_settings
+   /web/permission_and_roles
+   /web/change_history
+   /web/change_requests
+   /web/cli_access_to_web_project
+   /web/rest
+   /web/migrating_to_web
+
+.. toctree::
+   :caption: Server Edition
+   :titlesonly:
+
+   /server/overview
+   /server/on_premises
 
 .. toctree::
    :caption: Extending Charon

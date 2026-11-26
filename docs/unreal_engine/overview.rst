@@ -20,6 +20,12 @@ C++ and Blueprint access and zero boilerplate.
 
 ----------
 
+.. contents:: On this page
+   :local:
+   :depth: 2
+
+----
+
 What is it?
 -----------
 
@@ -30,6 +36,8 @@ The **Charon Unreal Plugin** is a relational game database embedded in the Unrea
 - **Automatic C++ and Blueprint generation** - every time your schema changes, your struct definitions and access code update themselves
 
 It is the data layer your game needs without the infrastructure you'd have to build to get there.
+
+----
 
 Which problem does it solve?
 -----------------------------
@@ -53,6 +61,8 @@ Which problem does it solve?
    * - **Live-ops friction**
      - Dynamic data loading via ``TryLoad`` supports hot updates and A/B testing without a full rebuild.
 
+----
+
 Who is it for?
 --------------
 
@@ -72,6 +82,7 @@ Who is it for?
 
 ----------
 
+
 Key Features
 ------------
 
@@ -89,15 +100,17 @@ Key Features
 | **Localization**             | Seamlessly export and import translation keys for global releases.         |
 +------------------------------+----------------------------------------------------------------------------+
 
+----
+
 Getting Started
-===============
+---------------
 
 To begin using `this <https://www.unrealengine.com/marketplace/en-US/product/charon-game-data-editor>`_ plugin, the initial step involves installing the plugin from the Unreal Engine Marketplace. 
 Once installed, you'll need to `enable the plugin <https://docs.unrealengine.com/5.2/en-US/working-with-plugins-in-unreal-engine/>`_ for your project through the project settings. 
 Following this, a rebuild of your project's C++ code is necessary. The final step in the setup process is the creation of your first game data file.
 
 Prerequisites
--------------
+^^^^^^^^^^^^^
 
 The Unreal Engine plugin is written in C++ but relies on the ``dotnet-charon`` tool, a .NET
 application built for .NET 8. Install the
@@ -123,7 +136,7 @@ supported version.
       2. Make sure you have write access to ``/Users/<username>/.config/Charon``.
       3. Make sure ``dotnet`` is available from ``$PATH``.
 
-.. tab-item:: Linux
+   .. tab-item:: Linux
 
       1. Download and install `.NET SDK 10+ <https://dotnet.microsoft.com/en-us/download>`_.
       2. Make sure you have write access to ``/home/<username>/.config/Charon``.
@@ -145,14 +158,16 @@ supported version.
     9.0.300 [C:\Program Files\dotnet\sdk]  # <- this one too
 
 Installation from Marketplace
------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. Add to cart Charon plugin `[Epic Launcher] <com.epicgames.launcher://ue/marketplace/product/b4231a79707e491ba96b9842d971e6f4>`_ / `[Fab.com Asset Page] <https://www.unrealengine.com/marketplace/en-US/product/charon-game-data-editor>`_ in the Unreal Engine Marketplace.
 2. Follow the `instruction <https://docs.unrealengine.com/5.2/en-US/working-with-plugins-in-unreal-engine/>`_ on installing plugin into your project:
-  a. Click **Install to Engine** and select the engine version.
-  b. Open your project and go to **Edit → Plugins...** window.
-  c. Type **Charon** in the **Search** bar.
-  d. Check the checkbox near the plugin's name to enable it.
+
+   a. Click **Install to Engine** and select the engine version.
+   b. Open your project and go to **Edit → Plugins...** window.
+   c. Type **Charon** in the **Search** bar.
+   d. Check the checkbox near the plugin's name to enable it.
+
 3. Rebuild project C++ code.
 
 .. youtube:: QL6KYQRj_j8
@@ -160,7 +175,7 @@ Installation from Marketplace
    :height: 480
 
 Building from Source Code
--------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. Clone or download the `plugin source code <https://github.com/gamedevware/charon-unreal-engine/tree/main>`_ from the GitHub repository.
 2. Create a ``<project-dir>/Plugins/Charon`` directory.
@@ -170,11 +185,13 @@ Building from Source Code
 6. Enable the plugin in **Edit → Plugins...** if needed.
 
 
+----
+
 Core Concepts
-=============
+-------------
 
 Data-Driven Design Principles
------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The rule is straightforward: **if a designer might want to change it, it belongs in data - not in C++ and not in a Blueprint.**
 
@@ -199,7 +216,7 @@ Further reading:
 
 
 Understanding the Plugin's Architecture
----------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Plugin Assets**  
   
@@ -219,11 +236,13 @@ The Charon plugin is structured into two modules:
   - ``CharonEditor`` module acts as an Unreal Engine Editor extension. Extension points for the module are declared in the ``ICharonEditorModule`` class, and automation of game data processing is facilitated through the ``FCharonCli`` class.  
   - ``Charon`` module, houses the core logic and shared code crucial for handling game data files.  
   
+----
+
 Working with the Plugin
-=======================
+-----------------------
 
 Creating Game Data
-------------------
+^^^^^^^^^^^^^^^^^^
 
 To create a new game data file within the Unreal Engine Editor, open the **Content Drawer**, right-click in the desired folder, and select in the **Create Advanced Assets** section **Miscellaneous → Game Data** menu option.
 Name your game data file and proceed according to the instructions in the dialog window that appears.
@@ -235,7 +254,7 @@ Name your game data file and proceed according to the instructions in the dialog
    :height: 480
 
 Editing Game Data
-------------------
+^^^^^^^^^^^^^^^^^
 
 .. image:: https://raw.githubusercontent.com/gamedevware/charon/main/docs/assets/ue_editor_screenshot.png
   :width: 800
@@ -246,7 +265,7 @@ This action opens a new window featuring a user interface for editing the game d
 code after completing your edits.  
 
 Referencing Game Data in Blueprints
---------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Similar to the DataTable's ``FDataTableRowHandle``, the Charon plugin introduces a specific type for referencing documents within Blueprints, 
 named ``FGameDataDocumentReference``. This type is housed within the Charon module. Here is example of **Game Data Document Reference** used to resolve *Hero* document:
@@ -255,11 +274,13 @@ named ``FGameDataDocumentReference``. This type is housed within the Charon modu
   :width: 800
   :alt: Charon document reference example screenshot
 
+----
+
 Advanced Features
-=======================
+-----------------
 
 Localization and Multi-Language Support
----------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Charon facilitates multi-language text support through the ``Localizable Text`` data type. When creating a *Schema*, properties can be defined with various data types, including ``Localizable Text``.
 Initially, all localizable text defaults to ``EN-us`` (US English). Additional languages can be added via **Project Settings → Internationalization → Translation Languages** in the Charon UI.  
@@ -267,7 +288,7 @@ Initially, all localizable text defaults to ``EN-us`` (US English). Additional l
 :doc:`Exporting/importing localizable data.<../advanced/internationalization>`  
 
 Referencing Unreal Engine Assets
---------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 To reference assets within the game, you can use a special :doc:`Asset <../gamedata/datatypes/sub/asset>` composite type. Create a property via ``Composite Types`` -> ``Asset Path`` menu options.
 
@@ -276,17 +297,17 @@ To reference assets within the game, you can use a special :doc:`Asset <../gamed
   :alt: Schema Designer with Custom Editor
 
 Feedback
---------
+^^^^^^^^
 
 We welcome and encourage feedback, particularly bug reports and suggestions, to help improve our tool. If you have any questions or would like to share your thoughts, 
 please join our `Discord community <https://discord.gg/2quB5vXryd>`_ or reach out to us via email at `support@gamedevware.com <mailto:support@gamedevware.com>`_.  
   
 
 See also
---------
+^^^^^^^^
 
 - :doc:`Basic Navigation and User Interface Overview <../gamedata/basics>`
-- :doc:`Creating Document Type (Schema) <../gamedata/creating_schema>`
+- :doc:`Creating a Schema <../gamedata/creating_schema>`
 - :doc:`Filling Documents <../gamedata/filling_documents>`
 - :doc:`Frequently Asked Questions (FAQ) <../faq>`
 - :doc:`Glossary <../glossary>`

@@ -13,7 +13,7 @@ Charon provides a broad set of data types to suit a variety of needs. These incl
 
 Is schema inheritance supported?
 --------------------------------
-Yes, schema inheritance is supported in Charon, although it is implemented using a composition-based approach rather than traditional inheritance. Existing schemas can be extended by including them as ``Document`` properties within other schemas.  
+Not as traditional inheritance, but the same needs are covered: embed a shared schema as a ``Document`` property (composition), merge schemas into one, or use a Tagged Union schema when different kinds of documents must live in one collection.  
 :doc:`Read more about inheritance. <gamedata/inheritance>`
 
 Is Charon free to use?
@@ -64,7 +64,27 @@ Charon supports multiple export and import formats for game data, including JSON
 Can I control user access and editing permissions?
 --------------------------------------------------
 
-Yes. In collaborative environments using the online version of Charon, a role-based access model is available. Roles include Administrator, Schema Designer, Editor, and Viewer, each with a defined set of permissions. For more information, see :doc:`Roles and Permissions <web/permission_and_roles>`.
+Yes. In collaborative environments using the online version of Charon, a role-based access model is available. Roles are Viewer, Editor, Designer, and Administrator, each with a defined set of permissions. For more information, see :doc:`Roles and Permissions <web/permission_and_roles>`.
+
+Can an AI assistant work with my game data?
+-------------------------------------------
+
+Yes. Charon includes a built-in :doc:`MCP server <advanced/mcp>` that lets assistants such as Claude, Cursor, and GitHub Copilot read and change schemas and documents, import and export data, and generate source code. It runs locally over stdio, so no network port is opened.
+
+Can I see who changed what and undo it?
+---------------------------------------
+
+On a server with change history enabled, yes: every commit to a branch is recorded, and you can compare revisions, restore a single document, or roll a branch back. See :doc:`Change History <web/change_history>`.
+
+Can several people work on the same data without overwriting each other?
+------------------------------------------------------------------------
+
+In the web application, yes. Designers work on separate branches and merge them back through :doc:`change requests <web/change_requests>`, which are reviewed change by change. Locally you can do the same with :doc:`patches <advanced/patch_diff>`.
+
+How do I check my data before shipping it?
+------------------------------------------
+
+Run :doc:`validation <advanced/validation>`: the :doc:`publication wizard <gamedata/publication>` shows broken data and missing translations before it produces the game-ready file, and the ``DATA VALIDATE`` command does the same in a build pipeline.
 
 Is the editor's source code available?
 --------------------------------------

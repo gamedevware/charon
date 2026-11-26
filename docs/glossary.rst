@@ -124,6 +124,21 @@ Project
 Branch
    In the web application, a branch is a specific variant of game data within a project. It can be used to manage different versions or stages of the game data.
 
+Revision
+   A recorded state of a branch, identified by a revision hash. Every commit to a branch produces a new revision; the latest one is the branch head. See :doc:`web/change_history`.
+
+Change History
+   The record of every change made to a branch - who made it, when, and which documents it touched - which lets you compare revisions, restore a document, or roll the branch back. See :doc:`web/change_history`.
+
+Role
+   The level of access a member has in a project: Viewer, Editor, Designer, or Administrator. Each role includes everything the previous one can do. See :doc:`web/permission_and_roles`.
+
+Id Generator
+   A schema setting that creates the ``Id`` of new documents automatically: ``ObjectId``, ``Guid``, ``Sequence``, or ``GlobalSequence``. With ``None`` the Id is entered by hand. See :doc:`gamedata/properties/id_property`.
+
+Composite Type
+   A ready-made property shape built on the Text data type, such as a vector, rectangle, asset path, or tags. See :doc:`gamedata/datatypes/list`.
+
 Change Request
    In the web application, a proposal to move changes into a branch, either from another branch or from an import held for review. Its changes are reviewed one by one, and the accepted ones are applied to the target branch as a single commit. See :doc:`web/change_requests`.
 

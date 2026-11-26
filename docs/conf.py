@@ -33,6 +33,9 @@ sys.path.insert(0, os.path.abspath('../scripts'))
 # ones.
 extensions = ['sphinx.ext.autodoc', 'sphinx.ext.autosectionlabel', 'sphinxcontrib.openapi', 'sphinx_copybutton', 'sphinx_design', 'sphinx.ext.graphviz', 'rst2pdf.pdfbuilder', 'sphinxcontrib.youtube']
 
+# Section labels are prefixed with the document name so identical headings ("See also", "Parameters") do not clash.
+autosectionlabel_prefix_document = True
+
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
 

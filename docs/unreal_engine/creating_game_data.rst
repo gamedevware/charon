@@ -1,5 +1,5 @@
-How to Create Game Data File
-==============================
+Creating a Game Data File
+=========================
 
 To create a new game data file within the Unreal Engine Editor, open the **Content Drawer**, right-click in the desired folder, and select in the **Create Advanced Assets** section **Miscellaneous → Game Data** menu option.
 Name your game data file and proceed according to the instructions in the dialog window that appears.
@@ -32,26 +32,31 @@ Step By Step
    :width: 640
    :height: 480
 
-Throubleshooting
-----------------
-Game data creation or code generation/compilation may encounter issues under certain circumstances:  
+Troubleshooting
+---------------
+
+Game data creation or code generation/compilation may encounter issues under certain circumstances:
 
 **Module Generation Fails on a Blueprint-Only Project**
+
 - **Problem**: The project has no C++ source yet (Blueprint-only), so there is no ``.Target.cs``/IDE project for the wizard to add the generated module to, and module generation fails.
 - **Solution**: Convert the project to a C++ project first, then retry. The easiest way is via **Tools → New C++ Class...**, picking any class (e.g. *Actor*), then *Next → Create Class*. This generates the missing C++ project files; the new class itself isn't needed and can be deleted afterward.
 
 **Insufficient File System Rights or File Creation Errors**
+
 - **Problem**: Lack of sufficient rights to the OS file system, or errors during file creation (e.g., file name too long, antivirus block).
 - **Solution**: Check the *Output Log* window for errors or the most recent log file in ``<project-dir>\Intermediate\Charon\logs`` and attempt to resolve them.
 
 **Class Name Collision Within Project**
+
 - **Solution 1** (Game Data Class Name Collision): Delete the newly created **.gdjs** game data file and the generated module. Then, start over with a new name and clean your ``.Target.cs`` files from the generated module name.
 - **Solution 2** (Schema Class Name Collision): Open the game data in another editor (Online, Standalone), rename the schema, and try again.
 
 **No Game Data Class in Import Window**
+
 - **Problem**: The generated game data module is not being compiled.
-- **Solution**: Ensure it's added to your ``<project-name>.Target.cs`` and ``<project-name>Editor.Target.cs`` files as an extra module. 
-If missing, include following expression in both target files:
+- **Solution**: Ensure it's added to your ``<project-name>.Target.cs`` and ``<project-name>Editor.Target.cs`` files as an extra module.
+  If it is missing, add the following line to both target files:
 
 .. code-block:: cs
   
@@ -72,7 +77,7 @@ See also
 --------
 
 - :doc:`Basic Navigation and User Interface Overview <../gamedata/basics>`
-- :doc:`Creating Document Type (Schema) <../gamedata/creating_schema>`
+- :doc:`Creating a Schema <../gamedata/creating_schema>`
 - :doc:`Filling Documents <../gamedata/filling_documents>`
 - :doc:`Frequently Asked Questions (FAQ) <../faq>`
 - :doc:`Glossary <../glossary>`
