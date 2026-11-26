@@ -282,7 +282,55 @@ Local file sources do not require an API key.
 Available Tools
 ---------------
 
-Use the following command to inspect the MCP server:
+Tools are named ``<area>_<action>``. Tools that move whole documents or files come in two variants: the plain one
+returns the content inline, and the ``_to_file`` / ``_from_file`` one reads or writes a local file, which is what
+you need for binary formats such as ``.xlsx`` and ``.msgpack``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Area
+     - Tools
+   * - Documents
+     - ``data_list``, ``data_find_by_id``, ``data_search``, ``data_find_files``, ``data_create``, ``data_update``,
+       ``data_delete``
+   * - Import and export
+     - ``data_import``, ``data_import_from_file``, ``data_export``, ``data_export_to_file``
+   * - Backup and restore
+     - ``data_backup``, ``data_backup_to_file``, ``data_restore``, ``data_restore_from_file``
+   * - Patches
+     - ``data_create_patch``, ``data_create_patch_to_file``, ``data_apply_patch``, ``data_apply_patch_from_file``
+   * - Validation and inspection
+     - ``data_validate``, ``data_examine``, ``data_get_metadata``, ``data_get_project_settings``,
+       ``data_get_schema_as_json_schema``
+   * - Schemas
+     - ``schema_get``, ``schema_relations``, ``schema_create``, ``schema_rename``, ``schema_update``,
+       ``schema_update_specification``, ``schema_delete``
+   * - Schema properties
+     - ``schema_property_get``, ``schema_property_add``, ``schema_property_rename``, ``schema_property_update``,
+       ``schema_property_update_specification``, ``schema_property_update_picklist``,
+       ``schema_property_change_type``, ``schema_property_remove``
+   * - Source code
+     - ``generate_csharp_code``, ``generate_typescript_code``, ``generate_uecpp_code``, ``generate_haxe_code``,
+       ``generate_lua_code``
+
+The ``schema_*`` tools are the counterparts of the ``DATA SCHEMA`` command; see
+:doc:`Schema Editing <commands/data_schema>`.
+
+Prompts and Resources
+^^^^^^^^^^^^^^^^^^^^^
+
+The server also offers workflow prompts that guide an assistant through common tasks: ``getting_started``,
+``creating_documents``, ``creating_documents_multiple``, ``editing_documents``, ``editing_documents_multiple``,
+``importing_documents``, ``replacing_whole_document_collection``, ``deleting_documents_multiple``,
+``localization``, ``code_generation``, ``schema_editing``, and ``database_parameter``.
+
+Reference lists are exposed as resources: ``charon://languages`` and the enumerations under ``charon://enums/``
+(``data-type``, ``import-mode``, ``export-mode``, ``validation-options``, ``schema-type``, ``id-generator-type``,
+and ``bulk-change-status``).
+
+To inspect everything the server offers, run the MCP inspector:
 
 .. code-block:: sh
 
@@ -309,8 +357,12 @@ AI clients that support OpenAPI-based tool use (such as those using function-cal
 an OpenAPI schema) can configure that URL as an API tool source. Authentication is done
 with a bearer token equal to your ``CHARON_API_KEY`` value.
 
-.. seealso::
+----
 
-   - :doc:`/web/rest` - REST API reference for the ``charon.live`` service
-   - :doc:`command_line` - full CLI reference, including all ``DATA`` and ``GENERATE`` verbs
-   - :doc:`cicd` - using Charon in automated pipelines
+See also
+--------
+
+- :doc:`REST API <../web/rest>` - the API of the ``charon.live`` service
+- :doc:`Command Line Interface <command_line>` - all ``DATA`` and ``GENERATE`` verbs
+- :doc:`Schema Editing <commands/data_schema>`
+- :doc:`CI/CD Integration <cicd>`
