@@ -1,9 +1,18 @@
 Creating a Custom Editor with Angular
-====================================
+=====================================
 
 Charon is a flexible data modeling web application that supports user-defined custom editors for fields and documents. By leveraging **Web Components**, Charon allows developers to seamlessly integrate reusable UI components that can be packaged and distributed via NPM.
 
 This guide walks you through the process of preparing and packaging a Charon-compatible extension. It assumes proficiency with Angular and modern frontend tooling.
+
+Read :doc:`Extensions Overview <overview>` first for how extensions are packaged and loaded, and
+:doc:`Implementing a Property Editor <implementing_property_editor>` for the interface the component implements.
+
+.. contents:: On this page
+   :local:
+   :depth: 2
+
+----
 
 Introduction to Web Components
 ------------------------------
@@ -17,6 +26,8 @@ Web Components are a set of standardized browser APIs that allow developers to c
 Web Components are framework-agnostic, making them ideal for embedding in applications like Charon.
 
 Charon loads user-defined Web Components dynamically at runtime. Each component is registered via a known selector and associated with supported data types and usage contexts (e.g., form property, grid column).
+
+----
 
 Step-by-Step: Building a Color Picker Editor
 --------------------------------------------
@@ -151,6 +162,8 @@ Ensure your ``package.json`` includes the following:
 
 Ensure your component runs independently of Angular’s `zone.js`. This improves performance and prevents interference between extensions. Refer to Angular documentation for zoneless application setup.
 
+----
+
 Debugging & Local Testing
 -------------------------
 
@@ -214,6 +227,8 @@ Versioning
 
 Always increment the ``version`` field in ``package.json`` between builds to ensure Charon detects updates.
 
+----
+
 Publishing
 ----------
 
@@ -223,6 +238,8 @@ Your custom editor will then be available in the schema designer for relevant pr
 .. image:: https://raw.githubusercontent.com/gamedevware/charon/main/docs/assets/schema_designer_select_extension_editor.png
   :width: 800
   :alt: Schema Designer with Custom Editor
+
+----
 
 See also
 --------

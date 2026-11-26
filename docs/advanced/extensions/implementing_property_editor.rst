@@ -17,6 +17,12 @@ When the editor is rendered, Charon sets ``valueControl`` to allow your componen
 - Add custom validation.
 - Respond to focus events.
 
+.. contents:: On this page
+   :local:
+   :depth: 2
+
+----
+
 ``ValueControl``
 ----------------
 
@@ -121,6 +127,8 @@ Example:
     return () => valueControl.removeValidators(validateValue);
   }, [valueControl]);
 
+----
+
 Reaching Host Services
 ----------------------
 
@@ -136,6 +144,8 @@ control tree:
 
 That gives the document being edited, its schema, and the document-level services - game data queries, dialogs,
 notifications, undo/redo, and persisted UI state. See :doc:`Host Services <host_services>`.
+
+----
 
 See also
 --------
