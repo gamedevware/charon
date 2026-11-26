@@ -1,5 +1,5 @@
 ﻿Working with Source Code (C# 4.0)
-=============================
+=================================
 
 .. note::
    **Tier 1 Support:** The C# 4.0 code generator provides complete Tier 1 support. This includes full formula execution (interpreter), patching during load, and language idiomatic features.

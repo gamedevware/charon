@@ -57,10 +57,12 @@ Or you can access specific documents by their ``id`` or *Unique* properties:
 Formulas
 --------
 
-Formulas are currently not supported.
+Each formula property generates a class with the parsed expression tree in its ``expression`` field. There is no
+interpreter: ``invoke`` throws ``NotImplementedException``, so evaluating a formula is up to your own code, which can
+walk ``expression``. See :doc:`Formula Expression AST <../advanced/formula_expression_ast>` for the tree format.
 
 Extension of Generated Code
--------------------------
+---------------------------
 
 Customizing Metadata
 ^^^^^^^^^^^^^^^^^^^^

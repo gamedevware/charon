@@ -5,7 +5,7 @@
    **Tier 1 Support:** The UE C++ code generator provides complete Tier 1 support. This includes full formula execution (interpreter), patching during load, and language idiomatic features.
 
 .. warning::
-    The source code for Unreal Engine requires a `plugin <https://www.fab.com/listings/8cdfd7af-e1e9-4c97-b28d-d4b196767824>`_ to be installed to function. If you get compilation errors, make sure the plugin is `installed and enabled <../unreal_engine/overview>`_.
+    The source code for Unreal Engine requires a `plugin <https://www.fab.com/listings/8cdfd7af-e1e9-4c97-b28d-d4b196767824>`_ to be installed to function. If you get compilation errors, make sure the plugin is installed and enabled, see :doc:`Unreal Engine Plugin Overview <../unreal_engine/overview>`.
 
 Accessing game data during runtime is possible by utilizing the generated source code.
 
@@ -35,6 +35,8 @@ The following C++ code creates ``UGameData`` class and loads your game data into
   {
     // Handle failure
   }
+
+Without patches, ``TryLoad(GameDataStream.Get(), EGameDataFormat::Json)`` loads the data in one call.
 
 The file ``RpgGameData.gdjs`` could be :doc:`published <publication>` game data or original database file (.gdjs or .gdmp).  
   
@@ -177,7 +179,7 @@ behaviour and is not persisted to the source file.
    ``TryLoad`` returns.
 
 Extension of Generated Code
--------------------------
+---------------------------
 
 Customizing Metadata
 ^^^^^^^^^^^^^^^^^^^^^^

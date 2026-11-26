@@ -24,7 +24,7 @@ The source code generation system is organized into three support tiers:
 - **Tier 2 (Advanced):** Includes all Tier 3 features, plus: formulas parsed into AST (no interpreter),
   built-in Json/MessagePack reader, full game data class with helper functions/classes, and union types.
   Supported by **Haxe**.
-- **Tier 1 (Complete):** Includes all Tier 2 features, plus: full formulas support (ASP interpreter),
+- **Tier 1 (Complete):** Includes all Tier 2 features, plus: full formulas support (AST interpreter),
   patching during load support, and language idiomatic features. Supported by **C# 4.0**, **C# 7.3**,
   **TypeScript**, and **UE C++**.
 
@@ -70,7 +70,7 @@ Step 2. Customize Generation
    * - **Game Data Class Name**
      - Name of the root class the game loads and then reads collections from. Must be a valid identifier.
    * - **Document Class Name**
-     - Name of the base class every document type inherits from.
+     - Name of the base class every schema inherits from.
    * - **Code Namespace**
      - Namespace the generated types are placed in. Reads **Code Package Name** for Haxe, is required for
        the two C# targets, and is absent for TypeScript, UE C++, and Lua, which have no equivalent.
@@ -163,6 +163,18 @@ Both plugins generate code with a single button, without the wizard.
 
 Either way, regenerate after changing the structure of the data - adding a property, renaming a schema - and
 not after merely editing values.
+
+
+----
+
+JSON Schema
+-----------
+
+Besides source code, Charon can describe the data format as a `JSON Schema <https://json-schema.org/>`_, for
+validating files or generating models in a language Charon has no generator for. The **Generate JSON Schema**
+wizard on the dashboard offers four kinds of document: **Game Data**, **Patch**, **Import**, and **Formula Expression
+Tree**, and ends with a file to download. The command line equivalent is
+:doc:`GENERATE JSONSCHEMA <../advanced/commands/generate_json_schema>`, which explains what each kind describes.
 
 ----
 

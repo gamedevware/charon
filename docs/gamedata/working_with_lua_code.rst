@@ -1,5 +1,5 @@
 Working with Source Code (Lua)
-=============================
+==============================
 
 .. note::
    **Tier 3 Support:** The Lua code generator provides Tier 3 support. This includes basic game data class, schema types, enums, and JSON/Message Pack reading (via external table deserialization).

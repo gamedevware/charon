@@ -19,7 +19,7 @@ The following C# code creates ``GameData`` class and loads your game data into m
   
   var fileStream = File.OpenRead("RpgGameData.gdjs"); // or .json
   var gameData = new GameData(fileStream, new Formatters.GameDataLoadOptions { 
-    Format = Formatters.Format.Json,
+    Format = Formatters.GameDataFormat.Json,
     // Patches = new [] { patchStream1, patchStream2, ... }
   });
   fileStream.Dispose();
@@ -148,7 +148,7 @@ The intended usage pattern is: **load once, read many times, never write**.
    classes with :ref:`partial classes <partial-classes>` instead.
 
 Extension of Generated Code
--------------------------
+---------------------------
 
 .. _partial-classes:
 

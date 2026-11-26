@@ -1,5 +1,5 @@
-Working with Source Code (Type Script)
-=============================
+Working with Source Code (TypeScript)
+=====================================
 
 .. note::
    **Tier 1 Support:** The TypeScript code generator provides complete Tier 1 support. This includes full formula execution (interpreter), patching during load, and language idiomatic features.
@@ -11,7 +11,7 @@ This section provides examples using default class names, but it is possible to 
 Loading Game Data
 -----------------
 
-The following Type Script code creates ``GameData`` class and loads your game data into memory.
+The following TypeScript code creates ``GameData`` class and loads your game data into memory.
 
 .. code-block:: js
 
@@ -72,7 +72,7 @@ Formulas inherit the ``Function`` type and can be invoked as-is or with ``invoke
 
 Formula's parameters are passed as arguments of ``invoke`` method.  
 
-Any non-game data related types are imported from ```formula.known.types.ts``, which should be created by the developer and have all required types exported.
+Any non-game data related types are imported from ``formula.known.types.ts``, which you create next to the generated files and in which you export all required types. Until it exists the compiler reports ``Cannot find module 'formula.known.types'``; an empty file is enough if no formula uses outside types.
 Here is an example of a ``formula.known.types.ts`` file:
 
 .. code-block:: js
@@ -80,7 +80,7 @@ Here is an example of a ``formula.known.types.ts`` file:
   import { MyFormulaContext } from '../my.formula.context';
 
   // example of re-exporting MyFormulaContext type.
-  export MyFormulaContext;
+  export { MyFormulaContext };
 
   // example of Assets.Scripts.CheckContext.  
   export namespace Assets.Scripts {
@@ -91,7 +91,7 @@ Here is an example of a ``formula.known.types.ts`` file:
 
 
 Extension of Generated Code
--------------------------
+---------------------------
 
 Customizing Decorators
 ^^^^^^^^^^^^^^^^^^^^^^
