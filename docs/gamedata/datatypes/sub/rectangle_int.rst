@@ -3,6 +3,11 @@ Integer Rectangle
 
 The ``Integer Rectangle`` (``RectangleInt``) is a sub-type of the :doc:`Text <../all/text>` data type used to store four integer values representing a rectangle. The components represent ``X``, ``Y``, ``Width``, and ``Height``, in that order. Values are separated by spaces and must be parsed from the string before use at runtime.
 
+Property Setup
+--------------
+
+The value is stored in a ``Text`` property whose :doc:`Specification <../../schemas/specification>` contains ``editor=<id>``, with the id ``int-rectangle``. Choosing the type from the **Composite Types** submenu when adding a property sets this for you.
+
 UI Behavior
 -----------
 

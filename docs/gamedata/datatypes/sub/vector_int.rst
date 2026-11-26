@@ -3,6 +3,11 @@ Integer Vector 2/3/4
 
 The ``Integer Vector 2/3/4`` is a sub-type of the :doc:`Text <../all/text>` data type used to store a group of 2, 3, or 4 integer (whole number) values. Values are separated by spaces and must be parsed from the string before use at runtime.
 
+Property Setup
+--------------
+
+The value is stored in a ``Text`` property whose :doc:`Specification <../../schemas/specification>` contains ``editor=<id>``, with the id ``int-vector2``, ``int-vector3``, or ``int-vector4``. Choosing the type from the **Composite Types** submenu when adding a property sets this for you.
+
 UI Behavior
 -----------
 

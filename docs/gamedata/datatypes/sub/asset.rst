@@ -64,7 +64,7 @@ The meaning of "relative path" for asset references depends on how the game data
   This behavior can be customized using either:
   
   - The ``--gameAssetsPath`` CLI argument:  
-    ``dotnet tool charon ./gamedata.gdjs --gameAssetsPath "C:/Projects/MyGame/"``
+    ``dnx dotnet-charon -- ./gamedata.gdjs --gameAssetsPath "C:/Projects/MyGame/"``
   
   - The ``STANDALONE__GAMEASSETSPATH`` environment variable.
 

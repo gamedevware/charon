@@ -30,7 +30,7 @@ Specification
      ``displayTextTemplate=Item%3A+%7BName%7D%2C+Count%3A+%7BCount%7D``  
      (renders as: `Item: {Name}, Count: {Count}`)  
    
-   - ``localOnly`` - Limits the selection to documents defined within the current document. References from other documents will be excluded from the drop-down list.
+   - ``localOnly`` - Limits the selection to documents defined within the current document. References from other documents will be excluded from the dropdown list.
    
      Example:  
      ``localOnly=true``  

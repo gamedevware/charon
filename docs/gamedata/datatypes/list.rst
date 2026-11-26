@@ -19,8 +19,8 @@ When a property should be selected from a defined set of options, :doc:`PickList
 By selecting data types according to their intended purpose, developers can ensure better validation, clearer data organization, and more predictable behavior across tools and runtime systems.
 
 
-Data Types
-----------
+Supported Data Types
+--------------------
 
 +-------------------------------------------------------+-----------------------------------------------------------------+--------------------------------------------------+
 | Data Type                                             | Description                                                     | Example                                          |
@@ -60,7 +60,7 @@ Composite Types
 +-------------------------------------------------------+-----------+-----------------------------------------------------------------+
 | Composite Type                                        | Base Type | Description                                                     |
 +-------------------------------------------------------+-----------+-----------------------------------------------------------------+
-| :doc:`Asset Path <sub/asset>`                         | Text      | A relative path to a single game asset.                         |
+| :doc:`Asset Path <sub/asset>`                         | Text      | A relative path to a game asset; a collection variant.          |
 +-------------------------------------------------------+-----------+-----------------------------------------------------------------+
 | :doc:`Vector 2/3/4 <sub/vector>`                      | Text      | A group of 2, 3, or 4 decimal values (e.g., position or scale). |
 +-------------------------------------------------------+-----------+-----------------------------------------------------------------+

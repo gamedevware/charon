@@ -5,6 +5,11 @@ The ``Tag`` data type is a sub-type of the :doc:`Text <../all/text>` data type a
 
 The ``Tag Collection`` is a collection variant of this type and it is used to store multiple tags. Each tag is separated by the `` `` (space) character.  
 
+Property Setup
+--------------
+
+The value is stored in a ``Text`` property whose :doc:`Specification <../../schemas/specification>` contains ``editor=<id>``, with the id ``tags`` (a single set) or ``tags-collection``. Choosing the type from the **Composite Types** submenu when adding a property sets this for you.
+
 UI Behavior
 -----------
 
@@ -36,4 +41,4 @@ See also
 
 - :doc:`Data Types <../list>`
 - :doc:`Text <../all/text>`
-- :doc:`Multi Pick List <../all/multi_pick_list>`
+- :doc:`Multi-Pick List <../all/multi_pick_list>`

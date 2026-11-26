@@ -3,6 +3,11 @@ Rectangle
 
 The ``Rectangle`` is a sub-type of the :doc:`Text <../all/text>` data type used to store four decimal values representing a rectangle. The components represent ``X``, ``Y``, ``Width``, and ``Height``, in that order. Values are separated by spaces and must be parsed from the string before use at runtime.
 
+Property Setup
+--------------
+
+The value is stored in a ``Text`` property whose :doc:`Specification <../../schemas/specification>` contains ``editor=<id>``, with the id ``rectangle``. Choosing the type from the **Composite Types** submenu when adding a property sets this for you.
+
 UI Behavior
 -----------
 
@@ -23,7 +28,7 @@ Example
 Parsing
 -------
 
-**Unity (C#) example:**
+**Unity (C#) example** (values always use ``.`` as the decimal separator, so parse with the invariant culture - ``using System.Globalization;``):
 
 .. code-block:: cs
 
@@ -31,10 +36,10 @@ Parsing
   var boundsString = uiElement.Bounds; // -> "50.0 100.0 200.5 25.0"
   var components = boundsString.Split(' ');
   var bounds = new Rect(
-      float.Parse(components[0]), // X
-      float.Parse(components[1]), // Y
-      float.Parse(components[2]), // Width
-      float.Parse(components[3])  // Height
+      float.Parse(components[0], CultureInfo.InvariantCulture), // X
+      float.Parse(components[1], CultureInfo.InvariantCulture), // Y
+      float.Parse(components[2], CultureInfo.InvariantCulture), // Width
+      float.Parse(components[3], CultureInfo.InvariantCulture)  // Height
   );
 
 **Unreal Engine (C++) example:**

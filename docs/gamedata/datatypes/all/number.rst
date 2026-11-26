@@ -22,7 +22,7 @@ Source Code Type
 Uniqueness
    Numbers can be marked as unique.
 Size
-   32 or 64bit
+   32 or 64bit, set with **Size In Bits** (see :doc:`Property <../../properties/property>`). The generated type follows it.
 Specification 
    Numbers support the following specification parameters:
    

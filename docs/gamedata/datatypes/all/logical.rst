@@ -22,6 +22,12 @@ The ``Logical`` type is ideal for:
 
 This makes the ``Logical`` type a versatile and lightweight choice for many decision-driven properties in schema design.
 
+Editors
+-------
+
+The property's :doc:`Specification <../../schemas/specification>` can pick how the value is edited with
+``editor=<id>``: ``logical-dropdown``, ``logical-toggle``, ``logical-button-toggle``, or ``logical-checkbox``.
+
 Comparison with MultiPickList
 -----------------------------
 

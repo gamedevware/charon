@@ -46,6 +46,10 @@ Example
   3        // Apple(1) | Banana(2) - both selected
   "Apple, Banana"  // comma-separated string names also accepted
 
+Each number is the sum of the **values** of the selected options (Apple=1, Banana=2, Cherry=4, ...), so it is a bit
+mask. On import, names are matched case-insensitively and converted to that sum. A text containing a name that matches no option is stored as empty (``null``),
+bits that match no option are dropped, and a JSON array of names is not accepted.
+
 See also
 --------
 

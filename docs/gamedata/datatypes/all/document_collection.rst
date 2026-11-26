@@ -42,6 +42,9 @@ One example use case for ``DocumentCollection`` is storing a list of items in a 
       ]
   }
 
+Every embedded document has its own ``Id``. When an imported item has none, it is assigned one automatically by the
+embedded schema's :doc:`Id Generator <../../properties/id_property>`, so the items above are stored with generated Ids.
+
 See also
 --------
 

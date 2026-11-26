@@ -32,7 +32,7 @@ Specification
      ``displayTextTemplate=Item%3A+%7BName%7D%2C+Count%3A+%7BCount%7D``  
      (renders as: `Item: {Name}, Count: {Count}`)  
    
-   - ``localOnly`` - Limits the selection to documents defined within the current document. References from other documents will be excluded from the drop-down list.  
+   - ``localOnly`` - Limits the selection to documents defined within the current document. References from other documents will be excluded from the dropdown list.  
    
      Example:  
      ``localOnly=true``  
@@ -50,7 +50,9 @@ Example
 .. code-block:: js
   
   [{ "Id": "Sword" }, { "Id": "Gold" }]
-  ["Sword", "Gold"] // just raw Ids are also accepted
+
+Each item is a reference object. Unlike a single :doc:`Reference <reference>`, a collection does not accept bare Id strings
+(``["Sword", "Gold"]``): on import such items are dropped and the collection ends up empty.
 
 See also
 --------

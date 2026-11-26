@@ -41,9 +41,12 @@ Example
   1 // on-disk stored as integers
   "Apple" // string values also valid
 
+On import, an option name is matched case-insensitively and converted to its value. A value that matches no option
+is stored as empty (``null``).
+
 See also
 --------
 
 - :doc:`Data Types <../list>`
-- :doc:`Multi Pick List <multi_pick_list>`
+- :doc:`Multi-Pick List <multi_pick_list>`
 - :doc:`Integer <integer>`

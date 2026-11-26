@@ -3,6 +3,11 @@ Vector 2/3/4
 
 The ``Vector 2/3/4`` is a sub-type of the :doc:`Text <../all/text>` data type used to store a group of 2, 3, or 4 decimal values. These values are space-separated and must be parsed from the string before use at runtime.
 
+Property Setup
+--------------
+
+The value is stored in a ``Text`` property whose :doc:`Specification <../../schemas/specification>` contains ``editor=<id>``, with the id ``vector2``, ``vector3``, or ``vector4``. Choosing the type from the **Composite Types** submenu when adding a property sets this for you.
+
 UI Behavior
 -----------
 
@@ -23,7 +28,7 @@ Example
 Parsing
 -------
 
-**Unity (C#) example:**
+**Unity (C#) example** (values always use ``.`` as the decimal separator, so parse with the invariant culture - ``using System.Globalization;``):
 
 .. code-block:: cs
 
@@ -31,9 +36,9 @@ Parsing
   var startingLocationString = hero.StartingLocation; // -> "120.1 56.3 30.0"
   var components = startingLocationString.Split(' ');
   var startingLocation = new Vector3(
-      float.Parse(components[0]),
-      float.Parse(components[1]),
-      float.Parse(components[2])
+      float.Parse(components[0], CultureInfo.InvariantCulture),
+      float.Parse(components[1], CultureInfo.InvariantCulture),
+      float.Parse(components[2], CultureInfo.InvariantCulture)
   );
 
 **Unreal Engine (C++) example:**
