@@ -232,7 +232,7 @@ See also
 --------
 
 - :doc:`Filling Documents <filling_documents>`
-- :doc:`Creating Document Type (Schema) <creating_schema>`
+- :doc:`Creating a Schema <creating_schema>`
 - :doc:`Data Types <datatypes/list>`
 - :doc:`Internationalization <../advanced/internationalization>`
 - :doc:`Validation <../advanced/validation>`

@@ -244,7 +244,7 @@ Changing What the Columns Are
 or change its data type, use ``Actions`` → ``Design``: it opens the schema of the current collection in the
 schema editor. Saving there updates the grid.
 
-See :doc:`Creating Document Type (Schema) <creating_schema>` and :doc:`Schema <schemas/schema>` for the
+See :doc:`Creating a Schema <creating_schema>` and :doc:`Schema <schemas/schema>` for the
 fields of that form.
 
 ----
@@ -348,7 +348,7 @@ See also
 
 - :doc:`Basic Navigation and User Interface Overview <basics>`
 - :doc:`Editing a Document <document_form>`
-- :doc:`Creating Document Type (Schema) <creating_schema>`
+- :doc:`Creating a Schema <creating_schema>`
 - :doc:`Importing and Exporting Data <../advanced/import_export>`
 - :doc:`Validation <../advanced/validation>`
 - :doc:`Publishing Game Data <publication>`

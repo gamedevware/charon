@@ -16,6 +16,9 @@ This property is always named ``Id`` and must satisfy the following constraints:
   - MultiPickList
   - PickList
 
+A ``Text`` Id may contain only Latin letters, digits, and underscores; anything else (a space, a hyphen, an accented
+letter) is rejected with the error ``InvalidIdFormat``.
+
 Generated Id
 -------------
 
@@ -130,4 +133,4 @@ See also
 - :doc:`Property <property>`
 - :doc:`Shared Property <shared_property>`
 - :doc:`All Data Types <../datatypes/list>`
-- :doc:`Creating Document Type (Schema) <../creating_schema>`
+- :doc:`Creating a Schema <../creating_schema>`

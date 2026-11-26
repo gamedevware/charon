@@ -89,5 +89,5 @@ See also
 - :doc:`Shared Property <../properties/shared_property>`
 - :doc:`Specification <specification>`
 - :doc:`All Data Types <../datatypes/list>`
-- :doc:`Creating Document Type (Schema) <../creating_schema>`
+- :doc:`Creating a Schema <../creating_schema>`
 - :doc:`Editing a Document <../document_form>`

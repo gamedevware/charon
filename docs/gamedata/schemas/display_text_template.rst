@@ -14,7 +14,7 @@ For example, consider the following document:
     "Tasks": [ /* ... */ ]
   }
 
-By default, this document would be displayed in UI lists simply as ``"1"``. This can be improved by defining a custom **Display Name Template** for the :doc:`Schema <schema>`.
+By default, this document would be displayed in UI lists simply as ``"1"``. This can be improved by setting a **Display Text Template** on the :doc:`Schema <schema>`, in the schema's form.
 
 For instance, the template:
 
@@ -27,7 +27,7 @@ would render the document's label as:
 Template Syntax
 ---------------
 
-The display name template is a string that may include *replaceable expressions* enclosed in curly braces (``{}``). These expressions support a subset of C-style syntax and can reference any top-level or nested property of the document.
+The display text template is a string that may include *replaceable expressions* enclosed in curly braces (``{}``). These expressions support a subset of C-style syntax and can reference any top-level or nested property of the document.
 
 Property Access
 ^^^^^^^^^^^^^^^
@@ -45,7 +45,7 @@ Supported Data Types
 +------------------------+------------------------+
 | Number                 | ``1`` or ``3.14``      |
 +------------------------+------------------------+
-| Boolean                | ``true`` or ``true``   |
+| Boolean                | ``true`` or ``false``  |
 +------------------------+------------------------+
 | null                   | ``null``               |
 +------------------------+------------------------+
@@ -69,51 +69,54 @@ Binary Operators
 
 The following binary expressions are supported:
 
-+-----------------------------+----------------------------------------------+
-| Operator                    | Example                                      |
-+=============================+==============================================+
-| Subtract                    | ``TotalPrice - BasePrice``                   |
-+-----------------------------+----------------------------------------------+
-| Add                         | ``BaseDamage + BonusDamage``                 |
-+-----------------------------+----------------------------------------------+
-| Concatenate                 | ``"Quest #" + Id``                           |
-+-----------------------------+----------------------------------------------+
-| Division                    | ``CriticalChance / CurseDebuff``             |
-+-----------------------------+----------------------------------------------+
-| Multiplication              | ``DropRate * 100.0``                         |
-+-----------------------------+----------------------------------------------+
-| Power                       | ``Damage ** CriticalChance``                 |
-+-----------------------------+----------------------------------------------+
-| Modulo                      | ``Slots % SlotPerPage``                      |
-+-----------------------------+----------------------------------------------+
-| Bitwise AND                 | ``DamageFlags & AdditionalDamageFlags``      |
-+-----------------------------+----------------------------------------------+
-| Bitwise OR                  | ``DamageTypes | ResistanceTypes``            |
-+-----------------------------+----------------------------------------------+
-| Bitwise XOR                 | ``ResistanceTypes ^ HealingTypes``           |
-+-----------------------------+----------------------------------------------+
-| Bitwise Left Shift          | ``Flags << 1``                               |
-+-----------------------------+----------------------------------------------+
-| Bitwise Right Shift         | ``Flags >> 1``                               |
-+-----------------------------+----------------------------------------------+
-| Logical AND (short-circuit) | ``CanWalk && CanRun``                        |
-+-----------------------------+----------------------------------------------+
-| Logical OR (short-circuit)  | ``HasHead || CanBeHeadshoted``               |
-+-----------------------------+----------------------------------------------+
-| Greater Than                | ``Count > MaxCount``                         |
-+-----------------------------+----------------------------------------------+
-| Greater Than or Equal       | ``Count >= MaxCount``                        |
-+-----------------------------+----------------------------------------------+
-| Less Than                   | ``HP < MaxHP``                               |
-+-----------------------------+----------------------------------------------+
-| Less Than or Equal          | ``HP <= MaxHP``                              |
-+-----------------------------+----------------------------------------------+
-| Equal To                    | ``Type == "RepeatableQuest"``                |
-+-----------------------------+----------------------------------------------+
-| Not Equal To                | ``Description != null``                      |
-+-----------------------------+----------------------------------------------+
-| Coalesce                    | ``Nickname ?? Name``                         |
-+-----------------------------+----------------------------------------------+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Operator
+     - Example
+   * - Subtract
+     - ``TotalPrice - BasePrice``
+   * - Add
+     - ``BaseDamage + BonusDamage``
+   * - Concatenate
+     - ``"Quest #" + Id``
+   * - Division
+     - ``CriticalChance / CurseDebuff``
+   * - Multiplication
+     - ``DropRate * 100.0``
+   * - Power
+     - ``Damage ** CriticalChance``
+   * - Modulo
+     - ``Slots % SlotPerPage``
+   * - Bitwise AND
+     - ``DamageFlags & AdditionalDamageFlags``
+   * - Bitwise OR
+     - ``DamageTypes | ResistanceTypes``
+   * - Bitwise XOR
+     - ``ResistanceTypes ^ HealingTypes``
+   * - Bitwise Left Shift
+     - ``Flags << 1``
+   * - Bitwise Right Shift
+     - ``Flags >> 1``
+   * - Logical AND (short-circuit)
+     - ``CanWalk && CanRun``
+   * - Logical OR (short-circuit)
+     - ``HasHead || CanBeHeadshoted``
+   * - Greater Than
+     - ``Count > MaxCount``
+   * - Greater Than or Equal
+     - ``Count >= MaxCount``
+   * - Less Than
+     - ``HP < MaxHP``
+   * - Less Than or Equal
+     - ``HP <= MaxHP``
+   * - Equal To
+     - ``Type == "RepeatableQuest"``
+   * - Not Equal To
+     - ``Description != null``
+   * - Coalesce
+     - ``Nickname ?? Name``
 
 
 Ternary Operator
@@ -218,8 +221,6 @@ See also
 --------
 
 - :doc:`Schema <schema>`
+- :doc:`Specification <specification>`
 - :doc:`Property <../properties/property>`
-- :doc:`Id Property <../properties/id_property>`
-- :doc:`Shared Property <../properties/shared_property>`
-- :doc:`All Data Types <../datatypes/list>`
-- :doc:`Creating Document Type (Schema) <../creating_schema>`
+- :doc:`Creating a Schema <../creating_schema>`

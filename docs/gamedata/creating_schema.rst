@@ -1,54 +1,98 @@
-Creating Document Type (Schema)
-===============================
+Creating a Schema
+=================
 
-Schema
-------
+A **schema** is the blueprint for one kind of game data: it lists the properties every document of that kind has,
+the way a table has columns. Before you can fill in a single item, quest, or enemy, you describe it with a schema.
+This page covers how to plan schemas and the three ways to create one in the editor.
 
-Schema is essential for organizing and defining game data in a structured framework. In the context of game data modeling, a schema serves as a blueprint or template that establishes the structure and properties of a particular type of data entity in a game. It defines the columns or fields that represent the various attributes of the entity, similar to how a table has columns or a spreadsheet has cells.
+.. contents:: On this page
+   :local:
+   :depth: 2
+
+----
+
+Why Model with Schemas
+----------------------
 
 .. figure:: ./enemy_schema_example.png
 
-Benefits of Structured Data
----------------------------
+- **Organization** - structure, properties, and relationships of game data are defined in one place.
+- **Validation** - data types, allowed values, and requirements are checked for you, so errors surface in the
+  editor instead of in the game. See :doc:`Validation <../advanced/validation>`.
+- **Consistency** - every document of a schema has the same properties and naming.
+- **Interoperability** - a well-defined schema is what localization tools, analytics, and asset pipelines read, and
+  what the generated source code is built from. See :doc:`Generating Source Code <generating_source_code>`.
 
-Data Organization
-^^^^^^^^^^^^^^^^^
+----
 
-The organization of game data into logical entities and attributes is facilitated by the schema. This blueprint or template defines the structure, properties, and relationships of different entities and attributes within the game data, ensuring efficient storage, retrieval, and management.
+Planning Your Schemas
+---------------------
 
-Data Validation
-^^^^^^^^^^^^^^^
+Work from the game design to the data, in three steps.
 
-The integrity and adherence to predefined rules of the game data are ensured through the validation capabilities of the schema. Constraints and validations, such as data types, allowed values, and dependencies, can be defined, preventing errors and inconsistencies in the game data.
-
-Data Consistency
-^^^^^^^^^^^^^^^^
-
-Consistency across the game data is achieved through the standardized structure and rules provided by the schema. It enforces a consistent naming convention, attribute definitions, and relationships between entities, thereby enhancing coherence and simplifying collaboration.
-
-Data Interoperability
-^^^^^^^^^^^^^^^^^^^^^
-
-Interoperability and integration with external systems or tools are facilitated by a well-defined schema. By establishing a common language and structure, the schema enables seamless data exchange and collaboration with localization tools, analytics platforms, and asset pipelines.
-
-Analyzing Game Requirements
----------------------------
+1. Analyze the requirements
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ./general_design.png
 
-This step involves analyzing the game requirements to understand the design and functionality of the game. It includes studying the game design document and identifying key features, gameplay mechanics, and data elements that need to be captured and represented in the game.
+Go through the game design document and list the features, gameplay mechanics, and data they need.
 
-Identifying Schemas and Relationships 
---------------------------------------
+2. Identify schemas and relationships
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ./design_entities.png
-In this step, schemas and their relationships within the game are identified. Schemas can be objects, characters, locations, items, quests, or any other significant element in the game. Relationships define how these entities are connected or interact with each other.
 
-Defining Schemas and Properties
+Each significant thing in the game - an item, a quest, a character, a location - is usually a schema. Note how they
+connect: a quest *refers* to an item, an enemy *contains* its stats. Those become
+:doc:`Reference <datatypes/all/reference>` and :doc:`Document <datatypes/all/document>` properties.
+
+3. Define the properties
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. figure:: ./define_schema_property.png
+
+For each schema list the attributes it needs - name, description, stats - and pick a
+:doc:`data type <datatypes/list>` for each. Several schemas often share a common part; see
+:doc:`Implementing Inheritance <inheritance>`.
+
+----
+
+Creating a Schema in the Editor
 -------------------------------
 
-.. figure:: define_schema_property.png
-This step involves defining schemas to represent the structure and properties of the game data. A schema serves as a blueprint or template for a specific type of data entity, specifying its properties, attributes, and relationships. Properties describe the characteristics and attributes of an entity, such as its name, description, stats, or any other relevant information.
+The **New Schema** button on the dashboard has a dropdown with the available methods; the side navigation also has
+**Add new schema**. See :doc:`Basic Navigation and User Interface Overview <basics>`. The methods are:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Method
+     - What it does
+   * - **Create New Schema (Default)**
+     - Defines a new schema using the standard form editor. You set the name, then add properties one by one.
+   * - **Generate Schema with AI**
+     - Opens a wizard with three steps: **Name**, **Tuning**, and **Summary**. Name the schema; on **Tuning**, the AI
+       suggests the schema or schemas to create, and you refine them by typing requests until the design fits. **Create**
+       makes them.
+   * - **Import from TS Interface**
+     - Creates schemas from a TypeScript interface you paste into the wizard, so existing type definitions do not
+       have to be modeled again.
+
+When naming a schema use a singular noun, for example ``Quest``, ``Item``, or ``Enemy``. The name becomes the class
+name in generated source code, so it must be a valid identifier; see :doc:`Schema <schemas/schema>`.
+
+.. note::
+   AI assistance can be switched off for a project in its settings, and a subscription can limit how much
+   of it you use. Without it, use the default method or the TypeScript import.
+
+Schemas can also be created and changed from the command line and by AI assistants; see
+:doc:`DATA SCHEMA <../advanced/commands/data_schema>` and :doc:`MCP Server <../advanced/mcp>`.
+
+----
+
+Next Steps
+----------
 
 .. toctree::
    :caption: Defining Schemas
@@ -64,6 +108,7 @@ See also
 
 - :doc:`Schema <schemas/schema>`
 - :doc:`Property <properties/property>`
+- :doc:`Data Types <datatypes/list>`
 - :doc:`Implementing Inheritance <inheritance>`
 - :doc:`Filling Documents <filling_documents>`
 - :doc:`Publishing Game Data <publication>`

@@ -3,7 +3,10 @@
 
 A **Shared Property** is a :doc:`Schema <../schemas/schema>` property that syncs data type-related configuration with other properties of the same name across different schemas. When a shared property is modified in one schema, all other synced properties with the same shared name are updated accordingly.
 
-Shared properties can be unlinked (or "decoupled") at any time, converting them into independent, schema-specific properties.
+Properties are linked by giving them the same **Sync Name** in the :doc:`property <property>` form. Shared properties can be unlinked (or "decoupled") at any time, converting them into independent, schema-specific properties.
+
+Use it when several schemas need the same thing - a ``Damage Type`` pick list used by weapons, spells, and enemies, for
+instance - so that adding an option once adds it everywhere.
 
 Replicated Parameters
 ---------------------
@@ -40,6 +43,5 @@ See also
 - :doc:`Schema <../schemas/schema>`
 - :doc:`Property <property>`
 - :doc:`Id Property <id_property>`
-- :doc:`Shared Property <shared_property>`
 - :doc:`All Data Types <../datatypes/list>`
-- :doc:`Creating Document Type (Schema) <../creating_schema>`
+- :doc:`Creating a Schema <../creating_schema>`

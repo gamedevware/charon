@@ -119,7 +119,7 @@ Tips and Keyboard Shortcuts
 See also
 --------
 
-- :doc:`Creating Document Type (Schema) <creating_schema>`
+- :doc:`Creating a Schema <creating_schema>`
 - :doc:`Filling Documents <filling_documents>`
 - :doc:`Editing a Document <document_form>`
 - :doc:`Publishing Game Data <publication>`

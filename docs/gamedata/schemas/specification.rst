@@ -3,6 +3,12 @@ Specification
 
 The ``Specification`` field is a flexible extension point available on both :doc:`Schema <schema>` and :doc:`Property <../properties/property>` documents. It enables developers to attach additional metadata in a standardized format that can be used for custom logic in UI field editors, source code generation, or other tooling integrations.
 
+.. contents:: On this page
+   :local:
+   :depth: 2
+
+----
+
 Overview
 --------
 
@@ -14,6 +20,8 @@ For example:
 
     icon=table&group=Combat
 
+----
+
 Use Cases
 ---------
 
@@ -24,14 +32,14 @@ The `Specification` field is commonly used for:
   
   .. code-block::
 
-     icon=table&category=Gameplay&hideInMenu=true
+     icon=table&group=Gameplay
 
 - **Property editor extensions**:  
   Pass configuration values to custom editors:
   
   .. code-block::
 
-     colorFormat=RGB&alpha=true
+     editor=ext-conversation-editor
 
 - **Source code generation**:  
   Customize how types or methods are generated:
@@ -39,6 +47,69 @@ The `Specification` field is commonly used for:
   .. code-block::
 
      typeName=MyEnum&csAttribute=Obsolete
+
+----
+
+Known Keys
+----------
+
+Keys that Charon itself reads. Extensions and your own tooling can define more.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 14 58
+
+   * - Key
+     - On
+     - Meaning
+   * - ``icon``
+     - Schema
+     - Icon shown next to the schema in the navigation menu.
+   * - ``group``
+     - Schema
+     - Folder path of the schema in the navigation menu, sections separated by ``/``.
+   * - ``displayTextTemplate``
+     - Schema
+     - The :doc:`Display Text Template <display_text_template>` of the schema.
+   * - ``menuVisibility``
+     - Schema
+     - Whether the schema is shown in the navigation menu. See :doc:`Schema <schema>`.
+   * - ``display``
+     - Property
+     - ``Hidden`` keeps the property out of the document form.
+   * - ``editor``
+     - Schema, property
+     - Id of an extension's editor to use instead of the built-in one. See
+       :doc:`Extensions <../../advanced/extensions/overview>`.
+   * - ``csAttribute``, ``tsAttribute``, ``uecppAttribute``, ``haxeAttribute``
+     - Schema, property
+     - A custom attribute written into the generated code of that language. Repeat the key to add several. See
+       :doc:`Working with C# Code <../working_with_csharp_code_7_3>`.
+   * - ``csBaseType``, ``tsBaseType``, ``uecppBaseType``, ``haxeBaseType``
+     - Schema
+     - A base type or interface for the generated class of that language. Repeat the key to add several.
+   * - ``typeName``
+     - Property
+     - Name of the type generated for a pick list, multi-pick list, or formula; see
+       :doc:`Pick List <../datatypes/all/pick_list>` and :doc:`Formula <../datatypes/all/formula>`.
+   * - ``precision``, ``displayPrecision``
+     - Property
+     - Decimal places stored and shown for a :doc:`Number <../datatypes/all/number>`.
+   * - ``param.<name>``, ``resultType``, ``knownType``
+     - Property
+     - Parameters, result type, and known types of a :doc:`Formula <../datatypes/all/formula>`.
+   * - ``localOnly``
+     - Property
+     - Limits a :doc:`Reference <../datatypes/all/reference>` to documents inside the current document.
+   * - ``pathFilter``
+     - Property
+     - Filters the documents a :doc:`Reference <../datatypes/all/reference>` can point to by their path (a JSON Pointer;
+       ``*`` for all, empty for root-level documents only).
+
+The data type pages list the keys of each type, and the editor offers most of them as fields of their own, so you
+rarely write the string by hand.
+
+----
 
 Encoding Guide
 --------------
@@ -80,11 +151,15 @@ To encode values manually using Excel formulas:
     =ENCODEURL("icon") & "=" & ENCODEURL("sword") & "&" & ENCODEURL("group") & "=" & ENCODEURL("Items and Stuff")
 
 
+----
+
 Best Practices
 --------------
 
 - **Use lowercase or camelCase for keys** to ensure consistency.
 - **Avoid spaces or special characters** in keys; values should always be encoded.
+
+----
 
 See also
 --------
@@ -93,5 +168,5 @@ See also
 - :doc:`Property <../properties/property>`
 - :doc:`Schema <schema>`
 - :doc:`All Data Types <../datatypes/list>`
-- :doc:`Creating Document Type (Schema) <../creating_schema>`
+- :doc:`Creating a Schema <../creating_schema>`
 
