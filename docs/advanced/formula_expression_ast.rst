@@ -349,6 +349,8 @@ MemberResolve
 
 Resolves a named member (variable, property, field, method, or type) optionally relative to another expression. This is also used to reference formula parameters by name.
 
+The TypeScript interpreter also accepts ``PropertyOrField`` as an alias of ``MemberResolve``.
+
 
 - ``expressionType``: ``"MemberResolve"``
 - ``name`` *(string)* - The member name to resolve.
@@ -870,6 +872,8 @@ Member bindings are used inside ``MemberInit`` nodes to specify how object membe
 
 AssignmentBinding
 ~~~~~~~~~~~~~~~~~
+
+(The TypeScript interpreter also accepts ``Assignment`` as an alias of ``AssignmentBinding``.)
 
 Assigns a value to a named member.
 

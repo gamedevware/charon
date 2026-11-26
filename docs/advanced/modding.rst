@@ -22,7 +22,7 @@ A typical modding setup consists of three parts:
 2. **The Charon editor**, launched locally by the player (or by your game) against a copy of that
    file, with schema editing disabled.
 3. **Patch files** describing the mod's changes relative to the base data, loaded by the game at
-   startup through the generated ``Load()`` code.
+   startup through the generated loader code.
 
 ----
 
@@ -81,7 +81,7 @@ a CLI-only operation - there is no UI action for it:
    dnx dotnet-charon -- DATA CREATEPATCH \
      --dataBase1 "./gamedata.json" \
      --dataBase2 "./mods/gamedata_copy.json" \
-     --output "./mods/my_mod.gdpatch" \
+     --output "./mods/my_mod.json" \
      --outputFormat json
 
 Patch files are small, composable, and independent of each other as long as they touch
@@ -105,12 +105,12 @@ C# example:
 .. code-block:: csharp
 
    var gameData = new GameData(gameDataStream, new Formatters.GameDataLoadOptions {
-       Format = Formatters.Format.Json,
+       Format = Formatters.GameDataFormat.Json,
        Patches = new[] { modPatchStream1, modPatchStream2 }
    });
 
 A simple mod-loading convention: scan a ``mods/`` folder for patch files at startup and pass
-them all to ``Load()`` in a deterministic order (e.g. alphabetical, or driven by a mod manifest).
+them all to the game data constructor in a deterministic order (e.g. alphabetical, or driven by a mod manifest).
 
 ----
 
@@ -118,7 +118,11 @@ How Patches Are Merged at Load Time
 ------------------------------------
 
 Runtime patching follows the same deterministic principles as the editor-side
-:doc:`document merge logic <merge_logic>`. The core rules, in short:
+:doc:`document merge logic <merge_logic>`, with one difference: it is strict about deleted documents. The
+deleted-and-recreated rules below apply **only when the game loads patches**, where several mods may change the same
+documents and the result cannot be corrected by hand. At design time, ``DATA APPLYPATCH`` and ``DATA IMPORT`` follow
+the editor merge logic, and a document that a patch recreates incompletely can simply be fixed afterwards. The core
+rules, in short:
 
 - If the patch **provides a value** for a property → the result uses the patch value.
 - If the patch **does not provide a value** (the property key is absent) → the original
@@ -131,7 +135,8 @@ Runtime patching follows the same deterministic principles as the editor-side
 On top of that, for whole documents inside a patch, the **presence of the** ``Id`` **field**
 decides how the entry is applied - the ``Id`` *value* is irrelevant:
 
-**No** ``Id`` **field** - a *partial update*. The entry's fields are merged into the existing
+**No** ``Id`` **field** - a *partial update*, matched by the key the entry is listed under. (At design time such
+an entry is never matched and becomes a new document; see :doc:`Document Merge Logic <merge_logic>`.) The entry's fields are merged into the existing
 document. A partial update cannot resurrect a deleted document - if the document was removed
 by an earlier patch, it stays deleted:
 

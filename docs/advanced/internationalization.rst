@@ -1,13 +1,18 @@
-﻿===========================
-Internationalization (i18n)
+﻿Internationalization (i18n)
 ===========================
 
 Charon supports localization by enabling text data to be stored in multiple languages using the :doc:`Localized Text <../gamedata/datatypes/all/localized_text>` data type. This allows game data to be exported for translation, modified externally, and imported back after localization.
 
 Supported interchange formats are `XLIFF <https://en.wikipedia.org/wiki/XLIFF>`_ (XML Localization Interchange File Format) version 1 and 2, `XLSX <https://en.wikipedia.org/wiki/Office_Open_XML>`_ spreadsheets and `JSON <https://www.json.org/json-en.html>`_. These formats are suitable for translation workflows involving external tools or localization teams.
 
+.. contents:: On this page
+   :local:
+   :depth: 2
+
+----
+
 Overview
-========
+--------
 
 Everything related to translation lives on one page: **Settings** → **Internationalization**. It has three
 sections, which also correspond to the three stages of a localization workflow:
@@ -25,8 +30,10 @@ Common use cases include:
 - Sending text data to third-party localization vendors.
 - Automating translation pipelines with CLI tools.
 
+----
+
 Configuring Languages
-=====================
+---------------------
 
 Open **Settings** → **Internationalization** and use the first card to declare the project's languages.
 
@@ -67,8 +74,10 @@ Add target languages:
 Language values are `BCP 47 <https://en.wikipedia.org/wiki/IETF_language_tag>`_ tags, e.g. ``en-US``,
 ``es-ES``, ``fr``.
 
+----
+
 Localization (l10n)
-===================
+-------------------
 
 The **Localization (l10n)** card is the entry point for the export/import round trip.
 
@@ -81,13 +90,15 @@ The **Localization (l10n)** card is the entry point for the export/import round 
    Keep the document structure stable between export and import. If schemas and documents change
    significantly in the meantime, some translated entries can no longer be matched and will be lost.
 
+----
+
 Exporting Translatable Text
-===========================
+---------------------------
 
 Click **Export Text** to open the **Export Localization Data** wizard.
 
 Step 1. Pick Format
--------------------
+^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ./internationalization_export_window.png
 
@@ -104,7 +115,7 @@ Step 1. Pick Format
 +---------------------------+--------------------------------------------------------------------+
 
 Step 2. Languages
------------------
+^^^^^^^^^^^^^^^^^
 
 .. figure:: ./internationalization_export_languages_window.png
 
@@ -113,13 +124,13 @@ Pick the **Source Language** (the text translators will read, usually the primar
 see what is already done.
 
 Step 3. Select Collections
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Limit the export to specific document collections, or leave everything selected to export all localizable
 text. Narrowing the scope keeps vendor files small when only part of the content changed.
 
 Step 4. Summary
----------------
+^^^^^^^^^^^^^^^
 
 Review the choices and start the export. The resulting file is downloaded through the browser.
 
@@ -143,19 +154,21 @@ Key parameters:
 
 See :doc:`DATA I18N EXPORT <commands/data_i18n_export>` for the full parameter list.
 
+----
+
 Importing Translated Data
-=========================
+-------------------------
 
 Click **Import Text** to open the **Import Localization Data** wizard.
 
 Step 1. From
-------------
+^^^^^^^^^^^^
 
 Choose where the translated data comes from - a **File** on your device, or the **Clipboard** for pasted
 JSON text.
 
 Step 2. File Input
-------------------
+^^^^^^^^^^^^^^^^^^
 
 .. figure:: ./internationalization_import_window.png
 
@@ -170,13 +183,13 @@ Two options are available on this step:
 - **Perform a dry run and don't persist changes** - runs the whole import and reports what would happen
   without writing anything. Always worth doing before the first import of a vendor's file.
 
-Step 3. Select Collections
---------------------------
+Step 3. Select Collections to Import
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Restrict the import to specific collections, if the file covers more than you want to update.
 
 Step 4. Languages
------------------
+^^^^^^^^^^^^^^^^^
 
 .. figure:: ./internationalization_import_languages_window.png
 
@@ -186,7 +199,7 @@ relevant to this import - typically the target language alone, leaving the sourc
 settings are added automatically when the import completes.
 
 Step 5. Summary
----------------
+^^^^^^^^^^^^^^^
 
 Review and run the import.
 
@@ -210,8 +223,10 @@ Key parameters:
 
 See :doc:`DATA I18N IMPORT <commands/data_i18n_import>` for the full parameter list.
 
+----
+
 Machine Translation
-===================
+-------------------
 
 Machine translation pre-populates target language fields as a **first draft** for translators to review. It
 speeds up the initial pass on large amounts of text but does not replace professional translation for final
@@ -221,7 +236,7 @@ The feature is available in the cloud and server editions and is enabled per-pro
 When it is off, the **Machine Translation** card is not shown.
 
 Translating the Whole Project
------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ./internationalization_machine_translation.png
 
@@ -246,7 +261,7 @@ Step 3 shows progress. A project-wide translation scans all documents and may ta
 on the settings card reflects the running operation.
 
 Translating a Single Document
------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The same three scopes are available for one document from the document form's **Actions** menu →
 **Translate Texts**.
@@ -260,8 +275,10 @@ refreshed immediately.
    Machine translation has no CLI command. For automated pipelines, use the export/import workflow with an
    external translation service.
 
+----
+
 Working with Translation Teams
-==============================
+------------------------------
 
 The standard human-translation workflow with Charon:
 
@@ -292,8 +309,10 @@ The standard human-translation workflow with Charon:
 7. Repeat for each target language. CI/CD scripts can automate steps 3 and 6 for continuous localization
    pipelines.
 
+----
+
 Best Practices
-==============
+--------------
 
 - Use **XLIFF** for integration with professional translation software or localization platforms.
 - Use **Spreadsheet (.xlsx)** when working with translators familiar with spreadsheet tools.
@@ -302,14 +321,18 @@ Best Practices
 - Keep schema changes and translation rounds apart - restructuring documents between export and import
   loses translated entries.
 
+----
+
 Unsupported Formats
-===================
+-------------------
 
 While Charon may accept other serialization formats (e.g., BSON, MsgPack) on import, compatibility for
 internationalization workflows is only guaranteed for XLIFF, XLSX and JSON.
 
-Additional Resources
-====================
+----
+
+See also
+--------
 
 - :doc:`Importing and Exporting Data <import_export>`
 - :doc:`DATA EXPORT <commands/data_export>`

@@ -64,19 +64,25 @@ Creating a Patch
 Patch file format
 ^^^^^^^^^^^^^^^^^
 
-The patch file follows the standard game data JSON format.:
+The patch file follows the standard game data JSON format. Under ``Collections`` it is keyed first by the **Id of
+the schema** (the schema name is accepted as well when applying), then by the ``Id`` of each changed document. A document value is the new state of that document; ``null``
+means the document was deleted. For an ``Item`` schema whose Id is ``6b083a81aac54c1f50b3bb47``, a patch that deleted
+``Rusty``, added ``Axe`` and changed ``Sword`` reads:
 
 .. code-block:: json
 
    {
      "Collections": {
-       "Item": {
-         "IronSword": { Id: "IronSword", "Name": "Iron Sword", "Damage": 20 }, // addition
-         "OldSword": { "Damage": 18 }, // modification
-         "RustySword": null // deletion
+       "6b083a81aac54c1f50b3bb47": {
+         "Rusty": null,
+         "Axe": { "Id": "Axe", "Damage": 5 },
+         "Sword": { "Id": "Sword", "Damage": 12 }
        }
      }
    }
+
+A document that carries its ``Id`` replaces the existing one, so it can also bring back a deleted document; see
+:doc:`Modding Support <modding>` and :doc:`Document Merge Logic <merge_logic>` for the rules.
 
 ----
 

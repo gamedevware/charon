@@ -1,6 +1,19 @@
 Game Data Structure
 ===================
 
+A game data file stores the schemas, the project settings, and every document of a project in one document: a
+JSON object, or the same structure in MessagePack or BSON. This page is the reference for that structure, for
+anyone who reads or produces the file without Charon - a custom importer, an analysis script, a build tool.
+
+.. contents:: On this page
+   :local:
+   :depth: 2
+
+----
+
+Overview
+--------
+
 .. graphviz::
 
    digraph gamedata {
@@ -15,10 +28,12 @@ Game Data Structure
       "Collections" -> "<Schema-Name>";
    }
 
+----
+
 .. _GameDataStructure_GameData:
-=========
+
 Game Data
-=========
+---------
 
 .. tab-set::
 
@@ -75,10 +90,12 @@ Game Data
           }
         }
 
+----
+
 .. _GameDataStructure_ProjectSettings:
-================
+
 Project Settings
-================
+----------------
 
 .. tab-set::
 
@@ -89,7 +106,7 @@ Project Settings
       - ``PrimaryLanguage`` (string): Primary language for localizable text in the project (language ID in BCP-47 format).  
       - ``Languages`` (string): Alternative languages for localizable text in the project (semicolon-delimited list of language IDs in BCP-47 format).  
       - ``Copyright`` (string): Copyright information for the project.  
-      - ``Version`` (string): Version of the current file, represented as four numbers separated by dots (Major.Minor.Build.Revision).  
+      - ``Version`` (string): Version of the game data, three dot-separated numbers with an optional fourth and an optional ``-suffix`` (for example ``1.4.0``, ``1.4.0.2``, ``1.4.0-rc1``). See :doc:`Publishing Game Data <../gamedata/publication>`.  
 
    .. tab-item:: Example
 
@@ -104,10 +121,12 @@ Project Settings
           "Version": "1.0.0.0" 
         } 
 
+----
+
 .. _GameDataStructure_Schema:
-======
+
 Schema
-======
+------
 
 .. tab-set::
 
@@ -153,10 +172,12 @@ Schema
           ]
         }
 
+----
+
 .. _GameDataStructure_SchemaProperty:
-===============
+
 Schema Property
-===============
+---------------
 
 .. tab-set::
 

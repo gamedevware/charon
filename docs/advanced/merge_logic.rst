@@ -169,6 +169,10 @@ empty modified collection means "no changes", not "clear the collection".
 The Partial-Document Resurrection Caveat
 -----------------------------------------
 
+This caveat is about design time (``DATA APPLYPATCH`` and ``DATA IMPORT``), where an incomplete document can be
+fixed after the merge. Loading patches in the game follows stricter rules for deleted documents; see
+:doc:`Modding Support <modding>`.
+
 A subtle but important edge case arises when:
 
 1. A document was **deleted** from the original (original is ``null`` or absent).
@@ -228,6 +232,28 @@ error.
 
 - If the resurrection is intentional but the document is expected to be incomplete,
   skip the validation step and fix the document via a follow-up import.
+
+----
+
+Documents Without an Id
+-----------------------
+
+Documents are matched by their ``Id``, and **only** by it. At design time (``DATA APPLYPATCH``, ``DATA IMPORT``) an
+incoming document that has no ``Id`` field matches nothing, so it is never merged into an existing document: it is
+created as a new one, and its ``Id`` comes from the schema's :doc:`Id Generator <../gamedata/properties/id_property>`
+(with ``None``, a name of the form ``<Schema>_<ObjectId>``). In a patch, the key the entry is listed under is not used
+for matching either.
+
+.. code-block:: json
+
+   { "Collections": { "Item": { "Sword": { "Damage": 99 } } } }
+
+Applied to data that already has an ``Item`` with the ``Id`` ``Sword``, this patch leaves that item unchanged and
+adds a second one with a generated ``Id``. To change an existing document, include its ``Id`` and only the properties
+that change.
+
+Loading patches in the game differs here: there an entry without an ``Id`` *is* matched, by the key it is listed
+under, and merged as a partial update; see :doc:`Modding Support <modding>`.
 
 ----
 

@@ -1,4 +1,3 @@
-============================
 Importing and Exporting Data
 ============================
 
@@ -21,7 +20,7 @@ Both directions are wizards in the editor, and both have a CLI equivalent for au
 ----
 
 Where Import and Export Live
-============================
+----------------------------
 
 Both operations have two entry points.
 
@@ -42,10 +41,10 @@ A document list has the same two operations scoped to one collection, in its **A
 ----
 
 Exporting Data
-==============
+--------------
 
 Step 1. Select Collections
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ./export_collections_window.png
 
@@ -57,7 +56,7 @@ The **Metadata** folder holds the project's schema definitions. Leave it ticked 
 describe its own structure, untick it to export documents alone.
 
 Step 2. Pick Format
--------------------
+^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ./export_format_window.png
 
@@ -76,7 +75,7 @@ Step 2. Pick Format
 +---------------------+----------------------------------------------------------------------+
 
 Step 3. Summary
----------------
+^^^^^^^^^^^^^^^
 
 .. figure:: ./export_summary_window.png
 
@@ -111,7 +110,7 @@ Key parameters:
 See :doc:`DATA EXPORT <commands/data_export>` for the full parameter list.
 
 Quick Export Without the Wizard
--------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Export To** in a collection's **Actions** menu downloads that collection immediately in the chosen format -
 JSON, Message Pack, BSON or Spreadsheet - with no steps to click through. It is the fast path when you just
@@ -120,10 +119,10 @@ want the current collection on disk.
 ----
 
 Importing Data
-==============
+--------------
 
 Step 1. Import Mode
--------------------
+^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ./import_mode_selection_window.png
 
@@ -164,13 +163,13 @@ Two checkboxes on this step change how the import behaves:
   writes nothing. Worth doing before any import you have not run before.
 
 Step 2. From
-------------
+^^^^^^^^^^^^
 
 Choose **File** to pick a file from your device, or **Clipboard** to paste JSON text directly into the
 wizard.
 
 Step 3. File Input / Clipboard Input
-------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 For **File**, browse to the file. Accepted formats are JSON (``.json``), Message Pack (``.msgpack``), BSON
 (``.bson``) and Spreadsheet (``.xlsx``); anything else is rejected on this step with an *Unknown file
@@ -178,7 +177,7 @@ format* error. For **Clipboard**, paste a JSON object into the text area - it is
 you leave the field.
 
 Step 4. Select Collections
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ./import_collections_window.png
 
@@ -192,7 +191,7 @@ If the file cannot be read, this step shows *Failed to peek into imported data* 
 lose the ability to narrow the collection list.
 
 Step 5. Summary
----------------
+^^^^^^^^^^^^^^^
 
 .. figure:: ./import_summary_filtered_updated_window.png
 
@@ -233,7 +232,7 @@ The **⋮** menu offers:
 - **Re-run With Save** - re-runs a dry run for real. Available only after a dry run.
 
 Faster Paths
-------------
+^^^^^^^^^^^^
 
 Dragging a data file onto a document list - the grid turns into a *Drop files here to import* target -
 opens the import wizard with the file, the collection and **Create and Update** already filled in, so it
@@ -269,7 +268,7 @@ See :doc:`DATA IMPORT <commands/data_import>` for the full parameter list.
 ----
 
 Validation During Import
-========================
+------------------------
 
 Imported documents pass through the same validation engine as documents edited in the UI, but the profile
 differs between the wizard and the command line - and the two defaults are opposites.
@@ -315,10 +314,10 @@ See :doc:`Validation <validation>` for what each flag does.
 ----
 
 Working with Exported Data
-==========================
+--------------------------
 
 Modifying Exported Data
------------------------
+^^^^^^^^^^^^^^^^^^^^^^^
 
 Exported data can be edited by hand or with a script. A single value with `yq`:
 
@@ -330,7 +329,7 @@ The same file can be converted to another format, restructured, or generated fro
 what comes back matches the expected shape.
 
 Creating Data from Scratch
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Data files can be authored externally and imported, provided they conform to the required structure: a
 ``Collections`` object holding an array of documents per schema.
@@ -348,7 +347,7 @@ Data files can be authored externally and imported, provided they conform to the
 See :doc:`Game Data Structure <game_data_structure>` for the full format specification.
 
 Document Identification
------------------------
+^^^^^^^^^^^^^^^^^^^^^^^
 
 - Omit ``Id`` and one is generated.
 - Provide ``Id`` if the document is referenced elsewhere in the data.
@@ -357,7 +356,7 @@ Document Identification
   occurrence of the same placeholder resolves to the same generated identifier across the whole import.
 
 Partial Updates
----------------
+^^^^^^^^^^^^^^^
 
 In the update modes documents need not be complete. A file containing only the identifier and the changed
 properties is enough:
@@ -370,8 +369,10 @@ properties is enough:
 
 Everything not mentioned keeps its current value.
 
+----
+
 See also
-========
+--------
 
 - :doc:`Validation <validation>`
 - :doc:`Publishing Game Data <../gamedata/publication>`

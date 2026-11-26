@@ -144,8 +144,8 @@ when *Clipboard* was chosen on step 1; pasted text must be a valid JSON object.
 A file with any other extension is rejected on this step, before anything is sent to the server.
 **Restore** on this step starts the process.
 
-Step 3. Summary
-^^^^^^^^^^^^^^^
+Step 3. Restore Summary
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ./restore_summary_window.png
 
@@ -198,8 +198,53 @@ Use **Export** when preparing data for the game runtime or for external tools.
 
 ----
 
-Scheduled Automated Backups
------------------------------
+Scheduled Backups in the Web Application
+----------------------------------------
+
+On the server, a project is backed up automatically. The copies are called **restore points**, and they are
+managed on the same **Project Settings** → **Backup** page, in a **Backup Schedule** card below the manual backup
+card.
+
+A project that has never been configured behaves as if it had this schedule: enabled, every day at 3:00
+(``0 3 * * *``), restore points kept for 30 days, with at least the 7 most recent always kept.
+
+The card shows the current **Schedule**, the **Destination**, and the **Last backup**. **Backup Now** takes a
+restore point immediately, and **Edit backup schedule** (or **Configure Schedule**, when none is set) opens the
+settings. A warning appears when the last scheduled backup failed.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Setting
+     - Meaning
+   * - **Backup automatically**
+     - Turns the schedule on or off.
+   * - **Schedule**
+     - A preset - every hour, every 6 or 12 hours, daily at 3:00, daily at midnight, weekly on Sunday at 3:00 - or
+       **Custom...** with a **Cron schedule** in the form ``minute hour day-of-month month day-of-week``.
+   * - **Retention (days)**
+     - Restore points older than this many days are deleted.
+   * - **Minimum restore points**
+     - This many of the most recent restore points are always kept, however old they are.
+   * - **Destination**
+     - **Auto Selected Storage**, **Server Storage**, or **External Storage**, which uses an S3 or FTPS key from
+       :doc:`Workspace Settings <../web/workspace_and_project_settings>`.
+
+Restoring a Restore Point
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Restore** in the wizard asks where to restore from; choosing a restore point lists the available ones with their
+date, size, storage, trigger (**Scheduled** or **Manual**), who took them, and the branches and contents they hold.
+When the destination has none, the wizard says so. Restoring replaces the project's content, like any other restore.
+
+If a restore cannot be finished, the project is rolled back to the state it was in before it started. A restore
+point can be refused when it is damaged, was taken from another project, or has no primary branch.
+
+----
+
+Scheduled Backups from the CLI
+------------------------------
 
 .. tab-set::
 
