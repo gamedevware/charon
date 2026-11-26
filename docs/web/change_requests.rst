@@ -102,7 +102,7 @@ made on, so it survives a reload and comes back the next time you open the reque
 after 30 days without changes, and when the request is merged. **Reset decisions...**, in the menu next to
 **Complete...**, forgets them all and starts the review again from the defaults.
 
-1. **Schema.** Changes to document types (schemas), their properties, shared properties and the project settings are
+1. **Schema.** Changes to schemas, their properties, shared properties and the project settings are
    compared first, and each is decided as a whole: a property, or the project settings document with all its fields.
    A schema change reshapes the data of every document of that schema, so schema is settled before data is compared.
    The list groups schema items under the schema they belong to. Once the last schema conflict is decided, documents

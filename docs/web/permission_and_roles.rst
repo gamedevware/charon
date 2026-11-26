@@ -18,7 +18,7 @@ Open **Project Settings** → **Members**.
 
 .. figure:: ./project_members_window.png
 
-The **Access to the project** column is a drop-down per member - changing it takes effect immediately. The
+The **Access to the project** column is a dropdown per member - changing it takes effect immediately. The
 ``...`` menu at the end of the row expels the member from the project.
 
 Only an **Administrator** can change roles or invite people. Workspace owners and workspace administrators
@@ -84,7 +84,7 @@ What Each Role Can Do
      - \-
      - yes
 
-Delete or transfer a project is a workspace-level action, available to the **Workspace Owner** and to
+Deleting or transferring a project is a workspace-level action, available to the **Workspace Owner** and to
 **Workspace Administrators** only. Within a project they have everything an Administrator has.
 
 .. note::
@@ -103,7 +103,7 @@ Inviting a Member
 
 The invited person appears in the list right away with the invitation state next to them - *sent*,
 *email sent*, or *declined* - and picks up their role as soon as they accept. New members start as Viewers
-unless you change the drop-down.
+unless you change the dropdown.
 
 The number of members a project can have depends on the subscription plan; the page warns when the limit is
 reached.

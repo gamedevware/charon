@@ -1,40 +1,54 @@
 Migrating to Web Application
 ============================
 
-To migrate to the web application, you only need to backup your game data in your current editor and restore it in the web application.  
+Moving game data from the standalone editor, a Unity or Unreal Engine plugin, or any other local project to
+the web application takes a backup in the current editor and a restore into an empty web project.
+Schemas, documents, and project settings travel together.
 
-In short: project settings include a backup and restore feature. You make a backup in one place, and you can restore it in another. This is how you can transfer game data to another project.  
+----
 
-Step 1: Backup Data Step by Step
--------------------------
+Step 1. Back Up the Local Game Data
+-----------------------------------
 
-1. Open your game data in the editor (Standalone, Unity ...)
-2. In the bottom left corner, click on the gear icon "Settings"
-3. In the left menu, select "Backup"  
-4. On the backup management page, click the "Backup" button  
-5. Choose "File" as the destination to save the backup and click "Next"  
-6. On the "Format" step, select "JSON" and click "Backup"  
-7. On the "Summary" step, click the link with a file name like ``backup_2023_11_10_11_27.json`` and save it to your computer.  
+1. Open the game data in your current editor.
+2. Open **Project Settings** → **Backup** and click **Backup**.
+3. Choose **File** as the destination, then **JSON** as the format.
+4. Save the file offered on the **Summary** step.
 
-Step 2: Restoring Backup in the Web Application
---------------------------------------
+The wizard is described in detail in :doc:`Backup and Restore <../advanced/backup_restore>`.
 
-1. On the Home screen, click on "Create Project"  
-2. Specify the project name, tags, and script language  
-3. Click the "Create" button  
-4. In the left menu, select "Backup"  
-5. On the backup management page, click the "Restore" button  
-6. Choose "File" as the source of the restore and click "Next"  
-7. Select the input file, the one you have after the backup, such as ``backup_2023_11_10_11_27.json``, and click "Restore"  
-8. Done  
+----
 
-Any data that was in this project at the time before the restore will be lost.  
+Step 2. Restore It into a Web Project
+-------------------------------------
+
+1. Sign in to `charon.live <https://charon.live>`_ and create an empty project, as described in
+   :doc:`Workspaces, Projects, and Branches <workspaces_and_projects>`.
+2. Open the project and go to **Project Settings** → **Backup**.
+3. Click **Restore**, choose **File**, and select the file saved in step 1.
+
+.. warning::
+   Restore replaces all content of the target project. Do it in a new project, or one whose data you no
+   longer need.
+
+Restoring requires the **Administrator** permission in the project; see
+:doc:`Roles and Permissions <permission_and_roles>`.
+
+----
+
+Migrating from Unity
+--------------------
+
+A Unity project can also upload its data directly through the **Connect** button instead of a backup file.
+See :doc:`Migrating to the Web Application from Unity <../unity/migrating_to_web>`.
+
+----
 
 See also
 --------
 
+- :doc:`Backup and Restore <../advanced/backup_restore>`
+- :doc:`Web Application Overview <overview>`
+- :doc:`CLI Access to Web Project <cli_access_to_web_project>`
 - :doc:`Basic Navigation and User Interface Overview <../gamedata/basics>`
-- :doc:`Publication of Game Data <../gamedata/publication>`
-- :doc:`Generating Source Code <../gamedata/generating_source_code>`
 - :doc:`Frequently Asked Questions (FAQ) <../faq>`
-- :doc:`Glossary <../glossary>`

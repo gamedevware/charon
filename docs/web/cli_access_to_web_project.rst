@@ -96,7 +96,7 @@ Pass the API Key either as an explicit parameter or as an environment variable:
      --output "./gamedata.json" \
      --outputFormat json
 
-The environment variable takes precedence when both are supplied. In CI pipelines, store the key as a
+An explicit ``--credentials`` value wins over the environment variable when both are supplied. In CI pipelines, store the key as a
 secret and inject it via ``CHARON_API_KEY`` rather than hard-coding it in pipeline files.
 
 ----

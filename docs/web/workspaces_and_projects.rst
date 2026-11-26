@@ -173,7 +173,7 @@ Three ways to trigger a push are available:
 
    .. figure:: ./workspaces_and_projects_push_branch_window.png
 
-   Source and target are both drop-downs, so the direction can be corrected here, and the dialog names the
+   Source and target are both dropdowns, so the direction can be corrected here, and the dialog names the
    branch about to be overwritten in red. **Game Data Version** stamps a semantic version onto the source
    branch as part of the push - the same field as
    :doc:`Data Version <../gamedata/publication>` in the project settings, so a promotion and a version bump
@@ -186,12 +186,12 @@ Three ways to trigger a push are available:
    .. code-block:: bash
 
       curl -X PUT \
-        "https://charon.live/api/project/{projectId}/branch/dev/" \
+        "https://charon.live/api/v1/project/{projectId}/branch/dev/" \
         -H "Authorization: Bearer $CHARON_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{ "destinationBranchName": "staging" }'
 
-   The operation is synchronous; a ``200`` response means the push completed
+   The operation is synchronous; a ``204`` response means the push completed
    successfully.
 
 **CLI (BACKUP + RESTORE)**
@@ -255,7 +255,7 @@ the same pattern works with any CI system.
          - name: Push dev branch into staging
            run: |
              curl -X PUT \
-               "https://charon.live/api/project/${{ secrets.CHARON_PROJECT_ID }}/branch/dev/" \
+               "https://charon.live/api/v1/project/${{ secrets.CHARON_PROJECT_ID }}/branch/dev/" \
                -H "Authorization: Bearer ${{ secrets.CHARON_API_KEY }}" \
                -H "Content-Type: application/json" \
                -d '{ "destinationBranchName": "staging" }'

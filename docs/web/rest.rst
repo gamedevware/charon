@@ -39,21 +39,22 @@ Request and Response Formats
 All endpoints default to ``application/json``. Use the ``Accept`` and
 ``Content-Type`` headers to switch between supported formats.
 
-+------------------------------------------------------+-----------------------------+
-| Format                                               | Media type                  |
-+======================================================+=============================+
-| JSON (default)                                       | ``application/json``        |
-+------------------------------------------------------+-----------------------------+
-| MessagePack (binary, compact)                        | ``application/x-msgpack``   |
-+------------------------------------------------------+-----------------------------+
-| BSON                                                 | ``application/bson``        |
-+------------------------------------------------------+-----------------------------+
-| Excel                                                | ``application/vnd.          |
-|                                                      | openxmlformats-officedocument|
-|                                                      | .spreadsheetml.sheet``      |
-+------------------------------------------------------+-----------------------------+
-| XLIFF (translation)                                  | ``application/xliff+xml``   |
-+------------------------------------------------------+-----------------------------+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Format
+     - Media type
+   * - JSON (default)
+     - ``application/json``
+   * - MessagePack (binary, compact)
+     - ``application/x-msgpack``
+   * - BSON
+     - ``application/bson``
+   * - Excel
+     - ``application/vnd.openxmlformats-officedocument.spreadsheetml.sheet``
+   * - XLIFF (translation)
+     - ``application/xliff+xml``
 
 Most data endpoints also support these formats for both request bodies and
 responses. Prefer MessagePack for large payloads in performance-sensitive
@@ -89,7 +90,7 @@ Response Envelope
 
 Every response - success or failure - shares the same top-level JSON structure:
 
-.. code-block:: json
+.. code-block:: javascript
 
    {
      "result": { ... },
@@ -257,15 +258,18 @@ The full set of ``code`` values, grouped by category:
 
 **JSON Patch**
 
-+-------------------------------+----------------------------------------------+
-| Code                          | Meaning                                      |
-+===============================+==============================================+
-| ``invalidJsonPatchParameter`` | Patch document is malformed.                 |
-+-------------------------------+----------------------------------------------+
-| ``jsonPatchTestFailed``       | A ``test`` operation in the patch failed.    |
-+-------------------------------+----------------------------------------------+
-| ``forbiddenJsonPatchOperation``| Patch attempts a prohibited operation.      |
-+-------------------------------+----------------------------------------------+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Code
+     - Meaning
+   * - ``invalidJsonPatchParameter``
+     - Patch document is malformed.
+   * - ``jsonPatchTestFailed``
+     - A ``test`` operation in the patch failed.
+   * - ``forbiddenJsonPatchOperation``
+     - Patch attempts a prohibited operation.
 
 **Data source / transaction**
 
@@ -429,6 +433,70 @@ schema create or update operations).
 +-------------------------------+----------------------------------------------+
 | ``invalidRowCount``           | Row count specification is out of range.     |
 +-------------------------------+----------------------------------------------+
+
+----
+
+Essential Operations
+--------------------
+
+The operations a pipeline or external tool most often needs, grouped by purpose. Each name is the ``operationId`` shown in the
+`API explorer <https://charon.live/api/index.html>`_, where you will find the path, parameters, and request and
+response bodies. The explorer lists many more operations (users, billing, preferences, extensions, ...) that
+the web editor itself uses and an integration does not need.
+
+Signing In
+~~~~~~~~~~
+
+- ``issueToken``
+- ``beginApiKeyAuthenticationFlow``
+
+Discovery
+~~~~~~~~~
+
+- ``getCurrentProjects``
+- ``getProject``
+
+Documents
+~~~~~~~~~
+
+- ``findDocument``
+- ``listDocuments``
+- ``queryDocuments``
+- ``createDocument``
+- ``updateDocument``
+- ``deleteDocument``
+- ``bulkChangeDocuments``
+- ``beginTransaction``
+- ``commitTransaction``
+- ``rejectTransaction``
+
+Import, Export, and Validation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- ``export``
+- ``import``
+- ``validate``
+- ``backup``
+- ``restore``
+
+Change Tracking
+~~~~~~~~~~~~~~~
+
+- ``getHistory``
+- ``getChangeSet``
+- ``importAsChangeRequest``
+- ``createChangeRequest``
+- ``getChangeRequestChanges``
+- ``validateChangeRequest``
+- ``completeChangeRequest``
+
+Source Code and JSON Schemas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- ``generateSourceCode``
+- ``generateGameDataJsonSchema``
+- ``generatePatchJsonSchema``
+- ``generateImportJsonSchema``
 
 ----
 

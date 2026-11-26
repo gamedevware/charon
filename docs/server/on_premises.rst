@@ -38,18 +38,17 @@ Data Compatibility
 ------------------
 
 Files created by the server edition are **fully compatible** with the standalone CLI and
-engine plugins. A branch can be downloaded at any time with ``DATA BACKUP`` and opened
+engine plugins. A branch can be downloaded at any time with ``DATA BACKUP`` as an ordinary game data file and opened
 locally:
 
 .. code-block:: bash
 
    dnx dotnet-charon -- DATA BACKUP \
        --dataBase "https://charon.example.com/view/data/MyGame/main/" \
-       --output myGame_main.zip \
+       --output myGame_main.json \
        --credentials "$CHARON_API_KEY"
 
-   unzip myGame_main.zip -d myGame/
-   dnx dotnet-charon -- SERVER START myGame/gamedata.json --launchDefaultBrowser
+   dnx dotnet-charon -- SERVER START myGame_main.json --launchDefaultBrowser
 
 This portability is a deliberate design decision - teams are never locked in to the hosted
 service.

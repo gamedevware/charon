@@ -27,8 +27,8 @@ shared drives. The server edition eliminates that problem:
   the latest version?" questions.
 - **Branch-based workflows** - feature branches let designers work in isolation and merge
   changes only when ready, the same way engineers use Git.
-- **Full audit trail** - every data change is attributed to a user with a timestamp,
-  satisfying compliance and post-mortem requirements.
+- **Full audit trail** - every data change is attributed to a user with a timestamp (see
+  :doc:`Change History <../web/change_history>`).
 - **Works with existing pipelines** - the CLI and REST API are the same as the standalone
   edition, so CI/CD scripts, engine plugins, and code generation workflows require no
   changes.
@@ -53,11 +53,9 @@ Feature Comparison
 +-------------------------------------------+------------+--------+
 | Role-based access control                 |            | ✓      |
 +-------------------------------------------+------------+--------+
-| Enterprise SSO (OAuth2, SAML, AD)         |            | ✓      |
+| Single sign-on (OAuth2)                   |            | ✓      |
 +-------------------------------------------+------------+--------+
 | API key management                        |            | ✓      |
-+-------------------------------------------+------------+--------+
-| Audit logs (auth events, command traces)  |            | ✓      |
 +-------------------------------------------+------------+--------+
 | On-premises / private cloud deployment    |            | ✓      |
 +-------------------------------------------+------------+--------+
@@ -88,9 +86,8 @@ infrastructure:
   small teams or studios without a central directory.
 - **OAuth2** - delegate authentication to any standards-compliant identity provider,
   including Google Workspace, GitHub, or an in-house IdP.
-- **SAML 2.0 / Active Directory** - for enterprise studios that require single sign-on
-  through their corporate directory. Users log in with their existing company credentials;
-  no separate Charon account needed.
+- **Enterprise single sign-on** - for studios that need SAML or Active Directory, contact support to
+  discuss options.
 - **API keys** - generated per user for CLI and REST API access in automated pipelines.
 
 Contact ``support@gamedevware.com`` to discuss SSO integration options for your studio.
