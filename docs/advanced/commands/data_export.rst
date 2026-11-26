@@ -234,9 +234,9 @@ The exported data follows the general :doc:`game data structure <../game_data_st
     }
   }
 
-------------------
+-----------------------------------
  Modifying Exported Data with `yq`
-------------------
+-----------------------------------
 
 The exported data can be accessed or modified using the `yq` tool, a lightweight and portable command-line YAML, JSON, and XML processor. `yq` uses `jq`-like syntax and supports common operations for manipulating structured data.
 

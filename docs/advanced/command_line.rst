@@ -5,6 +5,12 @@ Most of Charon functionality could be accessed via CLI commands. The application
 `GNU-style long options <https://en.wikipedia.org/wiki/Command-line_interface#Command-line_option>`_
 (``--parameterName <value>``). You should be familiar with the terminal on your OS to fully tap the potential of the CLI.
 
+.. contents:: On this page
+   :local:
+   :depth: 2
+
+----
+
 .. _CommandLine_Requirements:
 
 Requirements
@@ -26,6 +32,8 @@ Check which version you have:
 
 If the command is not found, the SDK is not installed or not on ``PATH``.
 
+----
+
 .. _CommandLine_Installation:
 
 Installation
@@ -36,7 +44,7 @@ Installation
 Option 1: dnx (recommended, .NET SDK 10+)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.NET SDK 10 introduced `dnx <https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-dnx>`_, a runner for .NET tools
+.NET SDK 10 introduced `dnx <https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-exec>`_, a runner for .NET tools
 similar to ``npx``. It downloads and executes the tool on demand without registering it in the global or local tool
 manifest. Nothing to install, nothing to add to ``PATH``:
 
@@ -177,6 +185,8 @@ Both scripts require the `dotnet <https://dotnet.microsoft.com/en-us/download>`_
         # everything after the script name is your command
         ./RunCharon.sh DATA EXPORT --help
 
+----
+
 .. _CommandLine_Verify:
 
 Verifying the installation
@@ -219,6 +229,8 @@ Run the ``VERSION`` command. It prints the tool version and exits with code ``0`
 If ``charon`` is reported as an unknown command after a global install, the .NET tools directory is missing from
 ``PATH`` — see :ref:`Adding the global tool to PATH <CommandLine_Path>`.
 
+----
+
 .. _CommandLine_Invocation:
 
 Choosing how to invoke Charon
@@ -251,6 +263,8 @@ For example, these four commands are equivalent:
   dotnet charon DATA VALIDATE --dataBase ./gamedata.json
   ./RunCharon.sh DATA VALIDATE --dataBase ./gamedata.json
 
+----
+
 Command Syntax
 --------------
 
@@ -272,6 +286,8 @@ Commands have the following syntax:
 
 Available verbs are ``INIT``, ``DATA``, ``GENERATE``, ``SERVER``, ``MCP`` and ``VERSION``. Verbs are case-insensitive;
 they are written in upper case in this documentation to stand out from parameters.
+
+----
 
 .. _CommandLine_Shells:
 
@@ -345,6 +361,8 @@ before Charon ever sees it, so always quote such values:
 
         set CHARON_API_KEY=87758CC0D7C745D0948F2A8AFE61BC81
 
+----
+
 Absolute and relative paths
 ---------------------------
 
@@ -374,6 +392,8 @@ Usage in Terminals
 
 - **macOS/Linux Terminal**:
   Paths are denoted with forward slashes (``/``). Absolute paths begin from the root (``/``), and relative paths use ``./`` for the current directory or ``../`` to go up one level.
+
+----
 
 Getting Help Text
 -----------------
@@ -416,6 +436,8 @@ The same flag works for any verb and sub-verb:
 
    commands/*
 
+----
+
 See also
 --------
 
@@ -424,5 +446,5 @@ See also
 - :doc:`Universal Parameters <commands/universal_parameters>`
 - :doc:`Game Data Structure <game_data_structure>`
 - :doc:`Schema Editing <commands/data_schema>` - change schemas and properties one command at a time
-- `dnx documentation <https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-dnx>`_
+- `dnx documentation <https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-exec>`_
 - `dotnet tool documentation <https://learn.microsoft.com/en-us/dotnet/core/tools/global-tools>`_

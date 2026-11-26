@@ -3,7 +3,7 @@ Schema Editing
 
 .. versionadded:: vNext
 
-Reads and changes schemas (document types) and their properties, one small command per change: rename a
+Reads and changes schemas and their properties, one small command per change: rename a
 property, add a field, change a type, edit pick list options.
 
 These commands are built for **agents and scripts**. People editing schemas by hand should use the
@@ -154,7 +154,7 @@ passed back:
 
 .. code-block:: bash
 
-  dotnet charon DATA SCHEMA CREATE --dataBase data.gdjs --name Quest --idGenerator ObjectId \
+  dnx dotnet-charon -- DATA SCHEMA CREATE --dataBase data.gdjs --name Quest --idGenerator ObjectId \
     --property "Title, Type: LocalizedText 200, Requirement: NotEmpty" \
                "Note, Type: Text, Default: one, two" \
                "Publication, Shared: PublicationOptions"

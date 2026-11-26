@@ -1,5 +1,5 @@
 ﻿Generate Haxe Source Code
-========================
+=========================
 
 Generates Haxe source code for game data into output directory.
 

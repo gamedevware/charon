@@ -129,8 +129,8 @@ Store it as a CI secret; never hard-code it in pipeline files.
    export CHARON_API_KEY="your-api-key-here"
    dnx dotnet-charon -- DATA EXPORT --dataBase "https://charon.live/view/data/MyGame/main/" ...
 
-Alternatively, pass credentials explicitly with ``--credentials``. The environment variable
-takes precedence when both are supplied.
+Alternatively, pass credentials explicitly with ``--credentials``. When both are supplied,
+``--credentials`` wins and the environment variable is ignored.
 
 ----
 

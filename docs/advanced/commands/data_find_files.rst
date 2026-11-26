@@ -98,6 +98,10 @@ full of unrelated files.
      # remote location with authentication (FTP)
      --output "ftp://user:password@example.com/found-files.json"
 
+--credentials
+   The API key used to access discovered files that are located on a remote server. It can also be provided in the
+   ``CHARON_API_KEY`` environment variable.
+
 This command supports :doc:`universal parameters <universal_parameters>`.
 
 ------------------

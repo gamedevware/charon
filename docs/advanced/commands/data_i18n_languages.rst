@@ -1,5 +1,5 @@
 List Translation Languages
-=========================
+==========================
 
 Get a list of supported translation languages. Primary language always shows up first in the list.
 

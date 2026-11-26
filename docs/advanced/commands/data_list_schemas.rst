@@ -3,7 +3,7 @@ List Schemas
 
 .. versionadded:: 2026.4.0
 
-Lists schema definitions (document types) configured in game data.
+Lists schema definitions configured in game data.
 
 - :ref:`CLI Installation <CommandLine_Installation>`
 - :ref:`Commands Reference <CommandLine_Commands>`

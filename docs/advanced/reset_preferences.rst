@@ -6,7 +6,7 @@ If for some reason editor behaves erratically (grids aren't displayed correctly 
 Unity plugin 
    Select in menu ``Tools → Charon → Troubleshooting → Reset Preferences``.
 CLI and Standalone 
-   Launch with ``--resetPreferences.`` parameter.
+   Launch with ``--resetPreferences`` parameter.
 Web
   Use the ``Preferences`` profile tab ``<User Icon> → Profile → Preferences``.
 

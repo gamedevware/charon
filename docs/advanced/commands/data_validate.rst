@@ -17,17 +17,15 @@ The exit code will be ``1`` if the report contains errors and the ``--output`` i
 .. code-block:: bash
 
   # local game data (windows)
-  dnx dotnet-charon -- DATA DELETE \
+  dnx dotnet-charon -- DATA VALIDATE \
     --dataBase "c:\my app\gamedata.json" \
-    --schema Item \
-    --id "Sword"
+    --output err
 
   # remote game data
-  dnx dotnet-charon -- DATA DELETE \
+  dnx dotnet-charon -- DATA VALIDATE \
     --dataBase "https://charon.live/view/data/My_Game/develop/" \
-    --schema Item \
-    --id "Sword" \
-    --credentials "<API-Key>"
+    --credentials "<API-Key>" \
+    --output err
   
 ---------------
  Parameters

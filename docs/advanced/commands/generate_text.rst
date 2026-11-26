@@ -4,9 +4,8 @@ Generate Text from Templates (Obsolete)
 | Generates text from T4 templates into output directory.
 
 .. warning::
-    This command was removed since 2025.1.1 version.  
-    It is recommended to use an IDE or open-source alternatives for generating text with T4 templates.  
-    See: `dotnet-t4 <https://github.com/mono/t4>`_  
+    This command was removed in version 2025.1.1. Run T4 templates with the
+    `dotnet-t4 <https://github.com/mono/t4>`_ tool (``dnx dotnet-t4 <template>.tt``) or from an IDE with T4 support.
 
 
 | See :doc:`GENERATE TEMPLATES <generate_templates>` to get actual T4 templates.

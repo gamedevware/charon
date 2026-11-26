@@ -1,5 +1,5 @@
 ﻿Generate TypeScript Source Code
-========================
+===============================
 
 Generates TypeScript source code for game data into output directory.
 

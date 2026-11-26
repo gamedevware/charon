@@ -122,6 +122,18 @@ Seaches for a document.
 --outputFormattingOptions
    Additional options for specified format.
 
+--select
+   Projection of the fields to include in the output, which reduces its size. Use the property name, or a JSON
+   Pointer for deeper paths.
+
+   .. code-block:: bash
+
+     # only Name and Id
+     --select Name Id
+
+     # nested property (JSON Pointer)
+     --select /Item/Name
+
 This command supports :doc:`universal parameters <universal_parameters>`.
 
 ------------------

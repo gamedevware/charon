@@ -28,7 +28,7 @@ All commands accept universal parameters and environment variables.
 Environment variables
 =====================
  
-In addition to the standard configuration redefinition `mechanism <https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-7.0#non-prefixed-environment-variables>`_ 
+In addition to the standard configuration redefinition `mechanism <https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/#non-prefixed-environment-variables>`_ 
 using environment variables, the following environment variables are also supported.
 
 CHARON_API_KEY

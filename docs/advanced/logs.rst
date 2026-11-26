@@ -1,5 +1,5 @@
 Working with Logs
-==============
+=================
 
 Charon creates a log files with various messages that may be useful for troubleshooting and debugging.
 
@@ -15,7 +15,7 @@ CLI and Standalone
     - MacOS: ``/Users/<username>/.config/Charon/logs``
     - Linux: ``/home/<username>/.config/Charon/logs``
 
-Note: Make sure to replace ``<project-directory>`` and ``<charon-directory>`` with the actual directories on your system.
+Replace ``<project-directory>`` and ``<username>`` with the actual values on your system.
 
 Logging Levels
 --------------
