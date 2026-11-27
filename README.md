@@ -2,7 +2,7 @@
 Charon — Data-Driven Game Design, Done Right
 =============================================
 
-<img width="894" alt="dashboard" src="https://raw.githubusercontent.com/gamedevware/charon/main/docs/assets/cover_github.png"/>
+<img width="900" alt="Charon game data editor with generated C# code" src="https://raw.githubusercontent.com/gamedevware/charon/main/docs/assets/cover_github.png"/>
 
 [Documentation](https://gamedevware.github.io/charon/) • [Discord](https://discord.gg/2quB5vXryd) • [Website](https://www.gamedevware.com/) • [Changelog](https://www.gamedevware.com/whats-new) • [Issues](https://github.com/gamedevware/charon/issues)  
 [[Documentation PDF]](https://gamedevware.github.io/charon/pdf/documentation.pdf)
