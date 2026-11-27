@@ -51,7 +51,7 @@ storage. **Add Key...** lets you bring your own account instead. A key is added 
    * - Purpose
      - Providers
    * - AI assistance
-     - OpenAI, Claude, OpenRouter, DeepSeek, Gemini
+     - OpenAI, Claude, DeepSeek. OpenRouter and Gemini are planned.
    * - Machine translation
      - DeepL, Google Translate
    * - Backup storage
