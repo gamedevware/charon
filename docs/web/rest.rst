@@ -7,6 +7,8 @@ branch management, code generation, validation, and more.
 
 An interactive API explorer (Swagger UI) is available at
 `https://charon.live/api/index.html <https://charon.live/api/index.html>`_.
+The explorer and the OpenAPI document at
+``/api/v1/open.api.server.yml`` describe only the public part of the REST API.
 
 .. contents:: On this page
    :local:
@@ -441,8 +443,8 @@ Essential Operations
 
 The operations a pipeline or external tool most often needs, grouped by purpose. Each name is the ``operationId`` shown in the
 `API explorer <https://charon.live/api/index.html>`_, where you will find the path, parameters, and request and
-response bodies. The explorer lists many more operations (users, billing, preferences, extensions, ...) that
-the web editor itself uses and an integration does not need.
+response bodies. The explorer lists more operations (users, workspaces, preferences, extensions, ...) that
+an integration needs less often.
 
 Signing In
 ~~~~~~~~~~
