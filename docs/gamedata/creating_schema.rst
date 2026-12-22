@@ -72,9 +72,9 @@ The **New Schema** button on the dashboard has a dropdown with the available met
    * - **Create New Schema (Default)**
      - Defines a new schema using the standard form editor. You set the name, then add properties one by one.
    * - **Generate Schema with AI**
-     - Opens a wizard with three steps: **Name**, **Tuning**, and **Summary**. Name the schema; on **Tuning**, the AI
-       suggests the schema or schemas to create, and you refine them by typing requests until the design fits. **Create**
-       makes them.
+     - Opens a new chat with the Assistant. Describe the schema you need and refine it by chatting. An answer that
+       contains a TypeScript interface carries a **Create schema...** button, which opens the import dialog with the
+       interface already filled in.
    * - **Import from TS Interface**
      - Creates schemas from a TypeScript interface you paste into the wizard, so existing type definitions do not
        have to be modeled again.
