@@ -438,6 +438,85 @@ schema create or update operations).
 
 ----
 
+Rate Limits
+-----------
+
+Heavy operations are limited per user: how many calls of the operation may run at once, and how many may start in a
+time window. The limits count the calls of one user across all their sessions and API keys. Over a limit the server
+answers ``429 Too Many Requests`` before running the call, with a ``Retry-After`` header giving the seconds to wait.
+Wait that long and send the call again; the ``charon`` command line tool and the web application do so by themselves.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 60 15 25
+
+   * - Operations
+     - At a time
+     - Calls
+   * - ``import``, ``importAsChangeRequest``, ``restore``, ``rollback``, ``bulkChangeDocuments``
+     - 2
+     - 30 per minute
+   * - ``backup``, ``backupRaw``, ``export``, ``exportRaw``
+     - 4
+     - 60 per minute
+   * - ``analyzeChangeRequest``, ``validateChangeRequest``, ``completeChangeRequest``, ``createChangeRequest``
+     - 2
+     - 30 per minute
+   * - ``checkChangeRequestPatch``
+     - 1
+     - 30 per minute
+   * - ``pushBranch``, ``createBranch``
+     - 1
+     - 10 per minute
+   * - ``createArchive``, ``uploadRestoreArchive``, ``restoreArchive``, ``verifyArchive``, ``downloadArchive``
+     - 1
+     - 10 per minute
+   * - ``generateSourceCode``, ``translate``
+     - 2
+     - 30 per minute
+   * - ``getHistory``, ``getChange``, ``getChangeDiff``, ``getChangeSet``
+     - no limit
+     - 10 per second
+
+A script that loops over many branches or files should run these calls one after another rather than in parallel,
+and honour ``Retry-After`` instead of retrying at once.
+
+The C# API client of Charon ships ``Charon.OpenApi.TooManyRequestsRetryHandler``, a ``DelegatingHandler`` that does this:
+it waits out ``Retry-After`` (a delay or a date; at least one second, two seconds when the header is absent) and sends the
+call again, for at most 10 sends and two minutes of waiting in total, then answers the ``429`` as it came. It sends again
+only a call whose body is held in memory, which every call of the generated client is.
+
+.. code-block:: csharp
+
+   var httpClient = new HttpClient(new TooManyRequestsRetryHandler(new HttpClientHandler()) {
+       MaxTotalWait = TimeSpan.FromMinutes(5),
+   }) { BaseAddress = serverAddress };
+   var client = new ServerApiClient(httpClient, formatters);
+
+Checking a Patch
+~~~~~~~~~~~~~~~~
+
+``checkChangeRequestPatch`` - ``POST /datasource/{dataSourceId}/change-request/check/`` - tells whether a patch made
+by ``DATA CREATEPATCH`` applies to a branch, without changing anything and without opening a Change Request. The body
+is the patch as JSON, at most 20 MiB unless the server sets ``Server:MaxReceivedMessageSize`` otherwise; a body this large that is mostly brackets is refused before it is parsed. The
+optional query ``baseRevisionHash`` names the revision the patch was made against, such as the ``RevisionHash`` of the
+downloaded game data; it must be the branch head or an earlier revision of it, and the head is used when it is
+omitted. Viewing the branch is enough to call it.
+
+The answer has ``applies`` and, when the patch does not apply, up to 20 ``errors``; the totals ``additions``,
+``changes`` and ``deletions`` and ``changesSchemas``; ``baseRevisionHash``, ``headRevisionHash`` and ``branchMoved``;
+and, when the branch has moved past the base, ``conflictCount`` with up to 2000 ``conflicts`` (documents both sides
+changed) and ``schemaConflicts``. Their ids are the ones the ``schemaDecisions`` and ``dataDecisions`` of a Change
+Request use.
+
+.. code-block:: bash
+
+   curl -s -X POST "https://charon.live/api/v1/datasource/{dataSourceId}/change-request/check/?baseRevisionHash={revision}" \
+     -H "Authorization: Bearer $CHARON_API_KEY" -H "Content-Type: application/json" \
+     --data-binary @items.patch.json
+
+----
+
 Essential Operations
 --------------------
 
