@@ -200,7 +200,9 @@ Limits
   open can still be completed or closed.
 - The server administrator can turn change requests off with ``ChangeRequests:IsEnabled`` set to ``false``.
   Every change request operation, proposals included, then answers *not supported*.
-- A project can hold a limited number of open proposals at once (50 by default). A proposal writes no history.
+- A project holds a limited number of open proposals at once: ``ChangeRequests:MaxOpenProposalsPerProjectUser`` (10 by
+  default) for each member of the project. A new proposal past that drops the one nobody has opened for the longest
+  time, as if it had expired. A proposal writes no history.
 - Merged and closed requests are removed after a retention period (180 days by default, configured by the
   server administrator).
 
@@ -270,6 +272,10 @@ works on it by its id.
      - ``/{changeRequestId}/reopen/``
      - ``reopenChangeRequest`` - branch requests only.
 
+``checkChangeRequestPatch`` (``POST /datasource/{dataSourceId}/change-request/check/``) diagnoses a patch made by
+``DATA CREATEPATCH`` without opening anything: whether it applies to a revision of the branch, its totals, and its
+conflicts with the branch as it is now. See :doc:`REST API <rest>`.
+
 A decision is ``accept`` or ``reject`` for an *incoming* row and ``takeSource`` or ``takeTarget`` for a *conflict*
 row. A typical client reads the schema changes, posts the schema decisions to ``analysis``, pages through
 ``changes`` with the returned ``analysisId``, calls ``validate``, and finally calls ``complete`` with all decisions.
@@ -295,6 +301,60 @@ In the Web Application
   side by side with its decision, and mark a decision remembered from an earlier review.
 - In the **Import Data** wizard, **Review the changes before applying them** opens the import as a proposal instead
   of applying it, and takes you to its page. A proposal that has expired shows a notice to import the file again.
+
+----
+
+Change Requests from the AI Agent
+---------------------------------
+
+The AI agent of the chat never writes to a branch. When it has changes for you, it builds a patch in its sandbox
+and suggests it, and the chat shows a **Change Request card**. Nothing in the branch changes until you open the
+change request and merge it.
+
+The card shows:
+
+- the title and summary the agent wrote, and the target branch;
+- the totals of the patch as it was when suggested: ``+`` documents added, ``~`` documents changed, ``-`` documents
+  deleted, for example ``+1`` ``~10`` ``-100``, and a mark when the patch also changes schemas or project settings;
+- after the change request is resolved, how many changes were accepted and rejected.
+
+The card's split button offers:
+
+- **Preview Change Request** - opens the change request on the card's branch for review, as a proposal authored by
+  you. The patch is read from the agent's sandbox at that moment, so the review shows the patch as it is now. Pressing
+  it again while that proposal is open opens the same one; after the proposal expired a new one is made. It needs the
+  right to edit the branch.
+- **View Patch JSON...** - shows the patch file read-only.
+- **Download Patch** - saves the patch file, as JSON.
+- **Reject** - closes the card without a review and tells the agent you refused the change. The message box is filled
+  with a start of a reply for you to finish; nothing is sent by itself.
+
+A Change Request the agent suggests may have conflicts with changes made on the branch since the agent downloaded it.
+By default these conflicts stay undecided, for the reviewer to resolve. When you ask the agent to resolve them, it
+merges the changes that do not overlap and asks you which side to take wherever both sides changed the same value or
+one side deleted what the other changed. It never picks a side on its own. The review then starts with those decisions
+picked; you can change every one of them before merging. Conflicts the agent did not decide are yours to resolve.
+
+A card ends in one of these states:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - State
+     - Meaning
+   * - *proposed*
+     - Waiting for you. A proposal that only expired leaves the card proposed; preview it again to make a new one.
+   * - *merged*
+     - You merged the change request; the accepted changes are in the branch.
+   * - *closed*
+     - The change request was closed without a merge: you rejected it, completed it with nothing accepted, someone
+       else closed it, or its branch was deleted or lost its history. The agent sees *rejected* only when you refused
+       the change yourself.
+
+When the patch can no longer be read - the sandbox was reset or purged, the file was removed, or the patch no longer
+applies to the branch - the card says the patch is gone and offers **Rebuild**, which asks the agent to build the
+patch again. The agent learns the outcome of a card when it next checks it; it is not woken by a merge.
 
 See also
 --------
