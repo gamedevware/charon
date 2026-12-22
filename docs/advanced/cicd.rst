@@ -17,6 +17,9 @@ Installation in CI
 Charon requires the **.NET SDK 10 or later** on the runner. With SDK 10 there is no install step at
 all - ``dnx`` fetches and runs the tool on demand, and NuGet caches it for the rest of the job.
 
+Always pass ``--yes`` to ``dnx`` in a pipeline. Without it the first run stops at a
+:ref:`download confirmation <CommandLine_DnxConfirmation>` that a runner cannot answer.
+
 .. tab-set::
 
    .. tab-item:: GitHub Actions
@@ -29,7 +32,7 @@ all - ``dnx`` fetches and runs the tool on demand, and NuGet caches it for the r
              dotnet-version: '10.x'
 
          - name: Check Charon
-           run: dnx dotnet-charon -- VERSION
+           run: dnx dotnet-charon --yes -- VERSION
 
    .. tab-item:: GitLab CI
 
@@ -37,13 +40,13 @@ all - ``dnx`` fetches and runs the tool on demand, and NuGet caches it for the r
 
          before_script:
            - apt-get install -y dotnet-sdk-10.0
-           - dnx dotnet-charon -- VERSION
+           - dnx dotnet-charon --yes -- VERSION
 
    .. tab-item:: Shell script (any runner)
 
       .. code-block:: bash
 
-         dnx dotnet-charon -- VERSION
+         dnx dotnet-charon --yes -- VERSION
 
 If your runner is pinned to .NET SDK 8 or 9, ``dnx`` is unavailable. Install the tool globally instead
 and call it as ``charon``:
@@ -66,7 +69,7 @@ builds, pin the tool version.
 
 .. code-block:: bash
 
-   dnx dotnet-charon@2026.3.4 -- DATA VALIDATE --dataBase gamedata.json ...
+   dnx dotnet-charon@2026.3.4 --yes -- DATA VALIDATE --dataBase gamedata.json ...
 
 **Local tools manifest.** Create a manifest once and commit ``.config/dotnet-tools.json`` to the
 repository:
@@ -127,7 +130,7 @@ Store it as a CI secret; never hard-code it in pipeline files.
 
    # Shell - set before running any charon command
    export CHARON_API_KEY="your-api-key-here"
-   dnx dotnet-charon -- DATA EXPORT --dataBase "https://charon.live/view/data/MyGame/main/" ...
+   dnx dotnet-charon --yes -- DATA EXPORT --dataBase "https://charon.live/view/data/MyGame/main/" ...
 
 Alternatively, pass credentials explicitly with ``--credentials``. When both are supplied,
 ``--credentials`` wins and the environment variable is ignored.
@@ -172,7 +175,7 @@ Validate on every pull request
 
          - name: Validate integrity
            run: |
-             dnx dotnet-charon -- DATA VALIDATE \
+             dnx dotnet-charon --yes -- DATA VALIDATE \
                --dataBase gamedata.json \
                --validationOptions checkRequirements checkReferences checkFormat \
                --output err
@@ -203,14 +206,14 @@ Export and publish on tag
 
          - name: Backup before publish
            run: |
-             dnx dotnet-charon -- DATA BACKUP \
+             dnx dotnet-charon --yes -- DATA BACKUP \
                --dataBase "https://charon.live/view/data/MyGame/main/" \
                --output backup_${{ github.ref_name }}.json \
                --outputFormat json
 
          - name: Validate
            run: |
-             dnx dotnet-charon -- DATA VALIDATE \
+             dnx dotnet-charon --yes -- DATA VALIDATE \
                --dataBase "https://charon.live/view/data/MyGame/main/" \
                --validationOptions checkRequirements checkReferences \
                --output err
@@ -218,14 +221,14 @@ Export and publish on tag
          # DATA UPDATEPROJECTSETTINGS is available since 2026.4.0
          - name: Stamp the data version from the tag
            run: |
-             dnx dotnet-charon -- DATA UPDATEPROJECTSETTINGS \
+             dnx dotnet-charon --yes -- DATA UPDATEPROJECTSETTINGS \
                --dataBase "https://charon.live/view/data/MyGame/main/" \
                --property Version \
                --value "${GITHUB_REF_NAME#v}"
 
          - name: Export published data (JSON)
            run: |
-             dnx dotnet-charon -- DATA EXPORT \
+             dnx dotnet-charon --yes -- DATA EXPORT \
                --dataBase "https://charon.live/view/data/MyGame/main/" \
                --mode publication \
                --output StreamingAssets/gamedata.json \
@@ -233,7 +236,7 @@ Export and publish on tag
 
          - name: Generate C# source code
            run: |
-             dnx dotnet-charon -- GENERATE CSHARPCODE \
+             dnx dotnet-charon --yes -- GENERATE CSHARPCODE \
                --dataBase "https://charon.live/view/data/MyGame/main/" \
                --namespace MyGame.Parameters \
                --outputDirectory Assets/Scripts/Generated \
@@ -253,12 +256,12 @@ Apply a patch on merge
 .. code-block:: bash
 
    # In a merge script or CI job
-   dnx dotnet-charon -- DATA APPLYPATCH \
+   dnx dotnet-charon --yes -- DATA APPLYPATCH \
        --dataBase gamedata.json \
        --input feature_changes.patch.json
 
    # APPLYPATCH takes no validation options - validate as a separate step
-   dnx dotnet-charon -- DATA VALIDATE \
+   dnx dotnet-charon --yes -- DATA VALIDATE \
        --dataBase gamedata.json \
        --validationOptions checkRequirements checkReferences checkFormat \
        --output err   # Fail CI if post-merge data is invalid
@@ -269,7 +272,7 @@ Export translation files for a localization vendor
 .. code-block:: bash
 
    for lang in de fr ja ko; do
-     dnx dotnet-charon -- DATA I18N EXPORT \
+     dnx dotnet-charon --yes -- DATA I18N EXPORT \
        --dataBase gamedata.json \
        --sourceLanguage en \
        --targetLanguage "$lang" \
@@ -283,12 +286,12 @@ Import translated files from a vendor
 .. code-block:: bash
 
    for file in translations/en_*.xliff; do
-     dnx dotnet-charon -- DATA I18N IMPORT \
+     dnx dotnet-charon --yes -- DATA I18N IMPORT \
        --dataBase gamedata.json \
        --input "$file" \
        --dryRun   # Preview first
 
-     dnx dotnet-charon -- DATA I18N IMPORT \
+     dnx dotnet-charon --yes -- DATA I18N IMPORT \
        --dataBase gamedata.json \
        --input "$file"
    done

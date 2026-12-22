@@ -253,7 +253,7 @@ Scheduled Backups from the CLI
       .. code-block:: bash
 
          # Daily at 02:00
-         0 2 * * * dnx dotnet-charon -- DATA BACKUP \
+         0 2 * * * dnx dotnet-charon --yes -- DATA BACKUP \
              --dataBase /var/game/gamedata.json \
              --output /backups/gamedata_$(date +\%Y\%m\%d).msgpack \
              --outputFormat msgpack
@@ -264,7 +264,7 @@ Scheduled Backups from the CLI
 
          - name: Backup game data
            run: |
-             dnx dotnet-charon -- DATA BACKUP \
+             dnx dotnet-charon --yes -- DATA BACKUP \
                --dataBase "${{ secrets.CHARON_DB_URL }}" \
                --output backups/gamedata_${{ github.run_id }}.msgpack \
                --outputFormat msgpack \

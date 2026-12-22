@@ -59,6 +59,17 @@ manifest. Nothing to install, nothing to add to ``PATH``:
 Everything after ``--`` is passed to Charon. The tool is cached by NuGet after the first run, so subsequent
 invocations start immediately.
 
+.. _CommandLine_DnxConfirmation:
+
+The first run of a version that is not in the cache yet stops and asks for a confirmation before downloading.
+Answer ``y`` once and the prompt does not come back for that version. Where nobody can answer it - CI jobs,
+scheduled tasks, :doc:`MCP clients <mcp>`, scripts started by another program - pass ``--yes`` to ``dnx``,
+before the ``--`` separator:
+
+.. code-block:: bash
+
+  dnx dotnet-charon --yes -- VERSION
+
 Pin a version for reproducible builds:
 
 .. code-block:: bash

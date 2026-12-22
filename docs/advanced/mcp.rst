@@ -42,7 +42,7 @@ required - ``dnx`` downloads and runs Charon on demand:
       charon VERSION
 
    Then in every client config below replace ``"command": "dnx"`` /
-   ``"args": ["dotnet-charon", "--", "MCP"]`` with ``"command": "charon"`` / ``"args": ["MCP"]``.
+   ``"args": ["dotnet-charon", "--yes", "--", "MCP"]`` with ``"command": "charon"`` / ``"args": ["MCP"]``.
    See :ref:`Adding the global tool to PATH <CommandLine_Path>` if ``charon`` is not found.
 
 ----
@@ -54,7 +54,13 @@ Run the ``MCP`` verb with no additional arguments:
 
 .. code-block:: bash
 
-   dnx dotnet-charon -- MCP
+   dnx dotnet-charon --yes -- MCP
+
+.. important::
+
+   Keep the ``--yes`` flag in front of ``--``. On a first run ``dnx`` asks for a confirmation before it downloads
+   the tool, and an AI client that launches the server has no terminal to answer it - the server never starts.
+   ``--yes`` accepts the download. It belongs to ``dnx``, not to Charon, so it goes before ``--``.
 
 The process stays running and communicates over **stdin / stdout**.
 Do not write anything else to stdout while the server is active - the transport is
@@ -73,13 +79,13 @@ diagnostics to a file:
 
 .. code-block:: bash
 
-   dnx dotnet-charon -- MCP --log /tmp/charon-mcp.log
+   dnx dotnet-charon --yes -- MCP --log /tmp/charon-mcp.log
 
 Pass ``--verbose`` to include debug-level messages:
 
 .. code-block:: bash
 
-   dnx dotnet-charon -- MCP --log /tmp/charon-mcp.log --verbose
+   dnx dotnet-charon --yes -- MCP --log /tmp/charon-mcp.log --verbose
 
 Specifying ``--log con`` or ``--log out`` in MCP mode is silently ignored to protect
 the transport.
@@ -102,7 +108,7 @@ or ``%APPDATA%\Claude\claude_desktop_config.json`` on Windows):
      "mcpServers": {
        "charon": {
          "command": "dnx",
-         "args": ["dotnet-charon", "--", "MCP"]
+         "args": ["dotnet-charon", "--yes", "--", "MCP"]
        }
      }
    }
@@ -114,7 +120,7 @@ Claude Code (CLI)
 
 .. code-block:: bash
 
-   claude mcp add --transport stdio charon -- dnx dotnet-charon -- MCP
+   claude mcp add --transport stdio charon -- dnx dotnet-charon --yes -- MCP
 
 Cursor
 ^^^^^^
@@ -122,7 +128,7 @@ Cursor
 Open **Settings → MCP → Add MCP Server** and fill in:
 
 - **Command**: ``dnx``
-- **Arguments**: ``dotnet-charon -- MCP``
+- **Arguments**: ``dotnet-charon --yes -- MCP``
 
 VS Code (GitHub Copilot)
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -136,7 +142,7 @@ Add to your workspace ``.vscode/mcp.json``:
        "charon": {
          "type": "stdio",
          "command": "dnx",
-         "args": ["dotnet-charon", "--", "MCP"]
+         "args": ["dotnet-charon", "--yes", "--", "MCP"]
        }
      }
    }
@@ -153,7 +159,7 @@ Add to ``~/.codeium/windsurf/mcp_config.json``
      "mcpServers": {
        "charon": {
          "command": "dnx",
-         "args": ["dotnet-charon", "--", "MCP"]
+         "args": ["dotnet-charon", "--yes", "--", "MCP"]
        }
      }
    }
@@ -170,7 +176,7 @@ and paste the following configuration:
      "mcpServers": {
        "charon": {
          "command": "dnx",
-         "args": ["dotnet-charon", "--", "MCP"]
+         "args": ["dotnet-charon", "--yes", "--", "MCP"]
        }
      }
    }
@@ -190,7 +196,7 @@ and add the following to ``cline_mcp_settings.json``:
      "mcpServers": {
        "charon": {
          "command": "dnx",
-         "args": ["dotnet-charon", "--", "MCP"]
+         "args": ["dotnet-charon", "--yes", "--", "MCP"]
        }
      }
    }
@@ -206,7 +212,7 @@ Add to your Zed settings file (open with **Zed → Settings → Open Settings** 
      "context_servers": {
        "charon": {
          "command": "dnx",
-         "args": ["dotnet-charon", "--", "MCP"]
+         "args": ["dotnet-charon", "--yes", "--", "MCP"]
        }
      }
    }
@@ -223,7 +229,7 @@ environment variable before starting the server:
 .. code-block:: bash
 
    export CHARON_API_KEY=your_api_key_here
-   dnx dotnet-charon -- MCP
+   dnx dotnet-charon --yes -- MCP
 
 In client configuration files you can pass the variable directly.
 Most clients (Claude Desktop, Windsurf, Cursor, Cline, JetBrains) use the same ``env`` block:
@@ -234,7 +240,7 @@ Most clients (Claude Desktop, Windsurf, Cursor, Cline, JetBrains) use the same `
      "mcpServers": {
        "charon": {
          "command": "dnx",
-         "args": ["dotnet-charon", "--", "MCP"],
+         "args": ["dotnet-charon", "--yes", "--", "MCP"],
          "env": {
            "CHARON_API_KEY": "your_api_key_here"
          }
@@ -251,7 +257,7 @@ For **VS Code (GitHub Copilot)**, add the ``env`` field inside the server entry 
        "charon": {
          "type": "stdio",
          "command": "dnx",
-         "args": ["dotnet-charon", "--", "MCP"],
+         "args": ["dotnet-charon", "--yes", "--", "MCP"],
          "env": {
            "CHARON_API_KEY": "your_api_key_here"
          }
@@ -267,7 +273,7 @@ For **Zed**, add the ``env`` field inside your ``context_servers`` entry:
      "context_servers": {
        "charon": {
          "command": "dnx",
-         "args": ["dotnet-charon", "--", "MCP"],
+         "args": ["dotnet-charon", "--yes", "--", "MCP"],
          "env": {
            "CHARON_API_KEY": "your_api_key_here"
          }
@@ -334,7 +340,7 @@ To inspect everything the server offers, run the MCP inspector:
 
 .. code-block:: sh
 
-    npx @modelcontextprotocol/inspector dnx dotnet-charon -- MCP
+    npx @modelcontextprotocol/inspector dnx dotnet-charon --yes -- MCP
 
 ----
 
