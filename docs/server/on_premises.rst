@@ -146,6 +146,227 @@ delta encoder holds an index of the newest backup in memory, about one to two an
 
 ----
 
+Request Size
+------------
+
+``Server:MaxReceivedMessageSize`` in ``appsettings.json`` is the largest request body, in bytes, the server takes for an
+operation that checks its size before reading the body; today that is ``checkChangeRequestPatch``. The default is
+``20971520`` (20 MiB). The AI chat's agent uploads its patches through the agent runner, which has its own limit,
+``AgentRunner:Sandbox:MaxRestBodyBytes`` (20 MiB by default), so raise both to let the agent check larger patches.
+
+----
+
+AI Chat
+-------
+
+.. versionadded:: vNext
+
+The AI chat answers questions about a project inside the web application. Three things have to be in place:
+the configuration switch, the membership catalog and a provider key. The ``appsettings.json`` that ships with the
+server has both switches on; without the other two the chat stays unavailable.
+
+**Switch.** In the ``LlmChat`` section of ``appsettings.json``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 15 50
+
+   * - Setting
+     - Default
+     - Meaning
+   * - ``LlmChat:IsEnabled``
+     - ``true`` in the shipped file
+     - Turns the chat on or off; a missing value means off. Applies without a restart; turning it off ends the
+       turns that run.
+   * - ``LlmChat:Agent:IsEnabled``
+     - ``true`` in the shipped file
+     - Turns the agent on or off; a missing value means off.
+   * - ``LlmChat:Providers``
+     - empty
+     - The server's own provider keys, see *Provider key* below.
+   * - ``LlmChat:Assistant:DocumentationArchive``
+     - empty
+     - Location of a zip of the documentation, see below. Empty means the assistant has no documentation tools.
+   * - ``LlmChat:Assistant:MaxDocumentationArchiveMegabytes``
+     - ``64``
+     - Largest documentation archive the server accepts.
+
+**Membership catalog.** The chat is a plan feature, as on ``charon.live``: a workspace uses it only when its
+membership package lists ``llmAssistant`` (and ``llmAgent`` for the agent) in ``includedFeatures``. The built-in
+catalog lists them only in paid packages, and a workspace without a subscription is on the package marked
+``"fallback": true``. To give the chat to such workspaces, override the catalog with
+``./data/override/Charon.Server.MembershipPackages.json`` (relative to the server's working directory) and add the
+features to that package:
+
+.. code-block:: text
+
+   {
+     "name": "free",
+     "fallback": true,
+     "includedFeatures": ["llmAssistant", "llmAgent"],
+     ...
+   }
+
+The override replaces the whole catalog, so start from a copy of the built-in one. It must keep exactly one fallback
+package, and it is reloaded when the file changes if ``./data/override/`` existed at start. A broken override is
+logged and the built-in catalog is used. Optionally, ``serviceTokens.aiCompletion`` (per workspace per month) and
+``serviceTokens.aiCompletionPerUserPerDay`` (per user per day) of a package limit the chat on the server's key;
+without them it is not limited.
+
+**Provider key.** The chat answers through the server's key, configured in ``LlmChat:Providers`` (entries with
+``Provider``, ``ApiKey`` and optionally ``DefaultModelName``; providers are ``Claude`` and ``DeepSeek``;
+the first listed entry is used), or through a workspace's own key, which a workspace administrator adds under *External API
+Keys* in the workspace settings. The other AI features of the server use the same providers. An entry with an unknown
+provider or an empty key is skipped with a warning in the log. When a workspace has an own key, the chat uses only the
+workspace's keys; usage on them is not counted against the plan. With no key at all the chat reports itself
+unavailable. The workspace owner accepts the chat terms once before members can use it.
+
+.. code-block:: json
+
+   {
+     "LlmChat": {
+       "IsEnabled": true,
+       "Providers": [
+         { "Provider": "Claude", "ApiKey": "sk-ant-your-key", "DefaultModelName": "claude-haiku-5-5" },
+         { "Provider": "DeepSeek", "ApiKey": "sk-your-key" }
+       ]
+     }
+   }
+
+The same can be set with environment variables, for example ``LlmChat__Providers__0__Provider=Claude`` and
+``LlmChat__Providers__0__ApiKey=sk-ant-your-key``. Earlier versions read the server's key from an ``AiTools`` section;
+that section is no longer read, so move its values to ``LlmChat:Providers``.
+
+**Models.** ``DefaultModelName`` is the model the Assistant, the Agent and the other AI features use on that key.
+Without it the provider's fast model is used (``claude-haiku-5-5``, ``deepseek-flash``). The name must be a model
+of that provider (it starts with ``claude-`` or ``deepseek-``); the server does not start with a name that is not.
+A workspace's own key has its own optional *Default Model* and falls back to the server's value. In a chat a user
+picks another model with the model menu or by typing ``/model``; the list comes from the provider's model listing.
+On the server's key only models that have a row in the price table are offered, so the price table also decides
+which models the server's key may be spent on. If the listing cannot be read, a pre-defined list from
+``LlmChat:Models`` is offered.
+
+**Documentation.** ``LlmChat:Assistant:DocumentationArchive`` points at a zip of the documentation repository (the
+folder holding ``index.rst`` may be nested). The server reads it once at start, in the background, when the chat is
+on at that moment; an update of the documentation needs a restart. Accepted forms:
+
+.. code-block:: json
+
+   {
+     "LlmChat": {
+       "IsEnabled": true,
+       "Assistant": {
+         "DocumentationArchive": "https://docs.example.com/charon-docs.zip"
+       }
+     }
+   }
+
+.. code-block:: text
+
+   https://docs.example.com/charon-docs.zip
+   ftp://user:password@ftp.example.com/charon-docs.zip
+   ftps://ftp.example.com/charon-docs.zip
+   file:///opt/charon/charon-docs.zip
+   /opt/charon/charon-docs.zip
+   C:\Charon\charon-docs.zip
+
+**Change Requests from the agent.** The agent hands its edits to the user as a patch it suggests; the chat shows it as
+a card that opens a Change Request proposal (see :doc:`Change Requests <../web/change_requests>`). This needs Change
+Requests and change history to be on. These settings bound it; a value outside its range is replaced by its default
+and logged by the hourly retention job, except where noted:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 15 45
+
+   * - Setting
+     - Default
+     - Meaning
+   * - ``LlmChat:MaxPatchBytes``
+     - ``20971520`` (20 MiB)
+     - Largest patch file the agent may suggest, and that a review or a download reads from the sandbox. 1 byte to
+       1 GiB.
+   * - ``LlmChat:MaxChangeRequestCardsPerSession``
+     - ``50``
+     - Most Change Request cards one chat may hold; the agent then has to replace a proposed card. 1 to 200.
+   * - ``LlmChat:Agent:MaxSuggestionsPerTurn``
+     - ``10``
+     - Most suggestions the agent may make in one answer. 1 to 100.
+   * - ``ChangeRequests:MinPatchBytesPerElement``
+     - ``12``
+     - A patch or decisions file of 64 KiB or more with more than one opening ``{`` or ``[`` per this many bytes is
+       refused before it is parsed, by the agent's suggestions and by the REST operation ``checkChangeRequestPatch``.
+       Real game data stays far below this density. 1 to 1024; another value means the default, without a log entry.
+   * - ``AgentRunner:Sandbox:MaxRestBodyBytes`` (agent runner)
+     - ``20971520`` (20 MiB)
+     - Largest request body the runner's gate forwards from a sandbox to the server, such as a patch to check. One
+       such upload runs at a time per sandbox. 1 byte to 256 MiB; the runner does not start when the value does not fit
+       ``AgentRunner:SandboxEndpoint:MaxBufferedRequestMegabytes``.
+
+The server itself takes a patch of at most 20 MiB in ``checkChangeRequestPatch``, whatever these settings say.
+
+**Operations.** These settings apply without a restart unless noted:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 15 45
+
+   * - Setting
+     - Default
+     - Meaning
+   * - ``LlmChat:ShutdownWaitSeconds``
+     - ``60``
+     - How long a stopping server waits for Assistant answers that need only the model; agent turns and turns waiting
+       for the user's answer end at once, and the user sends the message again. 0 to 600. The host's stop time is set from it at start. Give the
+       server's container a stop timeout above this value plus 10 seconds.
+   * - ``LlmChat:SuspendedUsers``
+     - empty
+     - Ids of users for whom the chat is off; their running turns end at once.
+   * - ``LlmChat:SuspendedWorkspaces``
+     - empty
+     - Ids of workspaces in which the chat is off for every member; their running turns end at once.
+   * - ``LlmChat:MaxStoredBytesPerUserProject``
+     - ``1073741824`` (1 GiB)
+     - Most bytes of uploads and agent files one user's chats in one project may hold; past it uploads are refused
+       with a message to delete old chats.
+   * - ``LlmChat:Feedback:RetentionDays``
+     - ``30``
+     - Days an answer rating is kept after its last change. 1 to 365.
+   * - ``LlmChat:Agent:BlockedCommands``
+     - built-in list
+     - Agent commands (without the ``/``) a message may not start with, such as ``login``, ``model`` or ``plugin``; such
+       a message is not sent to the agent. Setting the list replaces the built-in one.
+   * - ``LlmChat:Agent:MaxSandboxesPerWorkspace``
+     - ``2``
+     - Agent sandboxes one workspace may run at once. A workspace administrator can lower it for their workspace in
+       the *LLM Chat* settings. 1 to 1000; with another value the agent is unavailable.
+   * - ``LlmChat:Agent:SandboxRetentionDays``
+     - ``31``
+     - Days a user's agent sandbox may go unused, with no agent turn of that user in that project, before the hourly
+       clean-up removes it. 1 to 3650.
+   * - ``LlmChat:Agent:CleanupGraceHours``
+     - ``24``
+     - Hours a sandbox's user or project must stay missing, or the user without access to the project, before the
+       clean-up removes it. 0 to 720.
+   * - ``LlmChat:Agent:CleanupIntervalSeconds``
+     - ``30``
+     - Seconds between two sandboxes the clean-up removes. 1 to 3600.
+
+The clean-up removes nothing when one sweep would remove more than half of the sandboxes (and at least ten), whatever
+the reason; it logs an error instead, since that points at a wrong database, two servers sharing one agent runner or a
+clock that jumped. It removes only sandboxes the agent runner recorded as created by this server; sandboxes created
+before the runner kept that record are left for the user's Reset. A server's identity is derived from its public
+address together with where its chats are stored (MongoDB hosts and database, or the folder's full path), unless
+``LlmChat:Agent:ServerId`` names it (1 to 64 letters, digits, ``.``, ``_`` or ``-``). Changing the address, the
+storage location or the setting leaves the sandboxes the server created before as another server's: they are kept and
+never removed automatically. Run one agent runner per server.
+
+**Usage prices.** Usage on the server's key is counted in units weighted by each model's price. The price table can
+be replaced with ``./data/override/LlmUnitPrices.json``, read at start; an invalid file is logged and the built-in
+table is used.
+
+----
+
 Contingency Plan
 ----------------
 
