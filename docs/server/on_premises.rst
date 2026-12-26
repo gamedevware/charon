@@ -192,11 +192,11 @@ server has both switches on; without the other two the chat stays unavailable.
      - Largest documentation archive the server accepts.
 
 **Membership catalog.** The chat is a plan feature, as on ``charon.live``: a workspace uses it only when its
-membership package lists ``llmAssistant`` (and ``llmAgent`` for the agent) in ``includedFeatures``. The built-in
-catalog lists them only in paid packages, and a workspace without a subscription is on the package marked
-``"fallback": true``. To give the chat to such workspaces, override the catalog with
-``./data/override/Charon.Server.MembershipPackages.json`` (relative to the server's working directory) and add the
-features to that package:
+membership package lists ``llmAssistant`` (and ``llmAgent`` for the agent) in ``includedFeatures``. A workspace without a
+subscription is on the package marked ``"fallback": true``. In the built-in catalog that package has the chat but not the
+agent, runs on the server's ``DeepSeek`` key only and has a small monthly allowance. To change that, override the catalog
+with ``./data/override/Charon.Server.MembershipPackages.json`` (relative to the server's working directory) and edit that
+package:
 
 .. code-block:: text
 
@@ -204,6 +204,10 @@ features to that package:
      "name": "free",
      "fallback": true,
      "includedFeatures": ["llmAssistant", "llmAgent"],
+     "features": {
+       "llmProviders": ["claude", "deepseek"],
+       ...
+     },
      ...
    }
 
@@ -213,9 +217,13 @@ logged and the built-in catalog is used. Optionally, ``serviceTokens.aiCompletio
 ``serviceTokens.aiCompletionPerUserPerDay`` (per user per day) of a package limit the chat on the server's key;
 without them it is not limited.
 
+``features.llmProviders`` of a package names the providers whose server keys may serve its workspaces: ``claude`` and
+``deepseek``. A missing or empty list allows all of them. When the server has a key of none of the named providers, the AI
+features are not available to these workspaces. The list does not limit a workspace's own keys.
+
 **Provider key.** The chat answers through the server's key, configured in ``LlmChat:Providers`` (entries with
 ``Provider``, ``ApiKey`` and optionally ``DefaultModelName``; providers are ``Claude`` and ``DeepSeek``;
-the first listed entry is used), or through a workspace's own key, which a workspace administrator adds under *External API
+the first listed entry the package allows is used), or through a workspace's own key, which a workspace administrator adds under *External API
 Keys* in the workspace settings. The other AI features of the server use the same providers. An entry with an unknown
 provider or an empty key is skipped with a warning in the log. When a workspace has an own key, the chat uses only the
 workspace's keys; usage on them is not counted against the plan. With no key at all the chat reports itself
