@@ -1,0 +1,560 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace and Project Settings &mdash; Charon 2026.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=d4e7f533"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../_static/js/cloudflare_analytics.js?v=06bfe0c4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Roles and Permissions" href="permission_and_roles.html" />
+    <link rel="prev" title="Game Data Structure" href="../advanced/game_data_structure.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Charon
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Quick Start: Standalone</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../standalone/overview.html">Standalone &amp; CLI Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Quick Start: Unity</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../unity/overview.html">Unity Plugin Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unity/charon_cli.html">CharonCli Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unity/migrating_from_legacy_version.html">Migration from Legacy Version (Before 2025.1.*)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unity/migrating_to_web.html">Migrating to the Web Application from Unity</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Quick Start: Unreal Engine</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../unreal_engine/overview.html">Unreal Engine Plugin Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unreal_engine/creating_game_data.html">Creating a Game Data File</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Quick Start: Web / Cloud Edition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Web Application Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workspaces_and_projects.html">Workspaces, Projects, and Branches</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Data Modeling</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/first_game_data.html">Your First Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/basics.html">Basic Navigation and User Interface Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/creating_schema.html">Creating a Schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/filling_documents.html">Filling Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/document_form.html">Editing a Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/inheritance.html">Implementing Inheritance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Schemas, Properties &amp; Types</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/schemas/schema.html">Schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/schemas/schema_types.html">Schema Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/schemas/display_text_template.html">Display Text Template</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/schemas/specification.html">Specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/properties/property.html">Schema Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/properties/id_property.html">Id Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/properties/shared_property.html">Shared Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/datatypes/list.html">Data Types</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation &amp; Formulas</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/formula_expression_ast.html">Formula Expression AST</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Publishing &amp; Source Code</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/publication.html">Publishing Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/generating_source_code.html">Generating Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/working_with_csharp_code_7_3.html">Working with Source Code (C# 7.3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/working_with_type_script_code.html">Working with Source Code (TypeScript)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/working_with_uecpp_code.html">Working with Source Code (UE C++)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/working_with_haxe_code.html">Working with Source Code (Haxe)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/working_with_lua_code.html">Working with Source Code (Lua)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/working_with_csharp_code_4_0.html">Working with Source Code (C# 4.0)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Import, Export &amp; Localization</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/import_export.html">Importing and Exporting Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/merge_logic.html">Document Merge Logic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/internationalization.html">Internationalization (i18n)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/backup_restore.html">Backup and Restore</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/patch_diff.html">Patch and Diff Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/modding.html">Modding Support</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation &amp; Integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/command_line.html">Command Line Interface (CLI)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/cicd.html">CI/CD Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/mcp.html">MCP Server (AI Assistant Integration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/game_data_structure.html">Game Data Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Web Edition</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Workspace and Project Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="permission_and_roles.html">Roles and Permissions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_history.html">Change History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_requests.html">Change Requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli_access_to_web_project.html">CLI Access to charon.live</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rest.html">REST API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migrating_to_web.html">Migrating to Web Application</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Server Edition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/overview.html">Server Edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/on_premises.html">On-Premises Deployment</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Extending Charon</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/overview.html">UI Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/implementing_property_editor.html">Implementing <code class="docutils literal notranslate"><span class="pre">CharonPropertyEditorElement</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/implementing_schema_editor.html">Implementing <code class="docutils literal notranslate"><span class="pre">CharonSchemaEditorElement</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/custom_actions.html">Custom Actions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/custom_pages.html">Custom Pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/host_services.html">Host Services</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/creating_react_extension.html">Creating a Custom Editor with React</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/creating_angular_extension.html">Creating a Custom Editor with Angular</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configuration &amp; Troubleshooting</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/troubleshooting.html">Troubleshooting Common Issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/logs.html">Working with Logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/reset_preferences.html">Resetting UI Preferences</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">CLI Command Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_apply_patch.html">Apply Patch (Merge)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_backup.html">Create Backup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_create.html">Create Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_create_patch.html">Create Patch (Diff)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_delete.html">Delete Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_examine.html">Examine Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_export.html">Export Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_find.html">Find Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_find_files.html">Find Game Data Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_i18n_add_language.html">Add Translation Languages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_i18n_export.html">Export Translated Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_i18n_import.html">Importing Translated Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_i18n_languages.html">List Translation Languages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_import.html">Import Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_list.html">List Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_list_schemas.html">List Schemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_project_settings.html">Project Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_restore.html">Restore from Backup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_schema.html">Schema Editing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_search.html">Search Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_update.html">Update Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_update_project_settings.html">Update Project Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_validate.html">Validate Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_install.html">Install UI Extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_list.html">List UI Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_uninstall.html">Uninstall UI Extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_upload.html">Upload UI Extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_version.html">UI Extension Version</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_csharp_code.html">Generate C# Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_haxe_code.html">Generate Haxe Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_json_schema.html">Generate JSON Schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_lua_code.html">Generate Lua Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_templates.html">Export Code Generation Templates (Obsolete)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_text.html">Generate Text from Templates (Obsolete)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_typescript_code.html">Generate TypeScript Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_uecpp_code.html">Generate Unreal Engine C++ Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/init.html">Initialize Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/remote_input_output.html">URL input/output parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/serve.html">Start in Standalone Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/universal_parameters.html">Universal parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/universal_parameters.html#environment-variables">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/version.html">Get Charon Version</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions (FAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Charon</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Workspace and Project Settings</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/web/workspace_and_project_settings.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="workspace-and-project-settings">
+<h1>Workspace and Project Settings<a class="headerlink" href="#workspace-and-project-settings" title="Link to this heading"></a></h1>
+<p>Settings in the web application live at two levels: the <strong>workspace</strong>, which owns the subscription and the billing, and
+each <strong>project</strong>, which owns its data and the people working on it. This page is a map of both - what each tab holds
+and where it is explained.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#workspace-settings" id="id1">Workspace Settings</a></p>
+<ul>
+<li><p><a class="reference internal" href="#external-api-keys" id="id2">External API Keys</a></p></li>
+<li><p><a class="reference internal" href="#llm-chat" id="id3">LLM Chat</a></p></li>
+<li><p><a class="reference internal" href="#ai-chat-the-assistant-and-the-agent" id="id4">AI Chat: the Assistant and the Agent</a></p></li>
+<li><p><a class="reference internal" href="#general-chat" id="id5">General Chat</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#project-settings" id="id6">Project Settings</a></p>
+<ul>
+<li><p><a class="reference internal" href="#features" id="id7">Features</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#see-also" id="id8">See also</a></p></li>
+</ul>
+</nav>
+<hr class="docutils" />
+<section id="workspace-settings">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Workspace Settings</a><a class="headerlink" href="#workspace-settings" title="Link to this heading"></a></h2>
+<p>Open the settings of a workspace from its card on the home page. A workspace is the organizational unit of a company:
+a team, a department, or a whole studio.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Tab</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>General</strong></p></td>
+<td><p>The workspace name (2-64 characters, letters, numbers and emoji) and a picture (128x128 px, <code class="docutils literal notranslate"><span class="pre">.png</span></code> or
+<code class="docutils literal notranslate"><span class="pre">.jpg</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Members</strong></p></td>
+<td><p>The people in the workspace. Workspace owners and administrators are members of every project in it; see
+<a class="reference internal" href="permission_and_roles.html"><span class="doc">Roles and Permissions</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Projects</strong></p></td>
+<td><p>The projects of the workspace, including archived ones. See
+<a class="reference internal" href="workspaces_and_projects.html"><span class="doc">Workspaces, Projects, and Branches</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Billing</strong></p></td>
+<td><p>The subscription of the workspace and its limits. Which features need which plan is shown next to the feature
+itself with a plan badge.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>External API Keys</strong></p></td>
+<td><p>Your own provider keys, see below.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>LLM Chat</strong></p></td>
+<td><p>How the AI chat works for everyone in the workspace, see below.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="external-api-keys">
+<h3><a class="toc-backref" href="#id2" role="doc-backlink">External API Keys</a><a class="headerlink" href="#external-api-keys" title="Link to this heading"></a></h3>
+<p>By default the AI assistance and machine translation use the built-in provider, and project backups use the built-in
+storage. <strong>Add Key…</strong> lets you bring your own account instead. A key is added for one provider:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Purpose</p></th>
+<th class="head"><p>Providers</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AI assistance</p></td>
+<td><p>Claude, DeepSeek. OpenRouter and Gemini are planned.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Machine translation</p></td>
+<td><p>DeepL, Google Translate</p></td>
+</tr>
+<tr class="row-even"><td><p>Backup storage</p></td>
+<td><p>S3, FTPS</p></td>
+</tr>
+</tbody>
+</table>
+<p>A key can be enabled or disabled, and one key can be marked as primary. A backup schedule uses a storage key
+when its destination is <strong>External Storage</strong>; see <a class="reference internal" href="../advanced/backup_restore.html"><span class="doc">Backup and Restore</span></a>.</p>
+<p>An AI assistance key has an optional <strong>Default Model</strong>: the model the chat uses on that key unless a model is
+picked in the chat. Leave it empty to use the server’s default model for that provider.</p>
+</section>
+<section id="llm-chat">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink">LLM Chat</a><a class="headerlink" href="#llm-chat" title="Link to this heading"></a></h3>
+<p>The <strong>LLM Chat</strong> tab sets how the AI chat works for every member of the workspace. The owner and the administrators
+of the workspace change it; other members see it read-only. <strong>Save</strong> applies every change of the page at once. A
+workspace can only narrow what its plan and the server give: a setting the plan or the server already rules out is
+shown disabled with the reason.</p>
+<p><strong>General</strong></p>
+<ul class="simple">
+<li><p><strong>Chat</strong> - off refuses new messages and the opening of chats, and the chat panel says the workspace administrator
+turned it off. Chats and their files stay and can be read again once it is back on. A turn already running when
+the switch is turned off finishes, and its member can still cancel it.</p></li>
+<li><p><strong>Agent</strong> - off also means the Assistant never offers the Agent: <code class="docutils literal notranslate"><span class="pre">/agent</span></code> is refused, chats on the Agent become
+read-only with their history, and a running agent turn is cancelled.</p></li>
+<li><p><strong>Sandboxes at once</strong> - how many Agent sandboxes the workspace runs at the same time; empty keeps the server’s
+limit. It can only lower the server’s limit, never raise it, and it is disabled while the Agent is off. A value above
+the server’s limit is accepted, with a warning on the page, and the server’s limit applies. Lowering it
+stops no sandbox that already runs; it applies when the next one starts. A member who starts the Agent while the
+workspace is at its limit reads “The workspace already runs as many agent sandboxes as it may. Try again once one of
+them is idle.”</p></li>
+<li><p><strong>Attachments</strong> - off removes the attach button from the chat and refuses uploads. Files attached earlier stay in
+their chats; files the Agent produces are not affected.</p></li>
+<li><p><strong>Agents may read project details and Change Requests without asking</strong> - see below.</p></li>
+</ul>
+<p><strong>Limits</strong> are typed in millions of weighted tokens; <code class="docutils literal notranslate"><span class="pre">0.5</span></code> is half a million. One unit is about one input token of the
+reference model; other models and output tokens weigh more. An empty field sets no limit of the workspace’s own.</p>
+<ul class="simple">
+<li><p><strong>Per member per day on the server’s key</strong> - the smaller of this and the plan’s limit applies.</p></li>
+<li><p><strong>Per member per day on the workspace’s own key</strong> and <strong>Per month for the workspace on its own key</strong> - the month’s
+use so far and the day it starts again are shown under them. Zero blocks the use of the own key. A model without a
+price counts at the highest weight, so its limit is reached early. A limit below the Agent’s minimum budget, shown
+on the page, blocks the Agent while the Assistant still runs.</p></li>
+</ul>
+<p>A member who reaches a limit sees that it was set by the workspace administrator, and when it resets.</p>
+<p><strong>Models</strong> lists the models of the key the chat runs on: the workspace’s own primary AI key when it has one, else the
+server’s. A ticked <strong>Allowed</strong> box limits the chat to the ticked models; with none ticked every model is allowed,
+also models the provider adds later. <strong>Default</strong> is the model a new chat starts on; when any box is ticked, the
+default must be one of the ticked models. A stored model the provider no longer offers is shown struck through and is
+dropped at the next <strong>Save</strong>. A chat on a model that is no longer allowed runs its next answer on the default and says
+so.</p>
+<p><strong>History</strong> keeps chats for 1 to 3650 days without activity; empty uses the server’s period. The server has its own
+period; when that one is shorter, it is the one that applies. Shortening the period asks first: older chats are
+forgotten at the next clean-up and cannot be restored. The Agent’s sandbox keeps its own copy of a chat’s files for up
+to 31 days without an agent turn.</p>
+<p><strong>Instructions</strong> are up to 5,120 bytes of text given to the Assistant and the Agent in every member’s chats, below the
+product’s own rules: they cannot switch off those rules, the review of Change Requests or any permission. Every member
+of the workspace can read them from the chat. The Agent follows them from its next session. Hidden characters are
+removed when they are saved.</p>
+<p>Without asking, the agent reads the game data of every branch of the project the user may view, and the history of
+those branches: every past change, who made it and when, and the content of earlier revisions, including deleted
+documents and changes that were rolled back. It can also search and read documents on the server. Reading more takes the user’s approval (“REST access”):
+the project’s details, its Change Requests, and the names of the project’s members.</p>
+<p>With <strong>Agents may read project details and Change Requests without asking</strong> on, the agent reads them at once;
+with it off, the agent asks in the chat and the user allows or rejects. A change applies when the agent’s sandbox
+next starts, which is at the user’s next message to the agent.</p>
+<p>Anything the agent reads, with or without approval, may be sent to the AI provider.</p>
+</section>
+<section id="ai-chat-the-assistant-and-the-agent">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">AI Chat: the Assistant and the Agent</a><a class="headerlink" href="#ai-chat-the-assistant-and-the-agent" title="Link to this heading"></a></h3>
+<p>A chat starts on the <strong>Assistant</strong>, which answers questions about the project. When a task needs more - running
+scripts, going through whole data sets, preparing Change Requests - the Assistant may offer to pass it to the
+<strong>Agent</strong>. The offer card has <strong>Run It with the Agent</strong>, which moves the chat to the Agent and lets it carry on with
+the task at once, and <strong>Continue with the Assistant</strong>. Typing <code class="docutils literal notranslate"><span class="pre">/agent</span></code> as a message moves the chat to the Agent
+without an offer. When the workspace’s plan does not include the Agent, the card names the plan that does and shows
+<strong>See Plans…</strong> instead.</p>
+<p>A chat moved to the Agent stays on the Agent; start a new chat to use the Assistant again.</p>
+<p>When the workspace’s plan no longer includes the Agent, or the Agent is switched off on the server, chats on the
+Agent become read-only: they stay in the list and open with their whole history, files the agent published can still
+be downloaded, but no message can be sent and cards cannot be answered. The place of the message box says why and,
+for a plan, names the plan with the Agent. Nothing is deleted because of it; when the Agent is available again, the
+chats can be continued.</p>
+<p>Files you upload and files the agent publishes count towards a storage limit per user and project (1 GiB unless the
+server sets another). Past it an upload is refused with a message to delete old chats, which frees their files.</p>
+</section>
+<section id="general-chat">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">General Chat</a><a class="headerlink" href="#general-chat" title="Link to this heading"></a></h3>
+<p>Besides the chats of a project, you have general chats of your own. A general chat runs on the Assistant only and
+answers questions about every workspace and project you take part in: which workspaces and projects you have, their
+projects in general (names, descriptions, members, branches, sizes), each workspace’s plan and the plan’s limits,
+the current usage, the members and their roles, and how Charon works from the product documentation. It reads no
+game data - no schemas, documents or branch content. Asked about them, it says so and points you to the project:
+open the project and ask in its chat. It only reads; it changes nothing, and it does not read invoices or payments.</p>
+<p>Who gets it: the plan of your own workspace (the one created with your account) must include the AI assistant.
+Being a member or an administrator of another workspace that has it is not enough for this chat. When your own plan
+does not include it and the server offers plans, the chat says <strong>The AI assistant is not part of your workspace’s
+plan.</strong> with <strong>See Plans…</strong> for your own workspace; where the server offers no plans, the general chat is not offered instead.
+When the AI chat of your own workspace is switched off in its <strong>LLM Chat</strong> settings, there is no general chat and
+its button is not shown. Project chats are not affected: they follow the plan and settings of the project’s
+workspace, as before.</p>
+<p>Who pays: your own workspace. Its <strong>LLM Chat</strong> settings apply to your general chats - the switch, the key, the
+limits, the models, how long chats are kept and the custom instructions. What the Assistant reads about another
+workspace (project names and descriptions, member names, plan, usage) is sent to the AI provider your own workspace
+uses. When the administrator of another workspace switched its AI chat off, that workspace is still listed, but
+its details are not read: asked about it, the Assistant says the workspace’s administrator switched the AI chat off.</p>
+<p>Each general chat is private to you, like a project chat. It has no Agent, no sandbox and no attachments;
+<code class="docutils literal notranslate"><span class="pre">/agent</span></code> is not available in it. Leaving another workspace does not delete your general chats.</p>
+<p>Where to open it:</p>
+<ul class="simple">
+<li><p>On any page outside a project - the home page, the pages of any workspace, your profile - with the icon button in
+the top bar whose tooltip is <strong>AI assistant</strong>.</p></li>
+<li><p>On a project page whose project does not offer the chat, with the same button. A project whose settings switched
+the AI assistant off shows no chat button at all, and a general chat you kept open from another page is not told
+which page you are on there.</p></li>
+<li><p>In a project chat, with <strong>General chats</strong> in the chat’s menu.</p></li>
+</ul>
+<p>An open chat stays open when you move to another page. A general chat can be used on every page. On a project page
+it says <strong>A general chat cannot read game data.</strong> and offers <strong>New chat in this project</strong> where that project offers
+the chat. A project chat is read-only outside its project: the message box says <strong>This chat belongs to the project
+…</strong> with a <strong>Return to it</strong> link back to the project.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="project-settings">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Project Settings</a><a class="headerlink" href="#project-settings" title="Link to this heading"></a></h2>
+<p>Open <strong>Project Settings</strong> from the side navigation of a project; it is the last entry of the side navigation.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Tab</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>General</strong></p></td>
+<td><p>The project name (2-64 characters), a description, tags that describe your game - used to direct the AI
+assistance - a copyright text (up to 512 characters), and a picture. The description (up to 2000 characters)
+says what your game is about; the AI assistant and the agent read it as part of what they know about the
+project. Leave it empty to have none. The menu on this tab has <strong>Transfer Project</strong> and <strong>Delete Project</strong>,
+available to workspace administrators.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Members</strong></p></td>
+<td><p>Who can open the project and with which role. See <a class="reference internal" href="permission_and_roles.html"><span class="doc">Roles and Permissions</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Branches</strong></p></td>
+<td><p>Create, push, rename, and delete branches. See
+<a class="reference internal" href="workspaces_and_projects.html"><span class="doc">Workspaces, Projects, and Branches</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Backup</strong></p></td>
+<td><p>Manual backup and restore, and the backup schedule. See <a class="reference internal" href="../advanced/backup_restore.html"><span class="doc">Backup and Restore</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Internationalization</strong></p></td>
+<td><p>The languages of the project and the translation workflow. See
+<a class="reference internal" href="../advanced/internationalization.html"><span class="doc">Internationalization</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Publication</strong></p></td>
+<td><p>The version of the game data. See <a class="reference internal" href="../gamedata/publication.html"><span class="doc">Publishing Game Data</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Source Code</strong></p></td>
+<td><p>The code generation settings. See <a class="reference internal" href="../gamedata/generating_source_code.html"><span class="doc">Generating Source Code</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Extensions</strong></p></td>
+<td><p>The UI extensions installed in the project. See <a class="reference internal" href="../advanced/extensions/overview.html"><span class="doc">Extensions</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Features</strong></p></td>
+<td><p>Switches for project-wide capabilities, see below.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="features">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">Features</a><a class="headerlink" href="#features" title="Link to this heading"></a></h3>
+<p>An administrator can switch capabilities off for the whole project, for example to align it with internal policies by
+removing the AI-powered features. The changes apply to every user of the project.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>What it controls</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>UI Extension Support</strong></p></td>
+<td><p>Whether custom UI extensions can change the editing interface. Disabled, the editor uses the standard field
+editors.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>AI Assistance</strong></p></td>
+<td><p>The LLM-driven functionality: content generation, predictive selection, and contextual documentation help.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Machine Translation</strong></p></td>
+<td><p>The use of external machine translation APIs to translate project content into other languages.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Some features need a subscription plan that includes them; those carry a plan badge.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="see-also">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">See also</a><a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="overview.html"><span class="doc">Web Application Overview</span></a></p></li>
+<li><p><a class="reference internal" href="workspaces_and_projects.html"><span class="doc">Workspaces, Projects, and Branches</span></a></p></li>
+<li><p><a class="reference internal" href="permission_and_roles.html"><span class="doc">Roles and Permissions</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../advanced/game_data_structure.html" class="btn btn-neutral float-left" title="Game Data Structure" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="permission_and_roles.html" class="btn btn-neutral float-right" title="Roles and Permissions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GameDevWare.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

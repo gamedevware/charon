@@ -1,0 +1,709 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>On-Premises Deployment &mdash; Charon 2026.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=d4e7f533"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../_static/js/cloudflare_analytics.js?v=06bfe0c4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="UI Extensions" href="../advanced/extensions/overview.html" />
+    <link rel="prev" title="Server Edition" href="overview.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Charon
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Quick Start: Standalone</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../standalone/overview.html">Standalone &amp; CLI Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Quick Start: Unity</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../unity/overview.html">Unity Plugin Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unity/charon_cli.html">CharonCli Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unity/migrating_from_legacy_version.html">Migration from Legacy Version (Before 2025.1.*)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unity/migrating_to_web.html">Migrating to the Web Application from Unity</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Quick Start: Unreal Engine</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../unreal_engine/overview.html">Unreal Engine Plugin Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unreal_engine/creating_game_data.html">Creating a Game Data File</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Quick Start: Web / Cloud Edition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../web/overview.html">Web Application Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/workspaces_and_projects.html">Workspaces, Projects, and Branches</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Data Modeling</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/first_game_data.html">Your First Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/basics.html">Basic Navigation and User Interface Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/creating_schema.html">Creating a Schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/filling_documents.html">Filling Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/document_form.html">Editing a Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/inheritance.html">Implementing Inheritance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Schemas, Properties &amp; Types</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/schemas/schema.html">Schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/schemas/schema_types.html">Schema Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/schemas/display_text_template.html">Display Text Template</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/schemas/specification.html">Specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/properties/property.html">Schema Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/properties/id_property.html">Id Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/properties/shared_property.html">Shared Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/datatypes/list.html">Data Types</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation &amp; Formulas</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/formula_expression_ast.html">Formula Expression AST</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Publishing &amp; Source Code</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/publication.html">Publishing Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/generating_source_code.html">Generating Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/working_with_csharp_code_7_3.html">Working with Source Code (C# 7.3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/working_with_type_script_code.html">Working with Source Code (TypeScript)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/working_with_uecpp_code.html">Working with Source Code (UE C++)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/working_with_haxe_code.html">Working with Source Code (Haxe)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/working_with_lua_code.html">Working with Source Code (Lua)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gamedata/working_with_csharp_code_4_0.html">Working with Source Code (C# 4.0)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Import, Export &amp; Localization</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/import_export.html">Importing and Exporting Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/merge_logic.html">Document Merge Logic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/internationalization.html">Internationalization (i18n)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/backup_restore.html">Backup and Restore</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/patch_diff.html">Patch and Diff Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/modding.html">Modding Support</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation &amp; Integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/command_line.html">Command Line Interface (CLI)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/cicd.html">CI/CD Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/mcp.html">MCP Server (AI Assistant Integration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/game_data_structure.html">Game Data Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Web Edition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../web/workspace_and_project_settings.html">Workspace and Project Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/permission_and_roles.html">Roles and Permissions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/change_history.html">Change History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/change_requests.html">Change Requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/cli_access_to_web_project.html">CLI Access to charon.live</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/rest.html">REST API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/migrating_to_web.html">Migrating to Web Application</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Server Edition</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Server Edition</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">On-Premises Deployment</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Extending Charon</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/overview.html">UI Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/implementing_property_editor.html">Implementing <code class="docutils literal notranslate"><span class="pre">CharonPropertyEditorElement</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/implementing_schema_editor.html">Implementing <code class="docutils literal notranslate"><span class="pre">CharonSchemaEditorElement</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/custom_actions.html">Custom Actions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/custom_pages.html">Custom Pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/host_services.html">Host Services</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/creating_react_extension.html">Creating a Custom Editor with React</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/creating_angular_extension.html">Creating a Custom Editor with Angular</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configuration &amp; Troubleshooting</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/troubleshooting.html">Troubleshooting Common Issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/logs.html">Working with Logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/reset_preferences.html">Resetting UI Preferences</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">CLI Command Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_apply_patch.html">Apply Patch (Merge)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_backup.html">Create Backup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_create.html">Create Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_create_patch.html">Create Patch (Diff)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_delete.html">Delete Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_examine.html">Examine Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_export.html">Export Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_find.html">Find Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_find_files.html">Find Game Data Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_i18n_add_language.html">Add Translation Languages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_i18n_export.html">Export Translated Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_i18n_import.html">Importing Translated Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_i18n_languages.html">List Translation Languages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_import.html">Import Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_list.html">List Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_list_schemas.html">List Schemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_project_settings.html">Project Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_restore.html">Restore from Backup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_schema.html">Schema Editing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_search.html">Search Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_update.html">Update Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_update_project_settings.html">Update Project Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_validate.html">Validate Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_install.html">Install UI Extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_list.html">List UI Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_uninstall.html">Uninstall UI Extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_upload.html">Upload UI Extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_version.html">UI Extension Version</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_csharp_code.html">Generate C# Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_haxe_code.html">Generate Haxe Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_json_schema.html">Generate JSON Schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_lua_code.html">Generate Lua Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_templates.html">Export Code Generation Templates (Obsolete)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_text.html">Generate Text from Templates (Obsolete)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_typescript_code.html">Generate TypeScript Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_uecpp_code.html">Generate Unreal Engine C++ Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/init.html">Initialize Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/remote_input_output.html">URL input/output parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/serve.html">Start in Standalone Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/universal_parameters.html">Universal parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/universal_parameters.html#environment-variables">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/version.html">Get Charon Version</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions (FAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Charon</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">On-Premises Deployment</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/server/on_premises.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="on-premises-deployment">
+<h1>On-Premises Deployment<a class="headerlink" href="#on-premises-deployment" title="Link to this heading"></a></h1>
+<p>The Charon server edition can be self-hosted on your own infrastructure. This gives teams
+complete control over data residency, network access, and configuration, while providing the
+same collaboration features as the hosted <code class="docutils literal notranslate"><span class="pre">charon.live</span></code> service.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#when-to-self-host" id="id1">When to Self-Host</a></p></li>
+<li><p><a class="reference internal" href="#prerequisites" id="id2">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#data-compatibility" id="id3">Data Compatibility</a></p></li>
+<li><p><a class="reference internal" href="#safety-snapshots" id="id4">Safety Snapshots</a></p></li>
+<li><p><a class="reference internal" href="#backup-payload-cache" id="id5">Backup Payload Cache</a></p></li>
+<li><p><a class="reference internal" href="#request-size" id="id6">Request Size</a></p></li>
+<li><p><a class="reference internal" href="#ai-chat" id="id7">AI Chat</a></p></li>
+<li><p><a class="reference internal" href="#contingency-plan" id="id8">Contingency Plan</a></p></li>
+<li><p><a class="reference internal" href="#getting-help" id="id9">Getting Help</a></p></li>
+<li><p><a class="reference internal" href="#see-also" id="id10">See also</a></p></li>
+</ul>
+</nav>
+<hr class="docutils" />
+<section id="when-to-self-host">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">When to Self-Host</a><a class="headerlink" href="#when-to-self-host" title="Link to this heading"></a></h2>
+<p>Consider on-premises deployment when:</p>
+<ul class="simple">
+<li><p><strong>Data residency requirements</strong> prohibit storing game data on third-party cloud services.</p></li>
+<li><p><strong>NDA or IP restrictions</strong> require all data to stay within a private network.</p></li>
+<li><p><strong>Network isolation</strong> - studios working on unannounced titles with air-gapped environments.</p></li>
+<li><p><strong>Cost at scale</strong> - large teams where a self-hosted MongoDB instance is more economical than
+the hosted subscription.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="prerequisites">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Prerequisites</a><a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>A Linux, Windows, or macOS server with .NET 8 runtime installed.</p></li>
+<li><p>A running <strong>MongoDB</strong> instance (v6.0 or later recommended), accessible from the server.</p></li>
+<li><p>Optional: an SMTP server or email relay for transactional emails (registration, 2FA, etc.).</p></li>
+<li><p>Optional: a reverse proxy (nginx, Caddy, or similar) to provide HTTPS termination.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="data-compatibility">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Data Compatibility</a><a class="headerlink" href="#data-compatibility" title="Link to this heading"></a></h2>
+<p>Files created by the server edition are <strong>fully compatible</strong> with the standalone CLI and
+engine plugins. A branch can be downloaded at any time with <code class="docutils literal notranslate"><span class="pre">DATA</span> <span class="pre">BACKUP</span></code> as an ordinary game data file and opened
+locally:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dnx<span class="w"> </span>dotnet-charon<span class="w"> </span>--<span class="w"> </span>DATA<span class="w"> </span>BACKUP<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataBase<span class="w"> </span><span class="s2">"https://charon.example.com/view/data/MyGame/main/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>myGame_main.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--credentials<span class="w"> </span><span class="s2">"</span><span class="nv">$CHARON_API_KEY</span><span class="s2">"</span>
+
+dnx<span class="w"> </span>dotnet-charon<span class="w"> </span>--<span class="w"> </span>SERVER<span class="w"> </span>START<span class="w"> </span>myGame_main.json<span class="w"> </span>--launchDefaultBrowser
+</pre></div>
+</div>
+<p>This portability is a deliberate design decision - teams are never locked in to the hosted
+service.</p>
+</section>
+<hr class="docutils" />
+<section id="safety-snapshots">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Safety Snapshots</a><a class="headerlink" href="#safety-snapshots" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version vNext.</span></p>
+</div>
+<p>Apart from the backups a workspace configures for itself, the server keeps a short-lived local copy of
+every project so an operator can undo a destructive action. These copies are not shown to users and do
+not count against a workspace’s backup storage.</p>
+<p>A snapshot holds the game data of every branch of one project. It is taken:</p>
+<ul class="simple">
+<li><p>before a project is restored from a backup;</p></li>
+<li><p>before a project or a branch is deleted;</p></li>
+<li><p>before a branch is rolled back to an earlier revision;</p></li>
+<li><p>on a schedule, for each project in use that changed since its last snapshot.</p></li>
+</ul>
+<p>Snapshots are written to <code class="docutils literal notranslate"><span class="pre">&lt;Location&gt;/&lt;project</span> <span class="pre">id&gt;/&lt;UTC</span> <span class="pre">time&gt;-&lt;reason&gt;-&lt;suffix&gt;.tar.zst</span></code>. They are
+configured in the <code class="docutils literal notranslate"><span class="pre">ArchiveStorage:SafetySnapshots</span></code> section of <code class="docutils literal notranslate"><span class="pre">appsettings.json</span></code>:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IsEnabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Turns safety snapshots on or off.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Location</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">./data/safety-snapshots</span></code></p></td>
+<td><p>Directory the snapshots are kept in.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RetentionDays</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">7</span></code></p></td>
+<td><p>A snapshot older than this is deleted.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MaxTotalSize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5368709120</span></code> (5 GB)</p></td>
+<td><p>Size limit, in bytes, for all snapshots on the server. Past it the oldest are deleted first.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Schedule</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">*</span> <span class="pre">*</span> <span class="pre">*</span> <span class="pre">*</span></code></p></td>
+<td><p>Cron schedule of the periodic snapshot.</p></td>
+</tr>
+</tbody>
+</table>
+<p>A snapshot that cannot be written is logged as a warning and never blocks the action it precedes.</p>
+<p>To recover a project, pick the snapshot taken before the damage and send the file as the raw body of
+<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/project/{projectId}/archives/upload-restore/</span></code>, as a workspace administrator. A snapshot restores
+only over the project it was taken from, so the data of a deleted project has to be imported branch by
+branch into a new one instead. The file is a Zstandard-compressed TAR of BSON documents, one
+<code class="docutils literal notranslate"><span class="pre">snapshots/&lt;branch</span> <span class="pre">id&gt;/gamedata.bson</span></code> per branch.</p>
+</section>
+<hr class="docutils" />
+<section id="backup-payload-cache">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Backup Payload Cache</a><a class="headerlink" href="#backup-payload-cache" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version vNext.</span></p>
+</div>
+<p>Only the newest backup of a project is stored whole. When a new one is written, the one before it is
+rewritten as a binary delta against it, which costs roughly what changed between the two. Restoring,
+verifying or downloading an older backup rebuilds it from the newest one through the deltas between them,
+on the spool volume.</p>
+<p>To write that delta the server needs the previous backup, so it keeps the newest backup of each project
+on local disk instead of downloading it again. The cache is configured in the
+<code class="docutils literal notranslate"><span class="pre">ArchiveStorage:PayloadCache</span></code> section of <code class="docutils literal notranslate"><span class="pre">appsettings.json</span></code>:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IsEnabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Turns the cache on or off. With it off, every backup run downloads the previous backup.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Location</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">./data/archive-payload-cache</span></code></p></td>
+<td><p>Directory the cached backups are kept in, one subdirectory per project.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RetentionDays</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>A cached backup older than this is deleted, so projects nobody edits stop using disk.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MaxTotalSize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5368709120</span></code> (5 GB)</p></td>
+<td><p>Size limit, in bytes, for all cached backups on the server. Past it the oldest are deleted first.</p></td>
+</tr>
+</tbody>
+</table>
+<p>A backup whose uncompressed size passes 200 MB is logged as a warning, and past 300 MB as an error: the
+delta encoder holds an index of the newest backup in memory, about one to two and a half times its size.</p>
+</section>
+<hr class="docutils" />
+<section id="request-size">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Request Size</a><a class="headerlink" href="#request-size" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Server:MaxReceivedMessageSize</span></code> in <code class="docutils literal notranslate"><span class="pre">appsettings.json</span></code> is the largest request body, in bytes, the server takes for an
+operation that checks its size before reading the body; today that is <code class="docutils literal notranslate"><span class="pre">checkChangeRequestPatch</span></code>. The default is
+<code class="docutils literal notranslate"><span class="pre">20971520</span></code> (20 MiB). The AI chat’s agent uploads its patches through the agent runner, which has its own limit,
+<code class="docutils literal notranslate"><span class="pre">AgentRunner:Sandbox:MaxRestBodyBytes</span></code> (20 MiB by default), so raise both to let the agent check larger patches.</p>
+</section>
+<hr class="docutils" />
+<section id="ai-chat">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">AI Chat</a><a class="headerlink" href="#ai-chat" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version vNext.</span></p>
+</div>
+<p>The AI chat answers questions about a project inside the web application. Three things have to be in place:
+the configuration switch, the membership catalog and a provider key. The <code class="docutils literal notranslate"><span class="pre">appsettings.json</span></code> that ships with the
+server has both switches on; without the other two the chat stays unavailable.</p>
+<p><strong>Switch.</strong> In the <code class="docutils literal notranslate"><span class="pre">LlmChat</span></code> section of <code class="docutils literal notranslate"><span class="pre">appsettings.json</span></code>:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 15.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:IsEnabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> in the shipped file</p></td>
+<td><p>Turns the chat on or off; a missing value means off. Applies without a restart; turning it off ends the
+turns that run.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:Agent:IsEnabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> in the shipped file</p></td>
+<td><p>Turns the agent on or off; a missing value means off.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:Providers</span></code></p></td>
+<td><p>empty</p></td>
+<td><p>The server’s own provider keys, see <em>Provider key</em> below.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:Assistant:DocumentationArchive</span></code></p></td>
+<td><p>empty</p></td>
+<td><p>Location of a zip of the documentation, see below. Empty means the assistant has no documentation tools.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:Assistant:MaxDocumentationArchiveMegabytes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64</span></code></p></td>
+<td><p>Largest documentation archive the server accepts.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Membership catalog.</strong> The chat is a plan feature, as on <code class="docutils literal notranslate"><span class="pre">charon.live</span></code>: a workspace uses it only when its
+membership package lists <code class="docutils literal notranslate"><span class="pre">llmAssistant</span></code> (and <code class="docutils literal notranslate"><span class="pre">llmAgent</span></code> for the agent) in <code class="docutils literal notranslate"><span class="pre">includedFeatures</span></code>. A workspace without a
+subscription is on the package marked <code class="docutils literal notranslate"><span class="pre">&quot;fallback&quot;:</span> <span class="pre">true</span></code>. In the built-in catalog that package has the chat but not the
+agent, runs on the server’s <code class="docutils literal notranslate"><span class="pre">DeepSeek</span></code> key only and has a small monthly allowance. To change that, override the catalog
+with <code class="docutils literal notranslate"><span class="pre">./data/override/Charon.Server.MembershipPackages.json</span></code> (relative to the server’s working directory) and edit that
+package:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
+  "name": "free",
+  "fallback": true,
+  "includedFeatures": ["llmAssistant", "llmAgent"],
+  "features": {
+    "llmProviders": ["claude", "deepseek"],
+    ...
+  },
+  ...
+}
+</pre></div>
+</div>
+<p>The override replaces the whole catalog, so start from a copy of the built-in one. It must keep exactly one fallback
+package, and it is reloaded when the file changes if <code class="docutils literal notranslate"><span class="pre">./data/override/</span></code> existed at start. A broken override is
+logged and the built-in catalog is used. Optionally, <code class="docutils literal notranslate"><span class="pre">serviceTokens.aiCompletion</span></code> (per workspace per month) and
+<code class="docutils literal notranslate"><span class="pre">serviceTokens.aiCompletionPerUserPerDay</span></code> (per user per day) of a package limit the chat on the server’s key;
+without them it is not limited.</p>
+<p><code class="docutils literal notranslate"><span class="pre">features.llmProviders</span></code> of a package names the providers whose server keys may serve its workspaces: <code class="docutils literal notranslate"><span class="pre">claude</span></code> and
+<code class="docutils literal notranslate"><span class="pre">deepseek</span></code>. A missing or empty list allows all of them. When the server has a key of none of the named providers, the AI
+features are not available to these workspaces. The list does not limit a workspace’s own keys.</p>
+<p><strong>Provider key.</strong> The chat answers through the server’s key, configured in <code class="docutils literal notranslate"><span class="pre">LlmChat:Providers</span></code> (entries with
+<code class="docutils literal notranslate"><span class="pre">Provider</span></code>, <code class="docutils literal notranslate"><span class="pre">ApiKey</span></code> and optionally <code class="docutils literal notranslate"><span class="pre">DefaultModelName</span></code>; providers are <code class="docutils literal notranslate"><span class="pre">Claude</span></code> and <code class="docutils literal notranslate"><span class="pre">DeepSeek</span></code>;
+the first listed entry the package allows is used), or through a workspace’s own key, which a workspace administrator adds under <em>External API
+Keys</em> in the workspace settings. The other AI features of the server use the same providers. An entry with an unknown
+provider or an empty key is skipped with a warning in the log. When a workspace has an own key, the chat uses only the
+workspace’s keys; usage on them is not counted against the plan. With no key at all the chat reports itself
+unavailable. The workspace owner accepts the chat terms once before members can use it.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"LlmChat"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"IsEnabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Providers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"Provider"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Claude"</span><span class="p">,</span><span class="w"> </span><span class="nt">"ApiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sk-ant-your-key"</span><span class="p">,</span><span class="w"> </span><span class="nt">"DefaultModelName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"claude-haiku-5-5"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"Provider"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DeepSeek"</span><span class="p">,</span><span class="w"> </span><span class="nt">"ApiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sk-your-key"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The same can be set with environment variables, for example <code class="docutils literal notranslate"><span class="pre">LlmChat__Providers__0__Provider=Claude</span></code> and
+<code class="docutils literal notranslate"><span class="pre">LlmChat__Providers__0__ApiKey=sk-ant-your-key</span></code>. Earlier versions read the server’s key from an <code class="docutils literal notranslate"><span class="pre">AiTools</span></code> section;
+that section is no longer read, so move its values to <code class="docutils literal notranslate"><span class="pre">LlmChat:Providers</span></code>.</p>
+<p><strong>Models.</strong> <code class="docutils literal notranslate"><span class="pre">DefaultModelName</span></code> is the model the Assistant, the Agent and the other AI features use on that key.
+Without it the provider’s fast model is used (<code class="docutils literal notranslate"><span class="pre">claude-haiku-5-5</span></code>, <code class="docutils literal notranslate"><span class="pre">deepseek-flash</span></code>). The name must be a model
+of that provider (it starts with <code class="docutils literal notranslate"><span class="pre">claude-</span></code> or <code class="docutils literal notranslate"><span class="pre">deepseek-</span></code>); the server does not start with a name that is not.
+A workspace’s own key has its own optional <em>Default Model</em> and falls back to the server’s value. In a chat a user
+picks another model with the model menu or by typing <code class="docutils literal notranslate"><span class="pre">/model</span></code>; the list comes from the provider’s model listing.
+On the server’s key only models that have a row in the price table are offered, so the price table also decides
+which models the server’s key may be spent on. If the listing cannot be read, a pre-defined list from
+<code class="docutils literal notranslate"><span class="pre">LlmChat:Models</span></code> is offered.</p>
+<p><strong>Documentation.</strong> <code class="docutils literal notranslate"><span class="pre">LlmChat:Assistant:DocumentationArchive</span></code> points at a zip of the documentation repository (the
+folder holding <code class="docutils literal notranslate"><span class="pre">index.rst</span></code> may be nested). The server reads it once at start, in the background, when the chat is
+on at that moment; an update of the documentation needs a restart. Accepted forms:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"LlmChat"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"IsEnabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Assistant"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"DocumentationArchive"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://docs.example.com/charon-docs.zip"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>https://docs.example.com/charon-docs.zip
+ftp://user:password@ftp.example.com/charon-docs.zip
+ftps://ftp.example.com/charon-docs.zip
+file:///opt/charon/charon-docs.zip
+/opt/charon/charon-docs.zip
+C:\Charon\charon-docs.zip
+</pre></div>
+</div>
+<p><strong>Change Requests from the agent.</strong> The agent hands its edits to the user as a patch it suggests; the chat shows it as
+a card that opens a Change Request proposal (see <a class="reference internal" href="../web/change_requests.html"><span class="doc">Change Requests</span></a>). This needs Change
+Requests and change history to be on. These settings bound it; a value outside its range is replaced by its default
+and logged by the hourly retention job, except where noted:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 15.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:MaxPatchBytes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">20971520</span></code> (20 MiB)</p></td>
+<td><p>Largest patch file the agent may suggest, and that a review or a download reads from the sandbox. 1 byte to
+1 GiB.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:MaxChangeRequestCardsPerSession</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
+<td><p>Most Change Request cards one chat may hold; the agent then has to replace a proposed card. 1 to 200.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:Agent:MaxSuggestionsPerTurn</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
+<td><p>Most suggestions the agent may make in one answer. 1 to 100.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ChangeRequests:MinPatchBytesPerElement</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12</span></code></p></td>
+<td><p>A patch or decisions file of 64 KiB or more with more than one opening <code class="docutils literal notranslate"><span class="pre">{</span></code> or <code class="docutils literal notranslate"><span class="pre">[</span></code> per this many bytes is
+refused before it is parsed, by the agent’s suggestions and by the REST operation <code class="docutils literal notranslate"><span class="pre">checkChangeRequestPatch</span></code>.
+Real game data stays far below this density. 1 to 1024; another value means the default, without a log entry.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AgentRunner:Sandbox:MaxRestBodyBytes</span></code> (agent runner)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">20971520</span></code> (20 MiB)</p></td>
+<td><p>Largest request body the runner’s gate forwards from a sandbox to the server, such as a patch to check. One
+such upload runs at a time per sandbox. 1 byte to 256 MiB; the runner does not start when the value does not fit
+<code class="docutils literal notranslate"><span class="pre">AgentRunner:SandboxEndpoint:MaxBufferedRequestMegabytes</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The server itself takes a patch of at most 20 MiB in <code class="docutils literal notranslate"><span class="pre">checkChangeRequestPatch</span></code>, whatever these settings say.</p>
+<p><strong>Operations.</strong> These settings apply without a restart unless noted:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 15.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:ShutdownWaitSeconds</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">60</span></code></p></td>
+<td><p>How long a stopping server waits for Assistant answers that need only the model; agent turns and turns waiting
+for the user’s answer end at once, and the user sends the message again. 0 to 600. The host’s stop time is set from it at start. Give the
+server’s container a stop timeout above this value plus 10 seconds.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:SuspendedUsers</span></code></p></td>
+<td><p>empty</p></td>
+<td><p>Ids of users for whom the chat is off; their running turns end at once.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:SuspendedWorkspaces</span></code></p></td>
+<td><p>empty</p></td>
+<td><p>Ids of workspaces in which the chat is off for every member; their running turns end at once.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:MaxStoredBytesPerUserProject</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1073741824</span></code> (1 GiB)</p></td>
+<td><p>Most bytes of uploads and agent files one user’s chats in one project may hold; past it uploads are refused
+with a message to delete old chats.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:Feedback:RetentionDays</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
+<td><p>Days an answer rating is kept after its last change. 1 to 365.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:Agent:BlockedCommands</span></code></p></td>
+<td><p>built-in list</p></td>
+<td><p>Agent commands (without the <code class="docutils literal notranslate"><span class="pre">/</span></code>) a message may not start with, such as <code class="docutils literal notranslate"><span class="pre">login</span></code>, <code class="docutils literal notranslate"><span class="pre">model</span></code> or <code class="docutils literal notranslate"><span class="pre">plugin</span></code>; such
+a message is not sent to the agent. Setting the list replaces the built-in one.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:Agent:MaxSandboxesPerWorkspace</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Agent sandboxes one workspace may run at once. A workspace administrator can lower it for their workspace in
+the <em>LLM Chat</em> settings. 1 to 1000; with another value the agent is unavailable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:Agent:SandboxRetentionDays</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">31</span></code></p></td>
+<td><p>Days a user’s agent sandbox may go unused, with no agent turn of that user in that project, before the hourly
+clean-up removes it. 1 to 3650.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:Agent:CleanupGraceHours</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24</span></code></p></td>
+<td><p>Hours a sandbox’s user or project must stay missing, or the user without access to the project, before the
+clean-up removes it. 0 to 720.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LlmChat:Agent:CleanupIntervalSeconds</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
+<td><p>Seconds between two sandboxes the clean-up removes. 1 to 3600.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The clean-up removes nothing when one sweep would remove more than half of the sandboxes (and at least ten), whatever
+the reason; it logs an error instead, since that points at a wrong database, two servers sharing one agent runner or a
+clock that jumped. It removes only sandboxes the agent runner recorded as created by this server; sandboxes created
+before the runner kept that record are left for the user’s Reset. A server’s identity is derived from its public
+address together with where its chats are stored (MongoDB hosts and database, or the folder’s full path), unless
+<code class="docutils literal notranslate"><span class="pre">LlmChat:Agent:ServerId</span></code> names it (1 to 64 letters, digits, <code class="docutils literal notranslate"><span class="pre">.</span></code>, <code class="docutils literal notranslate"><span class="pre">_</span></code> or <code class="docutils literal notranslate"><span class="pre">-</span></code>). Changing the address, the
+storage location or the setting leaves the sandboxes the server created before as another server’s: they are kept and
+never removed automatically. Run one agent runner per server.</p>
+<p><strong>Usage prices.</strong> Usage on the server’s key is counted in units weighted by each model’s price. The price table can
+be replaced with <code class="docutils literal notranslate"><span class="pre">./data/override/LlmUnitPrices.json</span></code>, read at start; an invalid file is logged and the built-in
+table is used.</p>
+</section>
+<hr class="docutils" />
+<section id="contingency-plan">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Contingency Plan</a><a class="headerlink" href="#contingency-plan" title="Link to this heading"></a></h2>
+<p>In the unlikely event that the Charon project is discontinued or key contributors become
+unavailable, the full server source code and private Docker images will be published under
+the <strong>MIT license</strong> by a designated successor. This guarantees that self-hosted deployments
+can continue to be maintained by the community indefinitely.</p>
+<p>The CLI and engine plugins rely on published NuGet packages, which are already public and
+will remain unaffected regardless of the server’s status.</p>
+</section>
+<hr class="docutils" />
+<section id="getting-help">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Getting Help</a><a class="headerlink" href="#getting-help" title="Link to this heading"></a></h2>
+<p>For licensing, installation, and support:</p>
+<ul class="simple">
+<li><p>Email: <code class="docutils literal notranslate"><span class="pre">support&#64;gamedevware.com</span></code></p></li>
+<li><p>GitHub issues: <a class="reference external" href="https://github.com/gamedevware/charon/issues">https://github.com/gamedevware/charon/issues</a></p></li>
+</ul>
+</section>
+<section id="see-also">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">See also</a><a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="overview.html"><span class="doc">Server Edition</span></a></p></li>
+<li><p><a class="reference internal" href="../web/workspaces_and_projects.html"><span class="doc">Workspaces, Projects, and Branches</span></a></p></li>
+<li><p><a class="reference internal" href="../web/permission_and_roles.html"><span class="doc">Roles and Permissions</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="overview.html" class="btn btn-neutral float-left" title="Server Edition" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../advanced/extensions/overview.html" class="btn btn-neutral float-right" title="UI Extensions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GameDevWare.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

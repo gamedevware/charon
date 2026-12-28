@@ -1,0 +1,397 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your First Game Data &mdash; Charon 2026.4.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=d4e7f533"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../_static/js/cloudflare_analytics.js?v=06bfe0c4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Basic Navigation and User Interface Overview" href="basics.html" />
+    <link rel="prev" title="Workspaces, Projects, and Branches" href="../web/workspaces_and_projects.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Charon
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Quick Start: Standalone</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../standalone/overview.html">Standalone &amp; CLI Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Quick Start: Unity</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../unity/overview.html">Unity Plugin Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unity/charon_cli.html">CharonCli Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unity/migrating_from_legacy_version.html">Migration from Legacy Version (Before 2025.1.*)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unity/migrating_to_web.html">Migrating to the Web Application from Unity</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Quick Start: Unreal Engine</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../unreal_engine/overview.html">Unreal Engine Plugin Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../unreal_engine/creating_game_data.html">Creating a Game Data File</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Quick Start: Web / Cloud Edition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../web/overview.html">Web Application Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/workspaces_and_projects.html">Workspaces, Projects, and Branches</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Data Modeling</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Your First Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basics.html">Basic Navigation and User Interface Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="creating_schema.html">Creating a Schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filling_documents.html">Filling Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="document_form.html">Editing a Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inheritance.html">Implementing Inheritance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Schemas, Properties &amp; Types</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="schemas/schema.html">Schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="schemas/schema_types.html">Schema Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="schemas/display_text_template.html">Display Text Template</a></li>
+<li class="toctree-l1"><a class="reference internal" href="schemas/specification.html">Specification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="properties/property.html">Schema Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="properties/id_property.html">Id Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="properties/shared_property.html">Shared Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datatypes/list.html">Data Types</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation &amp; Formulas</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/formula_expression_ast.html">Formula Expression AST</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Publishing &amp; Source Code</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="publication.html">Publishing Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generating_source_code.html">Generating Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="working_with_csharp_code_7_3.html">Working with Source Code (C# 7.3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="working_with_type_script_code.html">Working with Source Code (TypeScript)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="working_with_uecpp_code.html">Working with Source Code (UE C++)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="working_with_haxe_code.html">Working with Source Code (Haxe)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="working_with_lua_code.html">Working with Source Code (Lua)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="working_with_csharp_code_4_0.html">Working with Source Code (C# 4.0)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Import, Export &amp; Localization</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/import_export.html">Importing and Exporting Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/merge_logic.html">Document Merge Logic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/internationalization.html">Internationalization (i18n)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/backup_restore.html">Backup and Restore</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/patch_diff.html">Patch and Diff Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/modding.html">Modding Support</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation &amp; Integration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/command_line.html">Command Line Interface (CLI)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/cicd.html">CI/CD Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/mcp.html">MCP Server (AI Assistant Integration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/game_data_structure.html">Game Data Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Web Edition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../web/workspace_and_project_settings.html">Workspace and Project Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/permission_and_roles.html">Roles and Permissions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/change_history.html">Change History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/change_requests.html">Change Requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/cli_access_to_web_project.html">CLI Access to charon.live</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/rest.html">REST API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../web/migrating_to_web.html">Migrating to Web Application</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Server Edition</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/overview.html">Server Edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/on_premises.html">On-Premises Deployment</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Extending Charon</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/overview.html">UI Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/implementing_property_editor.html">Implementing <code class="docutils literal notranslate"><span class="pre">CharonPropertyEditorElement</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/implementing_schema_editor.html">Implementing <code class="docutils literal notranslate"><span class="pre">CharonSchemaEditorElement</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/custom_actions.html">Custom Actions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/custom_pages.html">Custom Pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/host_services.html">Host Services</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/creating_react_extension.html">Creating a Custom Editor with React</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extensions/creating_angular_extension.html">Creating a Custom Editor with Angular</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configuration &amp; Troubleshooting</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/troubleshooting.html">Troubleshooting Common Issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/logs.html">Working with Logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/reset_preferences.html">Resetting UI Preferences</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">CLI Command Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_apply_patch.html">Apply Patch (Merge)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_backup.html">Create Backup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_create.html">Create Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_create_patch.html">Create Patch (Diff)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_delete.html">Delete Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_examine.html">Examine Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_export.html">Export Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_find.html">Find Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_find_files.html">Find Game Data Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_i18n_add_language.html">Add Translation Languages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_i18n_export.html">Export Translated Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_i18n_import.html">Importing Translated Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_i18n_languages.html">List Translation Languages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_import.html">Import Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_list.html">List Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_list_schemas.html">List Schemas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_project_settings.html">Project Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_restore.html">Restore from Backup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_schema.html">Schema Editing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_search.html">Search Documents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_update.html">Update Document</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_update_project_settings.html">Update Project Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/data_validate.html">Validate Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_install.html">Install UI Extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_list.html">List UI Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_uninstall.html">Uninstall UI Extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_upload.html">Upload UI Extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/extension_version.html">UI Extension Version</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_csharp_code.html">Generate C# Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_haxe_code.html">Generate Haxe Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_json_schema.html">Generate JSON Schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_lua_code.html">Generate Lua Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_templates.html">Export Code Generation Templates (Obsolete)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_text.html">Generate Text from Templates (Obsolete)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_typescript_code.html">Generate TypeScript Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/generate_uecpp_code.html">Generate Unreal Engine C++ Source Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/init.html">Initialize Game Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/remote_input_output.html">URL input/output parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/serve.html">Start in Standalone Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/universal_parameters.html">Universal parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/universal_parameters.html#environment-variables">Environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/commands/version.html">Get Charon Version</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions (FAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Charon</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Your First Game Data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/gamedata/first_game_data.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="your-first-game-data">
+<h1>Your First Game Data<a class="headerlink" href="#your-first-game-data" title="Link to this heading"></a></h1>
+<p>This walkthrough takes one small piece of game data - weapons with a name and a damage value - from an empty
+file to code that loads it in your game. Every step has two forms: what you do in the editor, with a link to the
+page that explains it, and the equivalent command, so the same steps can be scripted. The commands use
+<code class="docutils literal notranslate"><span class="pre">dnx</span></code>; see <a class="reference internal" href="../advanced/command_line.html"><span class="doc">Command Line Interface</span></a> if you installed Charon another way.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#create-a-game-data-file" id="id1">1. Create a Game Data File</a></p></li>
+<li><p><a class="reference internal" href="#create-a-schema" id="id2">2. Create a Schema</a></p></li>
+<li><p><a class="reference internal" href="#add-properties" id="id3">3. Add Properties</a></p></li>
+<li><p><a class="reference internal" href="#fill-in-documents" id="id4">4. Fill In Documents</a></p></li>
+<li><p><a class="reference internal" href="#validate" id="id5">5. Validate</a></p></li>
+<li><p><a class="reference internal" href="#publish" id="id6">6. Publish</a></p></li>
+<li><p><a class="reference internal" href="#generate-source-code" id="id7">7. Generate Source Code</a></p></li>
+<li><p><a class="reference internal" href="#load-the-data-in-the-game" id="id8">8. Load the Data in the Game</a></p></li>
+<li><p><a class="reference internal" href="#where-to-go-next" id="id9">Where to Go Next</a></p></li>
+</ul>
+</nav>
+<hr class="docutils" />
+<section id="create-a-game-data-file">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">1. Create a Game Data File</a><a class="headerlink" href="#create-a-game-data-file" title="Link to this heading"></a></h2>
+<p>Start the editor for your edition - <a class="reference internal" href="../standalone/overview.html"><span class="doc">standalone</span></a>, <a class="reference internal" href="../unity/overview.html"><span class="doc">Unity</span></a>,
+<a class="reference internal" href="../unreal_engine/overview.html"><span class="doc">Unreal Engine</span></a>, or <a class="reference internal" href="../web/overview.html"><span class="doc">web</span></a> - and create a new game data file or
+project. In the standalone edition this is a file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dnx<span class="w"> </span>dotnet-charon<span class="w"> </span>--<span class="w"> </span>INIT<span class="w"> </span>./gamedata.json
+dnx<span class="w"> </span>dotnet-charon<span class="w"> </span>--<span class="w"> </span>./gamedata.json
+</pre></div>
+</div>
+<p>The second command opens the editor in your browser. The tour of what you see is
+<a class="reference internal" href="basics.html"><span class="doc">Basic Navigation and User Interface Overview</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="create-a-schema">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">2. Create a Schema</a><a class="headerlink" href="#create-a-schema" title="Link to this heading"></a></h2>
+<p>A <a class="reference internal" href="schemas/schema.html"><span class="doc">schema</span></a> describes one kind of document. In the editor use <strong>New Schema</strong> on the dashboard
+(see <a class="reference internal" href="creating_schema.html"><span class="doc">Creating a Schema</span></a>) and name it <code class="docutils literal notranslate"><span class="pre">Item</span></code> - a singular noun.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dnx<span class="w"> </span>dotnet-charon<span class="w"> </span>--<span class="w"> </span>DATA<span class="w"> </span>SCHEMA<span class="w"> </span>CREATE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataBase<span class="w"> </span>gamedata.json<span class="w"> </span>--name<span class="w"> </span>Item<span class="w"> </span>--idGenerator<span class="w"> </span>None
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--idGenerator</span> <span class="pre">None</span></code> means you type the <code class="docutils literal notranslate"><span class="pre">Id</span></code> of every document yourself; the other generators create it for you,
+see <a class="reference internal" href="properties/id_property.html"><span class="doc">Id Property</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="add-properties">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">3. Add Properties</a><a class="headerlink" href="#add-properties" title="Link to this heading"></a></h2>
+<p>A <a class="reference internal" href="properties/property.html"><span class="doc">property</span></a> is one field of the schema, with a <a class="reference internal" href="datatypes/list.html"><span class="doc">data type</span></a>.
+Add a name that can be translated and a number:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dnx<span class="w"> </span>dotnet-charon<span class="w"> </span>--<span class="w"> </span>DATA<span class="w"> </span>SCHEMA<span class="w"> </span>PROPERTY<span class="w"> </span>ADD<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataBase<span class="w"> </span>gamedata.json<span class="w"> </span>--schema<span class="w"> </span>Item<span class="w"> </span>--name<span class="w"> </span>Name<span class="w"> </span>--type<span class="w"> </span>LocalizedText
+
+dnx<span class="w"> </span>dotnet-charon<span class="w"> </span>--<span class="w"> </span>DATA<span class="w"> </span>SCHEMA<span class="w"> </span>PROPERTY<span class="w"> </span>ADD<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataBase<span class="w"> </span>gamedata.json<span class="w"> </span>--schema<span class="w"> </span>Item<span class="w"> </span>--name<span class="w"> </span>Damage<span class="w"> </span>--type<span class="w"> </span>Integer
+</pre></div>
+</div>
+<p>Use <a class="reference internal" href="datatypes/all/localized_text.html"><span class="doc">Localized Text</span></a> for what players read and
+<a class="reference internal" href="datatypes/all/text.html"><span class="doc">Text</span></a> for ids and technical names.</p>
+</section>
+<hr class="docutils" />
+<section id="fill-in-documents">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">4. Fill In Documents</a><a class="headerlink" href="#fill-in-documents" title="Link to this heading"></a></h2>
+<p>Open the <code class="docutils literal notranslate"><span class="pre">Item</span></code> collection and create documents, as described in <a class="reference internal" href="filling_documents.html"><span class="doc">Filling Documents</span></a>.
+From a file, import them:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s1">'[{"Id":"Sword","Name":{"en-US":"Sword"},"Damage":10},</span>
+<span class="s1">       {"Id":"Dagger","Name":{"en-US":"Dagger"},"Damage":4}]'</span><span class="w"> </span>&gt;<span class="w"> </span>items.json
+
+dnx<span class="w"> </span>dotnet-charon<span class="w"> </span>--<span class="w"> </span>DATA<span class="w"> </span>IMPORT<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataBase<span class="w"> </span>gamedata.json<span class="w"> </span>--schemas<span class="w"> </span>Item<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input<span class="w"> </span>items.json<span class="w"> </span>--inputFormat<span class="w"> </span>json<span class="w"> </span>--mode<span class="w"> </span>create
+</pre></div>
+</div>
+<p>The language keys come from the project’s languages, with <code class="docutils literal notranslate"><span class="pre">en-US</span></code> as the default primary language; see
+<a class="reference internal" href="../advanced/internationalization.html"><span class="doc">Internationalization</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="validate">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">5. Validate</a><a class="headerlink" href="#validate" title="Link to this heading"></a></h2>
+<p>Charon lets you save incomplete data while you work, so check it before you ship. In the editor the
+<a class="reference internal" href="publication.html"><span class="doc">publication wizard</span></a> reviews every collection; on the command line:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dnx<span class="w"> </span>dotnet-charon<span class="w"> </span>--<span class="w"> </span>DATA<span class="w"> </span>VALIDATE<span class="w"> </span>--dataBase<span class="w"> </span>gamedata.json<span class="w"> </span>--output<span class="w"> </span>err
+</pre></div>
+</div>
+<p>The command exits with <code class="docutils literal notranslate"><span class="pre">1</span></code> when the report contains errors. See <a class="reference internal" href="../advanced/validation.html"><span class="doc">Validation</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="publish">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">6. Publish</a><a class="headerlink" href="#publish" title="Link to this heading"></a></h2>
+<p>Publication writes the game-ready file the generated code loads, without the parts the game does not need:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dnx<span class="w"> </span>dotnet-charon<span class="w"> </span>--<span class="w"> </span>DATA<span class="w"> </span>EXPORT<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataBase<span class="w"> </span>gamedata.json<span class="w"> </span>--mode<span class="w"> </span>publication<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>./gamedata_pub.json<span class="w"> </span>--outputFormat<span class="w"> </span>json
+</pre></div>
+</div>
+<p>In the editor this is the <strong>Publish</strong> wizard; see <a class="reference internal" href="publication.html"><span class="doc">Publishing Game Data</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="generate-source-code">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">7. Generate Source Code</a><a class="headerlink" href="#generate-source-code" title="Link to this heading"></a></h2>
+<p>Charon turns the schemas into typed classes, so <code class="docutils literal notranslate"><span class="pre">Item</span></code> becomes a class with a <code class="docutils literal notranslate"><span class="pre">Damage</span></code> member:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dnx<span class="w"> </span>dotnet-charon<span class="w"> </span>--<span class="w"> </span>GENERATE<span class="w"> </span>CSHARPCODE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dataBase<span class="w"> </span>gamedata.json<span class="w"> </span>--outputDirectory<span class="w"> </span>./Generated<span class="w"> </span>--namespace<span class="w"> </span>MyGame
+</pre></div>
+</div>
+<p>In the editor use <strong>Generate Source Code</strong>; the Unity and Unreal Engine plugins do this when you synchronize.
+Other languages have their own <code class="docutils literal notranslate"><span class="pre">GENERATE</span></code> commands. See <a class="reference internal" href="generating_source_code.html"><span class="doc">Generating Source Code</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="load-the-data-in-the-game">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">8. Load the Data in the Game</a><a class="headerlink" href="#load-the-data-in-the-game" title="Link to this heading"></a></h2>
+<p>Load the published file with the generated <code class="docutils literal notranslate"><span class="pre">GameData</span></code> class and read documents through typed collections. The page
+for your language shows how:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="working_with_csharp_code_7_3.html"><span class="doc">C#</span></a></p></li>
+<li><p><a class="reference internal" href="working_with_type_script_code.html"><span class="doc">TypeScript</span></a></p></li>
+<li><p><a class="reference internal" href="working_with_uecpp_code.html"><span class="doc">Unreal Engine C++</span></a></p></li>
+<li><p><a class="reference internal" href="working_with_haxe_code.html"><span class="doc">Haxe</span></a></p></li>
+<li><p><a class="reference internal" href="working_with_lua_code.html"><span class="doc">Lua</span></a></p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="where-to-go-next">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Where to Go Next</a><a class="headerlink" href="#where-to-go-next" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="inheritance.html"><span class="doc">Inheritance and shared data</span></a></p></li>
+<li><p><a class="reference internal" href="schemas/schema_types.html"><span class="doc">Schema types</span></a> - components, settings, and unions</p></li>
+<li><p><a class="reference internal" href="../advanced/import_export.html"><span class="doc">Import and export</span></a> and <a class="reference internal" href="../advanced/internationalization.html"><span class="doc">localization</span></a></p></li>
+<li><p><a class="reference internal" href="../advanced/cicd.html"><span class="doc">Automating it all in CI/CD</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../web/workspaces_and_projects.html" class="btn btn-neutral float-left" title="Workspaces, Projects, and Branches" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="basics.html" class="btn btn-neutral float-right" title="Basic Navigation and User Interface Overview" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, GameDevWare.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
